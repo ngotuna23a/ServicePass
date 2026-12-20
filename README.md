@@ -1,5 +1,7 @@
 # ServicePass
 
+**Học kiến thức nền** · [7 chủ đề độc lập](docs/01-learning/overview.md) · [10 Design Patterns kèm 10 sơ đồ](docs/01-learning/design-patterns.md)
+
 ## Project Summary
 
 **ServicePass — Quản lý thời hạn dịch vụ và thanh toán cá nhân**
@@ -19,7 +21,7 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 
 **Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Đề xuất này chưa thay đổi P0.
 
-[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Tổng hợp 7 chủ đề](docs/01-learning/overview.md) · [Mind Map ServicePass](docs/01-learning/maps/servicepass.svg)
+[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg)
 
 ## Table of Contents
 
@@ -93,7 +95,7 @@ Cho phép người dùng ghi nhận một dịch vụ và cập nhật các kho�
 | Competitor Analysis | Chờ dùng thử | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
 | Differentiation | Hypothesis | Kiểm tra lợi ích của việc xem cả thời hạn và nghĩa vụ thanh toán trong một hồ sơ cá nhân |
 
-**Đối chiếu ban đầu.** Google Calendar có task theo ngày, Sheets có thể cộng các khoản bằng SUM, còn Bobby giới thiệu tính năng quản lý subscription và nhắc hóa đơn. Cần thử xem việc đặt hai mốc và số dư cạnh nhau có thực sự giảm công sức nhập và tra cứu. [Nguồn và giới hạn](docs/01-learning/product-research.md).
+**Đối chiếu ban đầu.** Google Calendar có task theo ngày, Sheets có thể cộng các khoản bằng SUM, còn Bobby giới thiệu tính năng quản lý subscription và nhắc hóa đơn. Cần thử xem việc đặt hai mốc và số dư cạnh nhau có thực sự giảm công sức nhập và tra cứu. [Nguồn và giới hạn](docs/02-product/desk-research.md).
 
 **Research Questions**
 
@@ -183,7 +185,7 @@ Các bài đọc trên là tài liệu tham khảo. Ma trận bên dưới dành
 
 ### Learning Progress Matrix
 
-Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cột được đánh giá độc lập theo [kế hoạch học tập](docs/01-learning/README.md). Không yêu cầu áp dụng cả 10 pattern vào MVP.
+Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cột được đánh giá độc lập theo [kế hoạch học tập](docs/01-learning/README.md). Cột Applied dành cho giai đoạn sau. Bài đọc và sơ đồ minh họa được tách riêng khỏi kết quả tự học.
 
 | Topic | Research | Practice | Applied | Evidence |
 | --- | --- | --- | --- | --- |
@@ -244,4 +246,4 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 
 ## 14. References
 
-Nguồn kỹ thuật nằm cuối [từng bài đọc](docs/01-learning/overview.md). [Tài liệu sản phẩm](docs/01-learning/product-research.md) được dùng để đối chiếu sơ bộ các công cụ. Số tiền và ngày trong ví dụ là dữ liệu giả lập.
+Nguồn kỹ thuật nằm cuối [từng bài đọc](docs/01-learning/overview.md). [Tài liệu sản phẩm](docs/02-product/desk-research.md) được dùng để đối chiếu sơ bộ các công cụ. Số tiền và ngày trong ví dụ là dữ liệu giả lập.

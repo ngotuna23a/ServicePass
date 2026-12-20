@@ -1,31 +1,29 @@
 # 01 • Top-down Approach và XMind
-Top-down là cách bắt đầu từ một mục tiêu rồi chia dần thành các phần có thể kiểm tra. Problem Decomposition là thao tác phân rã đó. XMind giúp thể hiện quan hệ giữa câu hỏi lớn và các nhánh con.
+Top-down đi từ mục tiêu tổng thể đến những phần đủ nhỏ để kiểm tra. Problem Decomposition là thao tác chia vấn đề. Mind Map thể hiện các nhánh ý tưởng. XMind là công cụ để vẽ, sửa và sắp xếp các nhánh.
 
-![Mind Map • Top-down Approach và XMind](maps/top-down.svg)
+![Top-down Approach](maps/top-down.svg)
 
-[Bản XMind](maps/top-down.xmind) · [Dàn ý Markdown](maps/top-down.md)
+[Tải bản XMind](maps/top-down.xmind) · [Đọc dàn ý](maps/top-down.md)
 
-## Hai hướng tiếp cận
-| Hướng | Điểm mạnh | Hạn chế và cách dùng |
+## Ví dụ • Tìm sách trong thư viện
+
+Đặt “Tìm đúng cuốn sách” làm chủ đề trung tâm. Chia thành nhập từ khóa, tìm bản ghi và hiển thị kết quả. Ở nhánh nhập từ khóa, đặt thêm câu hỏi “Nếu chỉ gõ dấu cách thì sao?”. Đầu vào là ba dấu cách, kết quả mong đợi là yêu cầu nhập lại. Nhánh này đã đủ cụ thể để kiểm tra.
+
+| Cách đi | Ưu điểm và thời điểm dùng | Hạn chế |
 | --- | --- | --- |
-| Top-down | Giữ được mục tiêu của người dùng. | Có thể chia sai ngay từ đầu. Dùng khi cần xác định phạm vi, rồi thử một nhánh sớm. |
-| Bottom-up | Ghép các phần nhỏ đã hiểu hoặc đã thử. | Có thể xây thứ ít người cần. Dùng khi đã có sẵn dữ liệu hoặc logic cần kiểm tra. |
+| Top-down | Giữ mục tiêu khi bài toán rộng và chưa biết bắt đầu ở đâu. | Nếu giả định đầu sai, nhiều nhánh phải làm lại. |
+| Bottom-up | Ghép từ phần nhỏ đã biết. Có thể thử chức năng tìm theo tên trước. | Dễ tối ưu một hàm mà quên người dùng cần tìm theo tác giả. |
 
-## Ví dụ phân rã một nhánh
-Mục tiêu là biết mình còn phải trả bao nhiêu. Chia thành ba việc gồm xác định tổng phí, cộng các khoản hợp lệ và tính phần còn lại. Điểm dừng là khi mô tả được đầu vào và kết quả mong đợi.
-
-Với tổng phí 3 triệu và hai lần trả 1 triệu, số dư phải là 1 triệu. Thử từ dưới lên bằng cách tính số dư trước rồi kiểm tra xem kết quả có trả lời được câu hỏi của học viên không.
-
-> Tự kiểm tra • Nếu bỏ ngày hết hạn học, ta vẫn tính được số dư. Vậy vì sao lại cần nhánh thời hạn riêng?
+> Mẹo vẽ • Mỗi nhánh chính trả lời một câu hỏi. Nhánh con làm rõ nhánh cha. Nếu không nêu được kết quả mong đợi, hãy phân rã tiếp hoặc ghi rõ điều còn thiếu.
 
 ## Nguồn tham khảo
-
-Đối chiếu ngày 20/12/2026. Ví dụ và đề xuất cho ServicePass dùng dữ liệu giả lập.
 
 - Cornell University · [Stepwise refinement](https://www.cs.cornell.edu/courses/JavaAndDS/stepwise/stepwise.html)
 - Grinnell College · [Algorithmic Decomposition](https://osera.cs.grinnell.edu/csc151/readings/decomposition.html)
 - Xmind · [Topic](https://xmind.com/user-guide/topic-editing-new)
 
+Đối chiếu ngày 20/12/2026. Ví dụ minh họa được viết riêng cho bài đọc.
+
 ---
 
-[ServicePass](../../README.md) · [Mục lục bài đọc](../01-learning/overview.md) · [Tiếp theo · Product Research](../01-learning/product-research.md)
+[Mục lục](overview.md) · [Bài tiếp theo · Product Research](product-research.md)

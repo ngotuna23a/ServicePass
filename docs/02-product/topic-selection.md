@@ -1,9 +1,9 @@
 # Đánh giá và chọn đề tài
 > Phương án đề nghị • ServicePass cho học viên trả học phí theo đợt. Mỗi hồ sơ có một thời hạn học, lịch sử các lần trả và tối đa một hạn trả tiếp theo do người dùng nhập.
 
-![Mind Map • Đánh giá đề tài](../01-learning/maps/servicepass.svg)
+![Mind Map • Đánh giá đề tài](maps/servicepass.svg)
 
-[Bản XMind](../01-learning/maps/servicepass.xmind) · [Dàn ý Markdown](../01-learning/maps/servicepass.md)
+[Bản XMind](maps/servicepass.xmind) · [Dàn ý Markdown](maps/servicepass.md)
 
 ## Vì sao ưu tiên trường hợp này?
 | Phương án | Giá trị để kiểm tra | Quyết định sơ bộ |
@@ -19,7 +19,7 @@ Chỉ cảnh báo hạn học trong app. Hạn thanh toán được hiển thị
 
 > Điều kiện xem xét lại • Nếu người học tra được mọi thứ thuận tiện trong cổng hiện có hoặc không muốn nhập lại, cần thu hẹp hoặc đổi hướng. Chưa có dữ liệu để kết luận nhu cầu thị trường.
 
-[Đối chiếu công cụ và cách kiểm chứng](../01-learning/product-research.md) · [Kế hoạch xác thực](README.md)
+[Đối chiếu công cụ và cách kiểm chứng](desk-research.md) · [Kế hoạch xác thực](README.md)
 
 ---
 

@@ -1,41 +1,44 @@
 # 04 • Code Quality
-Code Quality phản ánh mức độ phần mềm đáp ứng yêu cầu và khả năng duy trì chất lượng khi thay đổi. Clean Code giúp người đọc hiểu hàm. Test giúp phát hiện một hàm rất dễ đọc nhưng tính sai ngày.
+Code Quality là mức độ code đáp ứng yêu cầu và có thể được kiểm tra, sửa đổi, vận hành ổn định. Clean Code đóng góp vào khả năng đọc. Một hàm tên rất rõ vẫn có thể sai ở giá trị biên.
 
-## Ví dụ lỗi lệch một ngày
-Giả sử học viên được học đến hết 30/11 theo ngày địa phương. Tại ngày 30/11, điều kiện today >= expiresOn sẽ báo hết hạn sớm một ngày. Với quy ước này, dùng phép so sánh sau.
+## Ví dụ • Điều kiện đạt bài thi
+
+Quy ước giả lập là điểm hợp lệ từ 0 đến 100, đạt từ 50 trở lên. Viết score > 50 sẽ loại nhầm điểm 50. Hàm dưới đây còn phân biệt điểm nhập sai với kết quả trượt.
 
 ```csharp
-static bool IsExpired(DateOnly today, DateOnly expiresOn)
-    => today > expiresOn;
+static bool HasPassed(int score)
+{
+    if (score < 0 || score > 100)
+        throw new ArgumentOutOfRangeException(nameof(score));
+
+    return score >= 50;
+}
 ```
 
-## Test cases dự kiến
-| Đầu vào giả lập | Kết quả mong đợi | Rủi ro cần bắt |
+| Đầu vào | Kết quả mong đợi | Điều cần kiểm tra |
 | --- | --- | --- |
-| 29/11, 30/11, 01/12 | Còn hạn, còn hạn, hết hạn | Sai điều kiện ở ngày biên |
-| Phí 3 triệu, đóng 1 + 1 triệu | Còn 1 triệu | Bỏ sót lần đóng đầu |
-| Đóng nốt 1 triệu | Số dư 0, hạn học giữ nguyên | Gắn nhầm hết nợ với hết hạn |
-| Đang nợ 1 triệu, nhập 1,2 triệu | Đề xuất từ chối và giữ số dư cũ | Số dư âm ngoài phạm vi MVP |
-| Mở lại hồ sơ đã lưu | Lịch sử và số dư khớp | Mất dữ liệu hoặc ghi trùng |
+| -1 và 101 | Báo lỗi đối số | Ngoài miền hợp lệ |
+| 0 và 49 | false | Biên dưới và ngay trước ngưỡng |
+| 50 và 51 | true | Đúng ngưỡng và ngay sau ngưỡng |
+| 100 | true | Biên trên hợp lệ |
 
-## Checklist khi review
-- Correctness và Reliability. Kiểm tra giá trị mong đợi, thao tác lặp và lỗi lưu.
-- Readability và Maintainability. Tìm xem quy tắc ngày cuối được định nghĩa ở mấy nơi.
-- Testability. Truyền ngày kiểm tra vào hàm để test không phụ thuộc ngày chạy máy.
-- Security. Chỉ dùng dữ liệu giả lập trong repo và ảnh demo, không đưa thông tin học viên thật vào log.
-- Performance. Chỉ tối ưu khi đo được thao tác chậm với bộ dữ liệu đại diện.
+## Đọc chất lượng từ nhiều tín hiệu
 
-> Đánh đổi • Test và review tốn thời gian ban đầu nhưng giúp phát hiện lỗi khi sửa code. Coverage cao vẫn có thể bỏ sót ngày biên. Bảng trên là thiết kế test, chưa có kết quả chạy.
+- Correctness và Reliability. So sánh đầu ra với yêu cầu, thử cả lỗi và tình huống lặp.
+- Maintainability và Testability. Có thể đổi ngưỡng ở một nơi và kiểm tra độc lập hay không?
+- Security và Performance. Kiểm tra quyền truy cập dữ liệu, đo thời gian với đầu vào đại diện trước khi tối ưu.
+- Static Analysis phát hiện một số vấn đề khi chưa chạy code. Code Review giúp đối chiếu thiết kế và ý định với yêu cầu.
+- Coverage cho biết phần code đã được chạy qua. Cyclomatic Complexity phản ánh số đường đi độc lập qua luồng điều khiển. Dùng chúng để chọn chỗ cần đọc kỹ.
+
+> Đánh đổi • Thêm test và review tốn thời gian. Ưu tiên các nhánh dễ sai hoặc có hậu quả lớn. Chạy qua mọi dòng vẫn có thể bỏ sót điểm 50 nếu bộ test chỉ thử 49 và 51.
 
 ## Nguồn tham khảo
-
-Đối chiếu ngày 20/12/2026. Ví dụ và đề xuất cho ServicePass dùng dữ liệu giả lập.
 
 - ISO · [ISO/IEC 25010:2023, mô tả công khai](https://www.iso.org/standard/78176.html)
 - Google Engineering Practices · [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
 
-*Code minh họa để đọc. Chưa thực thi trên .NET.*
+Đối chiếu ngày 20/12/2026. Ví dụ minh họa được viết riêng cho bài đọc.
 
 ---
 
-[ServicePass](../../README.md) · [Mục lục bài đọc](../01-learning/overview.md) · [Tiếp theo · SOLID Principles](../01-learning/solid.md)
+[Mục lục](overview.md) · [Bài tiếp theo · SOLID Principles](solid.md)

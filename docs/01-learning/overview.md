@@ -1,33 +1,35 @@
-# ServicePass • Đề xuất đề tài
-> Đề xuất giữ ServicePass và thu hẹp bản thử đầu tiên vào một khóa học trả phí theo đợt. Phạm vi này đang chờ mentor góp ý. Chưa có kết quả phỏng vấn hoặc ứng dụng để demo.
+# Software Engineering
+> Hãy bắt đầu từ một câu hỏi. Mình cần hiểu vấn đề, cải thiện code hay chọn cách thiết kế? Câu trả lời giúp chọn đúng phần để đọc.
 
-## Vấn đề đáng kiểm tra
-Một học viên đã trả 2 trong 3 triệu đồng. Hạn đóng đợt cuối là 15/09, còn quyền học đến hết 30/11. Nếu mở lịch và chỉ thấy ngày 30/11, học viên vẫn chưa biết tháng 9 cần chuẩn bị bao nhiêu tiền.
+![7 chủ đề Software Engineering](maps/overview.svg)
 
-Ví dụ giả lập này dẫn tới ba câu hỏi. Còn nợ bao nhiêu? Khi nào phải trả tiếp? Đã trả đủ thì còn được học đến ngày nào?
+[Tải bản XMind](maps/overview.xmind) · [Đọc dàn ý](maps/overview.md)
 
-![Mind Map • Tổng quan](maps/overview.svg)
+## Mục lục
 
-[Bản XMind](maps/overview.xmind) · [Dàn ý Markdown](maps/overview.md)
+| Bài đọc | Trọng tâm |
+| --- | --- |
+| [01 · Top-down Approach và XMind](top-down.md) | Chia việc tìm sách thành các bước nhỏ và xác định điểm dừng. |
+| [02 · Product Research](product-research.md) | Tìm lý do người học khó đặt phòng trước khi đề xuất giải pháp. |
+| [03 · Clean Code](clean-code.md) | Đọc và đặt lại tên cho hàm chuyển đổi thời gian. |
+| [04 · Code Quality](code-quality.md) | Kiểm tra trường hợp biên của quy tắc tính điểm. |
+| [05 · SOLID Principles](solid.md) | Nhận ra 5 nguyên tắc qua các tình huống thay đổi yêu cầu. |
+| [06 · 10 Design Patterns](design-patterns.md) | Phân biệt 3 nhóm qua 10 sơ đồ và ví dụ C#. |
+| [07 · Autonomy at Work](autonomy.md) | Tự quyết các việc trong phạm vi và báo sớm khi gặp trở ngại. |
 
-## Cần mentor quyết định
-- Có nên lấy học viên trả nhiều đợt làm nhóm đầu tiên và để gym cho lần kiểm chứng sau?
-- Trong 14 ngày, chỉ hiển thị hạn trả tiếp theo và cảnh báo hạn sử dụng trong app đã đủ chưa?
-- Mentor muốn xem bằng chứng nào trước khi duyệt đề tài?
+## Cách dùng tài liệu
 
-> Phạm vi tài liệu • Bảy chủ đề nhập môn, ba sơ đồ và một đề xuất. Các ví dụ C# chưa chạy. Bài tự thực hành và kết luận cá nhân sẽ được bổ sung sau.
+| Khi muốn biết | Đọc phần | Thử tự trả lời |
+| --- | --- | --- |
+| Nên giải quyết việc gì? | 01–02 · Top-down và Product Research | Bằng chứng nào sẽ khiến mình đổi hướng? |
+| Code có dễ hiểu và đáng tin không? | 03–04 · Clean Code và Code Quality | Có trường hợp nào code trông đúng nhưng chạy sai? |
+| Khi nào nên tách lớp? | 05–06 · SOLID và 10 Design Patterns | Phần nào thường thay đổi, phần nào phải ổn định? |
+| Làm sao chủ động mà vẫn phối hợp tốt? | 07 · Autonomy at Work | Việc nào tự quyết được, khi nào cần báo sớm? |
 
-## Đọc theo chủ đề
+## Cách tự kiểm tra sau mỗi bài
 
-1. [Top-down Approach và XMind](../01-learning/top-down.md)
-2. [Product Research](../01-learning/product-research.md)
-3. [Clean Code](../01-learning/clean-code.md)
-4. [Code Quality](../01-learning/code-quality.md)
-5. [SOLID Principles](../01-learning/solid.md)
-6. [10 Design Patterns](../01-learning/design-patterns.md)
-7. [Autonomy at Work](../01-learning/autonomy.md)
-8. [Đánh giá đề tài](../02-product/topic-selection.md)
+Gấp tài liệu lại. Giải thích khái niệm bằng một câu, đưa ra một ví dụ khác và chỉ ra một tình huống nên dùng cách đơn giản hơn. Các đoạn C# là ví dụ độc lập để đọc, chưa chạy kiểm thử.
 
 ---
 
-[ServicePass](../../README.md) · [Tiếp theo · Top-down Approach và XMind](../01-learning/top-down.md)
+[Cách tự học](README.md) · [Bài tiếp theo · Top-down Approach và XMind](top-down.md)

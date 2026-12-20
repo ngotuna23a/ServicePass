@@ -1,6 +1,6 @@
 # Tài liệu ServicePass
 
-[Bài đọc và Mind Map](01-learning/overview.md) · [Đánh giá đề tài](02-product/topic-selection.md)
+[Bài đọc và Mind Map](01-learning/overview.md) · [10 Design Patterns](01-learning/design-patterns.md) · [Đánh giá đề tài](02-product/topic-selection.md)
 
 [Trở về trang chủ](../README.md)
 
@@ -28,7 +28,7 @@ README gốc trình bày đề tài và tiến độ để mentor review. Thư m
 - Phân biệt giả thuyết, quan sát, quyết định và kết quả kiểm tra. Nêu nguồn và giới hạn bằng chứng. Chỉ dùng Mermaid nếu sơ đồ giúp hiểu quan hệ hoặc trình tự tốt hơn văn bản.
 - Dùng dữ liệu giả lập cho ví dụ công khai.
 
-## Cấu trúc bắt buộc cho bài nghiên cứu sau này
+## Gợi ý cho bài nghiên cứu độc lập
 
 | Section | Câu hỏi để người học tự trả lời |
 | --- | --- |
@@ -38,7 +38,7 @@ README gốc trình bày đề tài và tiến độ để mentor review. Thư m
 | Advantages and Disadvantages | Lợi ích, chi phí và giới hạn là gì? |
 | When to Use | Điều kiện nào phù hợp và khi nào nên tránh? |
 | Practical Example | Có thể tái hiện bài thực hành và kiểm tra kết quả thế nào? |
-| Application to ServicePass | Yêu cầu nào có liên quan? Chọn áp dụng, hoãn hay bỏ qua vì sao? |
+| Alternatives | Có cách đơn giản hơn không? Khi nào nên chọn cách đó? |
 | Key Takeaways | Người học tự rút ra điều gì và còn điểm nào chưa rõ? |
 | References | Đã sử dụng nguồn nào cho nhận định nào? |
 

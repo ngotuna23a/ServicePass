@@ -1,40 +1,39 @@
 # 05 • SOLID Principles
-SOLID gồm năm nguyên tắc thiết kế hướng đối tượng. Chúng giúp xác định phần nào cần thay đổi độc lập và phần nào cần giữ hành vi ổn định. Cách áp dụng phụ thuộc vào vấn đề thực tế.
+SOLID gồm 5 nguyên tắc thiết kế hướng đối tượng. Chúng giúp quản lý sự phụ thuộc giữa các thành phần khi yêu cầu thay đổi.
 
-| Nguyên tắc | Ý nghĩa và ví dụ ServicePass | Lợi ích và chi phí |
+| Nguyên tắc | Ý nghĩa và ví dụ | Lợi ích và giới hạn |
 | --- | --- | --- |
-| S • Single Responsibility | Gom phần có cùng lý do thay đổi. Tách quy tắc tính tiền khỏi việc in biên nhận. | Sửa mẫu in ít tác động đến phép tính. Chia quá nhỏ làm khó theo dõi luồng. |
-| O • Open/Closed | Khi có nhiều cách nhắc hạn, thêm quy tắc mới mà ít phải sửa luồng đang chạy. | Dễ mở rộng. Một quy tắc duy nhất có thể chỉ cần một hàm. |
-| L • Liskov Substitution | Mọi lớp thay thế phải giữ cam kết của kiểu gốc. Nếu cam kết trả số dư theo VND, lớp tự đổi sang nghìn đồng sẽ làm sai bên gọi. | Thay thế an toàn. Cần mô tả cả đơn vị, lỗi và trường hợp biên. |
-| I • Interface Segregation | Màn hình chỉ đọc số dư chỉ cần quyền đọc qua interface, không cần phụ thuộc thao tác ghi. | Giảm phụ thuộc. Quá nhiều interface nhỏ làm khó tìm đúng nơi sửa. |
-| D • Dependency Inversion | Logic nghiệp vụ phụ thuộc vào hợp đồng đọc dữ liệu. Lớp dùng SQL thực hiện hợp đồng đó. | Có thể thay nguồn dữ liệu khi test. Tốn thêm lớp nếu chưa có nhu cầu thay thế. |
+| S • Single Responsibility | Gom những gì thay đổi vì cùng một lý do. Tách tính điểm khỏi định dạng phiếu điểm. | Đổi mẫu phiếu ít ảnh hưởng cách tính. Chia nhỏ quá mức làm luồng khó đọc. |
+| O • Open/Closed | Cho phép mở rộng hành vi qua điểm thay thế ổn định. Thêm bộ xuất PDF bên cạnh CSV. | Giảm sửa luồng cũ. Tạo điểm mở rộng khi chỉ có một định dạng có thể là quá sớm. |
+| L • Liskov Substitution | Kiểu con phải giữ cam kết hành vi của kiểu gốc. Bộ đọc chỉ cho phép đọc không thể thay thế bộ lưu hứa hỗ trợ cả ghi. | Thay thế an toàn. Cần mô tả rõ đầu vào, đầu ra và cách báo lỗi. |
+| I • Interface Segregation | Mỗi bên chỉ phụ thuộc thao tác mình cần. Màn hình xem điểm chỉ cần đọc. | Giảm phụ thuộc thừa. Quá nhiều interface nhỏ gây khó tìm. |
+| D • Dependency Inversion | Quy tắc cấp cao và chi tiết triển khai cùng phụ thuộc vào hợp đồng trừu tượng. Lớp tra điểm chỉ biết IScoreReader. | Dễ thay nguồn dữ liệu. Tốn thêm lớp khi bài toán rất nhỏ. |
 
-## Ví dụ C# về ISP và DIP
-Cho hàm tính tiền nhận một nguồn chỉ có thao tác đọc. Khi kiểm thử, có thể cung cấp bản giả trả về 2 triệu mà không cần kết nối SQL Server.
+## Ví dụ C# • ISP và DIP
 
 ```csharp
-public interface IPaymentReader
+public interface IScoreReader
 {
-    decimal TotalPaid(int serviceId);
+    int ReadScore(int studentId);
 }
 
-public class BalanceQuery(IPaymentReader reader)
+public class GradeReport(IScoreReader reader)
 {
-    public decimal Remaining(int id, decimal fee)
-        => fee - reader.TotalPaid(id);
+    public string GetLabel(int id)
+        => reader.ReadScore(id) >= 50 ? "Pass" : "Fail";
 }
 ```
 
-> Tự kiểm tra • Nếu đã có tổng phí và tổng đã trả ở đầu vào, hàm tính số dư có cần biết IPaymentReader không? Hãy thử giải thích khi nào chỉ cần truyền hai số.
+Giả sử hợp đồng ReadScore trả điểm hợp lệ. GradeReport chỉ yêu cầu đọc. Khi test, có thể truyền vào một bộ đọc giả trả về 50 và kỳ vọng “Pass”. Khi dùng thật, bộ đọc có thể lấy dữ liệu từ tệp. Việc truyền đối tượng vào constructor là Dependency Injection, một cách thực hiện DIP.
+
+> Tự kiểm tra • Nếu điểm đã có sẵn, hàm xếp loại chỉ cần nhận một con số. Lúc nào việc thêm IScoreReader mới tạo ra lợi ích?
 
 ## Nguồn tham khảo
 
-Đối chiếu ngày 20/12/2026. Ví dụ và đề xuất cho ServicePass dùng dữ liệu giả lập.
-
 - Robert C. Martin · [Solid Relevance](https://blog.cleancoder.com/uncle-bob/2020/10/18/Solid-Relevance.html)
 
-*Code minh họa để đọc. Chưa thực thi trên .NET.*
+Đối chiếu ngày 20/12/2026. Ví dụ minh họa được viết riêng cho bài đọc.
 
 ---
 
-[ServicePass](../../README.md) · [Mục lục bài đọc](../01-learning/overview.md) · [Tiếp theo · 10 Design Patterns](../01-learning/design-patterns.md)
+[Mục lục](overview.md) · [Bài tiếp theo · 10 Design Patterns](design-patterns.md)

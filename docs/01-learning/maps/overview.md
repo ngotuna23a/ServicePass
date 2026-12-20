@@ -17,15 +17,15 @@
 
 ## Code Quality
 
-- Đúng số dư và ngày hạn
+- Đúng yêu cầu, dễ kiểm thử
 - Thử các trường hợp biên
 
 ## SOLID
 
-- Tách trách nhiệm thay đổi
+- Tách trách nhiệm
 - Giữ hợp đồng hành vi
 
-## Design Patterns
+## 10 Design Patterns
 
 - Tạo đối tượng • Cấu trúc
 - Hành vi • Chi phí áp dụng

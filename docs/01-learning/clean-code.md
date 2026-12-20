@@ -1,44 +1,46 @@
 # 03 • Clean Code
-Clean Code là cách viết để người đọc hiểu ý định, lần theo quy tắc và sửa đúng chỗ. Với ServicePass, người review cần nhìn vào phép tính và biết ngay từng số tiền biểu thị điều gì.
+Clean Code giúp người đọc hiểu ý định, tìm được chỗ cần sửa và dự đoán tác động của thay đổi. Tên tốt thường cho biết cả đơn vị đo lẫn ý nghĩa nghiệp vụ.
 
-## Cùng một phép tính, hai cách viết
-Trước khi đổi tên, người đọc phải đoán ý nghĩa của hai tham số.
+## Ví dụ • Đổi phút sang giây
 
-```csharp
-static decimal Calc(decimal a, decimal b) => a - b;
-```
-
-Sau khi đổi tên, tên hàm mô tả kết quả và tên tham số làm rõ thứ tự phép trừ.
+Trước khi đổi tên, người đọc phải đoán ý nghĩa của n và con số 60.
 
 ```csharp
-static decimal CalculateBalance(decimal totalFee, decimal totalPaid)
-    => totalFee - totalPaid;
+static long ConvertValue(int n) => n * 60L;
 ```
 
-Ví dụ đặt trong class Program. Với đầu vào 3_000_000m và 2_000_000m, kết quả mong đợi là 1_000_000m. Cả hai phiên bản đều giả định dữ liệu đã hợp lệ. Đổi tên chưa giải quyết trường hợp trả vượt.
+Sau khi đổi tên, người gọi nhìn thấy cả đơn vị đầu vào và đầu ra.
 
-## Năm câu hỏi khi đọc lại code
-| Nguyên tắc | Ví dụ áp dụng | Điểm cần tránh |
+```csharp
+static long MinutesToSeconds(int minutes)
+{
+    const int SecondsPerMinute = 60;
+    return (long)minutes * SecondsPerMinute;
+}
+```
+
+Với 2 phút, hai cách đều dự kiến cho 120 giây. Kiểu long giúp phép nhân đủ chỗ cho kết quả của mọi đầu vào int. Cả hai vẫn nhận số âm. Việc có cho phép thời lượng âm hay không cần một yêu cầu riêng.
+
+## Năm thói quen khi viết và sửa code
+
+| Nguyên tắc | Nên làm | Lưu ý |
 | --- | --- | --- |
-| Meaningful Names | Dùng paymentDueDate và expirationDate. | Tên chung như date1 và date2. |
-| Small Functions | Tách tính số dư khỏi hiển thị tiền. | Tách quá nhỏ khiến người đọc phải nhảy qua nhiều file. |
-| DRY | Dùng cùng quy tắc tính số dư ở hai màn hình. | Gộp hai quy tắc khác nghĩa chỉ vì công thức hôm nay giống nhau. |
-| KISS | Dùng phép trừ cho một cách tính. | Tạo nhiều class cho một phép tính cố định. |
-| YAGNI | Hoãn xử lý đa tiền tệ khi chỉ dùng VND. | Bỏ luôn validation cần cho dữ liệu hiện tại. |
+| Meaningful Names | Dùng tên mô tả ý nghĩa, đơn vị và hành động. | Tên dài vẫn mơ hồ nếu thiếu ngữ cảnh. |
+| Small Functions | Giữ một ý định chính cho mỗi hàm. | Chia quá nhỏ làm người đọc phải nhảy qua nhiều file. |
+| DRY | Giữ một nơi định nghĩa mỗi quy tắc. | Hai phép tính giống nhau có thể có lý do thay đổi khác nhau. |
+| KISS | Chọn giải pháp đơn giản đáp ứng yêu cầu. | Đừng bỏ qua lỗi đầu vào để giảm số dòng. |
+| YAGNI | Hoãn phần chỉ có thể cần trong tương lai. | Tiếp tục xử lý đầy đủ các yêu cầu đã xác nhận. |
 
-## Lợi ích và giới hạn
-Tên rõ và hàm tập trung giúp review nhanh hơn. Refactor cũng có chi phí. Hãy có ví dụ kiểm tra hành vi trước và sau khi sửa. Comment hữu ích khi giải thích vì sao ngày cuối vẫn được tính, thay vì đọc lại phép so sánh.
+## Khi nào nên refactor?
 
-> Tự kiểm tra • Viết lại tên biến d cho hai tình huống khác nhau là hạn trả tiền và ngày hết quyền học.
+Khi tên gây hiểu nhầm, logic lặp hoặc sửa một nơi thường làm hỏng nơi khác, hãy ghi lại hành vi hiện tại rồi thay đổi từng bước. Comment nên giải thích một quyết định khó thấy từ code. Viết lại code đang rõ chỉ để đồng nhất sở thích cá nhân có thể gây nhiễu khi review.
 
 ## Nguồn tham khảo
 
-Đối chiếu ngày 20/12/2026. Ví dụ và đề xuất cho ServicePass dùng dữ liệu giả lập.
-
 - Google Engineering Practices · [What to look for in a code review](https://google.github.io/eng-practices/review/reviewer/looking-for.html)
 
-*Code minh họa để đọc. Chưa thực thi trên .NET.*
+Đối chiếu ngày 20/12/2026. Ví dụ minh họa được viết riêng cho bài đọc.
 
 ---
 
-[ServicePass](../../README.md) · [Mục lục bài đọc](../01-learning/overview.md) · [Tiếp theo · Code Quality](../01-learning/code-quality.md)
+[Mục lục](overview.md) · [Bài tiếp theo · Code Quality](code-quality.md)
