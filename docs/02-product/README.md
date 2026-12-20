@@ -2,7 +2,7 @@
 
 [Trở về ServicePass](../../README.md)
 
-**Pending Research** — Kế hoạch này hướng dẫn người học thu thập bằng chứng trước khi đề xuất giữ, thu hẹp hoặc thay đổi đề tài. Chưa có dữ liệu người dùng, kết quả so sánh hay kết luận thị trường.
+**Desk research sơ bộ · Chờ kiểm chứng với người dùng** — Kế hoạch này hướng dẫn người học thu thập bằng chứng trước khi đề xuất giữ, thu hẹp hoặc thay đổi đề tài. Đã [đối chiếu mô tả công khai của ba công cụ](../01-learning/product-research.md). Chưa có phỏng vấn, kết quả dùng thử hoặc kết luận thị trường. [Xem đề xuất đề tài](topic-selection.md).
 
 ## 1. Market Research
 
@@ -31,7 +31,7 @@ Với mỗi tình huống, ghi bối cảnh, hành động, khó khăn, hậu qu
 
 ## 3. Existing Solutions và Competitor Analysis
 
-Xem xét cả phương án thay thế như lịch, ghi chú, bảng tính, công cụ theo dõi subscription và cổng của nhà cung cấp. Chỉ chọn sản phẩm cụ thể khi có nguồn hoặc điều kiện kiểm tra. Chưa đánh giá sản phẩm nào.
+Xem xét cả phương án thay thế như lịch, ghi chú, bảng tính, công cụ theo dõi subscription và cổng của nhà cung cấp. Chỉ chọn sản phẩm cụ thể khi có nguồn hoặc điều kiện kiểm tra. Chưa dùng thử sản phẩm theo kịch bản dưới đây.
 
 1. **Dùng cùng một kịch bản.** Giả lập một gói đã trả một phần, có ngày trả tiếp theo khác ngày hết hạn. Thử tra cứu số còn lại, xác định mốc gần nhất và ghi nhận thêm một lần trả.
 2. **Đối chiếu cùng tiêu chí.** Kiểm tra cách thể hiện hai loại hạn, lịch sử từng khoản, khả năng đối chiếu số dư, số bước thao tác, công sức duy trì và giới hạn bản miễn phí nếu có.

@@ -1,5 +1,7 @@
 # Tài liệu ServicePass
 
+[Bài đọc và Mind Map](01-learning/overview.md) · [Đánh giá đề tài](02-product/topic-selection.md)
+
 [Trở về trang chủ](../README.md)
 
 README gốc trình bày đề tài và tiến độ để mentor review. Thư mục này dành cho kế hoạch chi tiết, bài nghiên cứu và bằng chứng thực hành khi có.

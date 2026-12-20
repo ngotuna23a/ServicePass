@@ -1,5 +1,9 @@
 # Kế hoạch học Software Engineering
 
+[Bản tổng hợp 7 chủ đề và 3 Mind Map](overview.md) · [Đề xuất chọn đề tài](../02-product/topic-selection.md)
+
+Bài đọc phục vụ ôn tập. Chỉ cập nhật ma trận sau khi có phần tự diễn giải, bài làm và bằng chứng theo tiêu chí bên dưới.
+
 [Trở về ServicePass](../../README.md)
 
 Mục tiêu là để người học có thể giải thích một lựa chọn bằng ví dụ tự làm, chỉ ra giới hạn và bảo vệ quyết định trước mentor. Đây là kế hoạch học tập, chưa có kết quả đánh giá.

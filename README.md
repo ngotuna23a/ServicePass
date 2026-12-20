@@ -13,9 +13,13 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 | Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
 | Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
 | Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
-| Kết quả hiện có | Bản đề xuất và kế hoạch nghiên cứu. Chưa triển khai sản phẩm |
+| Kết quả hiện có | Bản đề xuất, bài đọc 7 chủ đề và đối chiếu sơ bộ. Chưa triển khai sản phẩm |
 
 **Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
+
+**Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Đề xuất này chưa thay đổi P0.
+
+[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Tổng hợp 7 chủ đề](docs/01-learning/overview.md) · [Mind Map ServicePass](docs/01-learning/maps/servicepass.svg)
 
 ## Table of Contents
 
@@ -85,9 +89,11 @@ Cho phép người dùng ghi nhận một dịch vụ và cập nhật các kho�
 | Nội dung | Trạng thái | Việc cần làm |
 | --- | --- | --- |
 | Market Research | Pending Research | Xác định nhóm người dùng, hoàn cảnh phát sinh vấn đề và hậu quả |
-| Existing Solutions | Pending Research | Tìm hiểu lịch, bảng tính, công cụ quản lý subscription và dịch vụ của nhà cung cấp |
-| Competitor Analysis | Pending Research | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
+| Existing Solutions | Desk research sơ bộ | Tìm hiểu lịch, bảng tính, công cụ quản lý subscription và dịch vụ của nhà cung cấp |
+| Competitor Analysis | Chờ dùng thử | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
 | Differentiation | Hypothesis | Kiểm tra lợi ích của việc xem cả thời hạn và nghĩa vụ thanh toán trong một hồ sơ cá nhân |
+
+**Đối chiếu ban đầu.** Google Calendar có task theo ngày, Sheets có thể cộng các khoản bằng SUM, còn Bobby giới thiệu tính năng quản lý subscription và nhắc hóa đơn. Cần thử xem việc đặt hai mốc và số dư cạnh nhau có thực sự giảm công sức nhập và tra cứu. [Nguồn và giới hạn](docs/01-learning/product-research.md).
 
 **Research Questions**
 
@@ -162,14 +168,18 @@ Các lựa chọn dưới đây phục vụ đánh giá ban đầu trên Windows
 
 | Chủ đề | Mục tiêu học |
 | --- | --- |
-| Top-down Approach using XMind | Phân rã từ nhu cầu đến câu hỏi, luồng và công việc có thể kiểm tra |
-| Product Research | Phân biệt giả định với bằng chứng và đánh giá phương án thay thế |
-| Clean Code | Đặt tên rõ nghĩa, chia method và kiểm tra hành vi sau refactor |
-| Code Quality | Tự review tính đúng, khả năng đọc và khả năng kiểm thử |
-| SOLID Principles | Giải thích năm nguyên tắc và cân nhắc chi phí tách trách nhiệm |
-| 10 Design Patterns | So sánh từng pattern với giải pháp đơn giản hơn, xác định khi nào nên dùng hoặc bỏ qua |
-| Autonomy at Work | Tự lập kế hoạch, xử lý trở ngại và biết khi nào cần xin ý kiến |
+| [Top-down Approach using XMind](docs/01-learning/top-down.md) | Phân rã từ nhu cầu đến câu hỏi, luồng và công việc có thể kiểm tra |
+| [Product Research](docs/01-learning/product-research.md) | Phân biệt giả định với bằng chứng và đánh giá phương án thay thế |
+| [Clean Code](docs/01-learning/clean-code.md) | Đặt tên rõ nghĩa, chia method và kiểm tra hành vi sau refactor |
+| [Code Quality](docs/01-learning/code-quality.md) | Tự review tính đúng, khả năng đọc và khả năng kiểm thử |
+| [SOLID Principles](docs/01-learning/solid.md) | Giải thích năm nguyên tắc và cân nhắc chi phí tách trách nhiệm |
+| [10 Design Patterns](docs/01-learning/design-patterns.md) | So sánh từng pattern với giải pháp đơn giản hơn, xác định khi nào nên dùng hoặc bỏ qua |
+| [Autonomy at Work](docs/01-learning/autonomy.md) | Tự lập kế hoạch, xử lý trở ngại và biết khi nào cần xin ý kiến |
 | arc42 và C4 Model · học thêm | Chọn nội dung và mức sơ đồ cần thiết để giải thích thiết kế sau này |
+
+[Xem Mind Map tổng quan](docs/01-learning/maps/overview.svg) · [Cách phân rã Top-down](docs/01-learning/top-down.md)
+
+Các bài đọc trên là tài liệu tham khảo. Ma trận bên dưới dành cho kết quả tự nghiên cứu và thực hành có thể kiểm tra.
 
 ### Learning Progress Matrix
 
@@ -212,8 +222,8 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Current Phase | Research & Topic Selection |
 | Completed | Đã soạn bản đề xuất, kế hoạch học tập và kế hoạch xác thực đề tài |
 | In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
-| Pending | Mind Map, bằng chứng nghiên cứu và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
-| Next Steps | Xin ý kiến về nhóm người dùng và P0, tự lập XMind, sau đó thu thập tình huống thực tế để kiểm tra giả thuyết |
+| Pending | Tự vẽ lại Mind Map, bằng chứng nghiên cứu và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
+| Next Steps | Xin ý kiến về nhóm người dùng và P0, tự phân rã một tình huống khác bằng XMind, sau đó thu thập tình huống thực tế để kiểm tra giả thuyết |
 
 ## 12. Documentation Index
 
@@ -234,4 +244,4 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 
 ## 14. References
 
-Chưa có nguồn nghiên cứu bên ngoài được kiểm chứng và sử dụng trong bản đề xuất. Các tình huống và số liệu minh họa không phải kết quả khảo sát. Nguồn sẽ được bổ sung cùng nhận định tương ứng sau khi người học kiểm tra.
+Nguồn kỹ thuật nằm cuối [từng bài đọc](docs/01-learning/overview.md). [Tài liệu sản phẩm](docs/01-learning/product-research.md) được dùng để đối chiếu sơ bộ các công cụ. Số tiền và ngày trong ví dụ là dữ liệu giả lập.
