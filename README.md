@@ -1,2 +1,237 @@
 # ServicePass
-A personal service subscription and payment management web application built with ASP.NET Core MVC, featuring software engineering research, architecture documentation and practical implementation.
+
+## Project Summary
+
+**ServicePass — Quản lý thời hạn dịch vụ và thanh toán cá nhân**
+
+Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày hết hạn sử dụng. ServicePass là ứng dụng Web được đề xuất để giúp cá nhân trả lời ba câu hỏi trong cùng một hồ sơ. **Dịch vụ còn hạn đến khi nào? Còn phải trả bao nhiêu? Khi nào đến hạn trả?**
+
+| Hạng mục | Thông tin |
+| --- | --- |
+| Current phase | Research & Topic Selection |
+| Project status | Proposed — Pending Mentor Review |
+| Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
+| Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
+| Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
+| Kết quả hiện có | Bản đề xuất và kế hoạch nghiên cứu. Chưa triển khai sản phẩm |
+
+**Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
+
+## Table of Contents
+
+| Đề tài và phạm vi | Kế hoạch và đánh giá |
+| --- | --- |
+| [1. Project Introduction](#1-project-introduction) | [8. Proposed Technology Stack](#8-proposed-technology-stack) |
+| [2. Target Users and Pain Points](#2-target-users-and-pain-points) | [9. Learning and Research](#9-learning-and-research) |
+| [3. Proposed Solution](#3-proposed-solution) | [10. Expected Outcomes and Success Criteria](#10-expected-outcomes-and-success-criteria) |
+| [4. Product Research](#4-product-research) | [11. Project Progress](#11-project-progress) |
+| [5. Proposed MVP Scope](#5-proposed-mvp-scope) | [12. Documentation Index](#12-documentation-index) |
+| [6. Core Features](#6-core-features) | [13. Open Questions for Mentor](#13-open-questions-for-mentor) |
+| [7. Feasibility and Limitations](#7-feasibility-and-limitations) | [14. References](#14-references) |
+
+## 1. Project Introduction
+
+### Background
+
+Gói gym, khóa học online và các subscription cá nhân có thể có thời hạn sử dụng và lịch thanh toán khác nhau. Với dịch vụ trả nhiều đợt, ngày hết quyền sử dụng và ngày đến hạn trả tiền là hai mốc riêng.
+
+### Motivation
+
+Đề tài tạo cơ hội học cách đi từ một tình huống đời thường đến yêu cầu có thể kiểm thử. Người học sẽ phải làm rõ ý nghĩa của ngày, số tiền và trạng thái trước khi chọn cách triển khai bằng C#.
+
+### Problem Statement
+
+**Hypothesis** — Khi thông tin nằm rải rác trong tin nhắn, hóa đơn và lịch cá nhân, người dùng có thể nhầm hai loại hạn hoặc phải cộng lại nhiều khoản để biết số dư. Chưa rõ khó khăn này xảy ra thường xuyên đến đâu và có đáng để người dùng nhập dữ liệu thủ công hay không.
+
+### Project Objectives
+
+- **Nghiên cứu** — Xác định ai gặp vấn đề, họ đang xử lý ra sao và bằng chứng nào đủ để chọn đề tài.
+- **Học tập** — Thực hành phân tích, thiết kế và đánh giá chất lượng. Trình bày được lý do chọn hoặc bỏ một kỹ thuật.
+- **Sản phẩm** — Nếu được duyệt, xây dựng một luồng cá nhân có thể demo từ ghi nhận dịch vụ đến kiểm tra hạn và số tiền còn phải trả.
+
+## 2. Target Users and Pain Points
+
+Các nhóm dưới đây là đối tượng dự kiến để khảo sát.
+
+| Nhóm người dùng | Pain Point giả định | Điều cần kiểm chứng |
+| --- | --- | --- |
+| Người mua gói gym hoặc khóa học có thời hạn | Khó nhớ ngày hết quyền sử dụng | Họ tra cứu hạn bằng cách nào và có từng bỏ lỡ không? |
+| Người dùng nhiều subscription cá nhân | Phải mở nhiều nơi để biết dịch vụ nào sắp hết hạn | Việc xem chung có giúp họ quyết định sớm hơn không? |
+| Người trả phí dịch vụ theo đợt | Khó đối chiếu số dư và phân biệt ngày trả với ngày hết hạn | Họ có cần xem cả hai mốc khi lập kế hoạch chi tiêu không? |
+
+> **Tình huống minh họa, dữ liệu giả lập.** Một khóa học giá 3.000.000 đồng, đã trả hai đợt mỗi đợt 1.000.000 đồng. Đợt cuối đến hạn ngày 15/09, quyền học kéo dài đến 30/11. Nếu chỉ ghi ngày kết thúc khóa học, người học có thể bỏ sót khoản 1.000.000 đồng cần trả trước đó.
+
+## 3. Proposed Solution
+
+Cho phép người dùng ghi nhận một dịch vụ và cập nhật các khoản đã trả trong cùng hồ sơ.
+
+| Nhóm thông tin | Dữ liệu dự kiến |
+| --- | --- |
+| Dịch vụ | Service name, Provider, Service status |
+| Thời hạn | Start date, Expiration date, Payment due date nếu có |
+| Thanh toán | Total amount, Paid amount, Remaining balance, Payment history |
+
+**Luồng sử dụng dự kiến**
+
+1. Nhập dịch vụ, nhà cung cấp, tổng phí, thời hạn sử dụng và ngày trả tiếp theo nếu có.
+2. Ghi từng khoản đã trả. Hệ thống dự kiến tổng hợp lịch sử để tính số còn lại.
+3. Mở lại hồ sơ để xem trạng thái sử dụng, số dư và ngày đến hạn thanh toán.
+4. Kiểm tra cảnh báo sắp hết hạn trong ứng dụng. Người dùng tự quyết định hành động tiếp theo.
+
+**Value Proposition · Hypothesis** — Việc đặt thời hạn dịch vụ cạnh tiến độ và nghĩa vụ thanh toán có thể giúp người dùng biết cần làm gì tiếp theo mà ít phải tra cứu nhiều nơi. Giá trị này cần được so sánh với công sức nhập liệu.
+
+## 4. Product Research
+
+| Nội dung | Trạng thái | Việc cần làm |
+| --- | --- | --- |
+| Market Research | Pending Research | Xác định nhóm người dùng, hoàn cảnh phát sinh vấn đề và hậu quả |
+| Existing Solutions | Pending Research | Tìm hiểu lịch, bảng tính, công cụ quản lý subscription và dịch vụ của nhà cung cấp |
+| Competitor Analysis | Pending Research | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
+| Differentiation | Hypothesis | Kiểm tra lợi ích của việc xem cả thời hạn và nghĩa vụ thanh toán trong một hồ sơ cá nhân |
+
+**Research Questions**
+
+- Lần gần nhất người dùng cần đối chiếu hạn và số tiền, họ thực hiện những bước nào?
+- Bước nào gây nhầm lẫn và hậu quả cụ thể là gì?
+- Khi nào cách làm hiện tại đã đủ tốt để người dùng không cần thêm một ứng dụng?
+
+**Validation Plan** — Thu thập tình huống đã ẩn danh, tìm phản ví dụ, sau đó so sánh các phương án với cùng một bài toán. Dựa trên bằng chứng để đề xuất giữ, thu hẹp hoặc đổi đề tài. [Kế hoạch Product Research](docs/02-product/README.md) trình bày cách thực hiện và tiêu chí lựa chọn.
+
+## 5. Proposed MVP Scope
+
+**Phạm vi chờ mentor review.** P0 là luồng tối thiểu đề xuất. P1 chỉ được cân nhắc khi P0 ổn định. P2 dự kiến để sau MVP ban đầu.
+
+| Priority | Phạm vi |
+| --- | --- |
+| P0 | Service Management, Payment Management, Basic Expiration Reminder, Essential Data Persistence, Input Validation |
+| P1 | Dashboard, Search and Filtering, Enhanced Payment History |
+| P2 | Advanced Data Management, Email Notification, Push Notification, Export, Advanced Analytics |
+
+**Out of Scope** — Online payment integration, Automatic renewal, AI integration, Mobile application, Attendance tracking, Session counting và Microservices.
+
+## 6. Core Features
+
+| Feature | Description | User Value | Priority | Status |
+| --- | --- | --- | --- | --- |
+| Service Management | Thêm, xem và sửa thông tin dịch vụ, ngày và trạng thái | Tra cứu quyền sử dụng | P0 | Proposed |
+| Payment Management | Ghi từng khoản thủ công, xem lịch sử cơ bản, số dư và hạn trả tiếp theo | Đối chiếu khoản còn phải trả | P0 | Proposed |
+| Basic Expiration Reminder | Đánh dấu dịch vụ sắp hết hạn ngay trong danh sách | Nhận biết hạn khi mở ứng dụng | P0 | Proposed |
+| Essential Data Persistence | Lưu và đọc lại dịch vụ cùng các khoản đã ghi | Tiếp tục theo dõi giữa các lần sử dụng | P0 | Proposed |
+| Input Validation | Kiểm tra trường bắt buộc, thứ tự ngày và số tiền | Giảm sai sót khi nhập | P0 | Proposed |
+| Dashboard | Tổng hợp dịch vụ và khoản còn phải trả | Nắm tình hình chung | P1 | Proposed |
+| Search and Filtering | Tìm theo tên, lọc theo trạng thái | Tra cứu nhanh khi danh sách dài | P1 | Proposed |
+| Enhanced Payment History | Lọc lịch sử theo khoảng thời gian và đối chiếu các đợt | Rà soát khoản đã trả theo kỳ | P1 | Proposed |
+| Advanced Data Management | Quản lý nhiều bản ghi cùng lúc | Giảm thao tác lặp | P2 | Proposed |
+| Email Notification | Gửi nhắc hạn qua email | Xem nhắc nhở ngoài ứng dụng | P2 | Proposed |
+| Push Notification | Gửi thông báo qua trình duyệt khi được phép | Nhận thông báo trên thiết bị | P2 | Proposed |
+| Export | Xuất bản ghi để dùng trong công cụ khác | Tự lưu và đối chiếu dữ liệu | P2 | Proposed |
+| Advanced Analytics | Phân tích chi phí qua nhiều kỳ | Nhận biết thay đổi chi tiêu | P2 | Proposed |
+
+## 7. Feasibility and Limitations
+
+Đánh giá sơ bộ dựa trên phạm vi đề xuất. Chưa có prototype hoặc kết quả thử nghiệm để xác nhận khả năng hoàn thành.
+
+| Khía cạnh | Đánh giá và rủi ro | Mitigation |
+| --- | --- | --- |
+| Technical Feasibility | Nhập liệu, tính số dư và so sánh ngày có thể chia thành các bài toán nhỏ. Tích hợp Web và lưu trữ còn chưa được thử. | Khi được duyệt, kiểm tra sớm một luồng ghi và đọc lại dữ liệu |
+| Time Feasibility | 14 ngày tương đương 42–56 giờ cho cả học, nghiên cứu, phát triển và kiểm thử. Thời gian dành cho code phụ thuộc kết quả chọn đề tài. | Ưu tiên một kịch bản P0, dành thời gian kiểm tra trước khi mở rộng |
+| Resource Constraints | Một developer mới học C# phải tự thiết kế, viết code và kiểm thử | Dùng dữ liệu giả lập, giới hạn số màn hình, tận dụng công cụ quen thuộc |
+| Business Feasibility | Chưa rõ nhu cầu đủ thường xuyên để duy trì thói quen nhập liệu | So sánh với cách làm hiện tại và hỏi về những lần người dùng từng bỏ ghi chép |
+
+**Scope Reduction Strategy** — Hoãn P2, sau đó bỏ P1 nếu thiếu thời gian. Nếu P0 vẫn quá rộng, đề nghị mentor giới hạn đối tượng vào một loại dịch vụ trả nhiều đợt và dùng một mốc nhắc hạn cố định. Giữ kiểm tra dữ liệu, lưu trữ và kiểm thử luồng chính. Mọi thay đổi P0 cần được xem xét lại.
+
+## 8. Proposed Technology Stack
+
+Các lựa chọn dưới đây phục vụ đánh giá ban đầu trên Windows. Chưa có quyết định kiến trúc cuối cùng.
+
+| Công nghệ hoặc công cụ | Lý do đề xuất |
+| --- | --- |
+| C# | Rèn lập trình hướng đối tượng và mô hình hóa quy tắc ngày, tiền |
+| .NET 10 LTS | Dùng một nền tảng chung cho ứng dụng và bài tập C# |
+| ASP.NET Core MVC | Tổ chức xử lý yêu cầu Web theo trách nhiệm của Model, View và Controller |
+| Razor Views | Tạo biểu mẫu và trang hiển thị từ phía server |
+| Bootstrap 5 | Giảm thời gian tự thiết kế bố cục, bảng và biểu mẫu |
+| SQL Server 2022 | Thực hành mô hình quan hệ giữa dịch vụ và các khoản thanh toán |
+| Entity Framework Core | Ánh xạ đối tượng C# với dữ liệu và thực hành truy vấn |
+| xUnit | Kiểm tra quy tắc tính số dư và các trường hợp biên về ngày |
+| GitHub | Quản lý phiên bản, bằng chứng học tập và phản hồi của mentor |
+| Visual Studio 2026 | Phát triển và debug C# trong môi trường Windows dự kiến |
+| XMind | Phân rã đề tài theo Top-down Approach và chỉ ra những giả định cần kiểm tra |
+
+## 9. Learning and Research
+
+| Chủ đề | Mục tiêu học |
+| --- | --- |
+| Top-down Approach using XMind | Phân rã từ nhu cầu đến câu hỏi, luồng và công việc có thể kiểm tra |
+| Product Research | Phân biệt giả định với bằng chứng và đánh giá phương án thay thế |
+| Clean Code | Đặt tên rõ nghĩa, chia method và kiểm tra hành vi sau refactor |
+| Code Quality | Tự review tính đúng, khả năng đọc và khả năng kiểm thử |
+| SOLID Principles | Giải thích năm nguyên tắc và cân nhắc chi phí tách trách nhiệm |
+| 10 Design Patterns | So sánh từng pattern với giải pháp đơn giản hơn, xác định khi nào nên dùng hoặc bỏ qua |
+| Autonomy at Work | Tự lập kế hoạch, xử lý trở ngại và biết khi nào cần xin ý kiến |
+| arc42 và C4 Model · học thêm | Chọn nội dung và mức sơ đồ cần thiết để giải thích thiết kế sau này |
+
+### Learning Progress Matrix
+
+Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cột được đánh giá độc lập theo [kế hoạch học tập](docs/01-learning/README.md). Không yêu cầu áp dụng cả 10 pattern vào MVP.
+
+| Topic | Research | Practice | Applied | Evidence |
+| --- | --- | --- | --- | --- |
+| Top-down Approach using XMind | — | — | — | — |
+| Product Research | — | — | — | — |
+| Clean Code | — | — | — | — |
+| Code Quality | — | — | — | — |
+| SOLID Principles | — | — | — | — |
+| Singleton | — | — | — | — |
+| Factory Method | — | — | — | — |
+| Builder | — | — | — | — |
+| Adapter | — | — | — | — |
+| Facade | — | — | — | — |
+| Decorator | — | — | — | — |
+| Strategy | — | — | — | — |
+| Observer | — | — | — | — |
+| Command | — | — | — | — |
+| State | — | — | — | — |
+| Autonomy at Work | — | — | — | — |
+| arc42 | — | — | — | — |
+| C4 Model | — | — | — | — |
+
+## 10. Expected Outcomes and Success Criteria
+
+| Kết quả dự kiến | Tiêu chí đánh giá |
+| --- | --- |
+| Learning outcomes | Người học tự giải thích được chủ đề, minh họa bằng bài làm và nêu giới hạn. Mỗi pattern có nhận xét riêng về khả năng áp dụng. |
+| Product outcomes | Có bằng chứng về tình huống sử dụng, cách xử lý hiện tại và lý do giữ, thu hẹp hoặc thay đổi đề tài. |
+| Documentation quality | Mentor có thể đi từ nhận định đến nguồn hoặc bài thực hành, mở được các link và phân biệt kế hoạch với kết quả. |
+| MVP completion · nếu được duyệt | Demo được P0 với dữ liệu giả lập. Mở lại thấy đúng số dư, phân biệt được hai loại hạn, cảnh báo đúng mốc và từ chối dữ liệu sai theo tiêu chí đã thống nhất. Có kết quả kiểm thử tái hiện được. |
+
+## 11. Project Progress
+
+| Hạng mục | Trạng thái thực tế |
+| --- | --- |
+| Current Phase | Research & Topic Selection |
+| Completed | Đã soạn bản đề xuất, kế hoạch học tập và kế hoạch xác thực đề tài |
+| In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
+| Pending | Mind Map, bằng chứng nghiên cứu và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
+| Next Steps | Xin ý kiến về nhóm người dùng và P0, tự lập XMind, sau đó thu thập tình huống thực tế để kiểm tra giả thuyết |
+
+## 12. Documentation Index
+
+| Tài liệu | Nội dung |
+| --- | --- |
+| [Documentation](docs/README.md) | Điều hướng, quy ước viết bài và cách ghi nguồn |
+| [Learning and Research](docs/01-learning/README.md) | Lộ trình học tập, bài thực hành và tiêu chí đánh giá |
+| [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
+| [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
+
+## 13. Open Questions for Mentor
+
+1. ServicePass có phù hợp với mục tiêu học Software Engineering và C# trong 14 ngày không?
+2. Năm tính năng P0 có quá rộng cho một developer mới học C# không? Nếu cần giảm, nên giới hạn luồng nào trước?
+3. Pain Points về hạn sử dụng và khoản trả nhiều đợt có đủ thực tế để khảo sát không? Nên bắt đầu với nhóm người dùng nào?
+4. Nên tập trung kiểm chứng điểm khác biệt nào so với lịch, bảng tính hoặc công cụ hiện có?
+5. Chủ đề nào cần nghiên cứu sâu hơn và mentor kỳ vọng bằng chứng thực hành ở mức nào?
+
+## 14. References
+
+Chưa có nguồn nghiên cứu bên ngoài được kiểm chứng và sử dụng trong bản đề xuất. Các tình huống và số liệu minh họa không phải kết quả khảo sát. Nguồn sẽ được bổ sung cùng nhận định tương ứng sau khi người học kiểm tra.
