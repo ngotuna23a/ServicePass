@@ -15,13 +15,13 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 | Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
 | Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
 | Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
-| Kết quả hiện có | Bản đề xuất, bài đọc 7 chủ đề và đối chiếu sơ bộ. Chưa triển khai sản phẩm |
+| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 8 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
 
 **Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
 
-**Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Đề xuất này chưa thay đổi P0.
+**Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Phạm vi P0 vẫn chờ duyệt.
 
-[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg)
+[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [8 Business Rules](docs/02-product/business-rules.md)
 
 ## Table of Contents
 
@@ -84,18 +84,25 @@ Cho phép người dùng ghi nhận một dịch vụ và cập nhật các kho�
 3. Mở lại hồ sơ để xem trạng thái sử dụng, số dư và ngày đến hạn thanh toán.
 4. Kiểm tra cảnh báo sắp hết hạn trong ứng dụng. Người dùng tự quyết định hành động tiếp theo.
 
-**Value Proposition · Hypothesis** — Việc đặt thời hạn dịch vụ cạnh tiến độ và nghĩa vụ thanh toán có thể giúp người dùng biết cần làm gì tiếp theo mà ít phải tra cứu nhiều nơi. Giá trị này cần được so sánh với công sức nhập liệu.
+### Điểm khác biệt cần kiểm chứng
+
+Với học viên trả phí tại nhiều trung tâm, ServicePass đề xuất gom các khóa vào một danh sách cá nhân. Mỗi hồ sơ tách **trạng thái sử dụng** khỏi **trạng thái thanh toán** và cho phép ghi các khoản có giá trị khác nhau.
+
+- Khi trả đủ ngày 15/09, học viên vẫn thấy quyền học còn đến hết 30/11.
+- Nếu khóa đã hết hạn nhưng còn nợ, hồ sơ vẫn giữ số dư và lịch sử. Tổng còn nợ có thể khác số phải đóng ở kỳ tiếp theo.
+
+Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 8 Business Rules và 7 tình huống kiểm tra](docs/02-product/business-rules.md).
 
 ## 4. Product Research
 
 | Nội dung | Trạng thái | Việc cần làm |
 | --- | --- | --- |
 | Market Research | Pending Research | Xác định nhóm người dùng, hoàn cảnh phát sinh vấn đề và hậu quả |
-| Existing Solutions | Desk research sơ bộ | Tìm hiểu lịch, bảng tính, công cụ quản lý subscription và dịch vụ của nhà cung cấp |
+| Existing Solutions | Đã đối chiếu 6 phương án qua nguồn công khai | Chọn cách làm phổ biến của học viên để so sánh trực tiếp |
 | Competitor Analysis | Chờ dùng thử | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
 | Differentiation | Hypothesis | Kiểm tra lợi ích của việc xem cả thời hạn và nghĩa vụ thanh toán trong một hồ sơ cá nhân |
 
-**Đối chiếu ban đầu.** Google Calendar có task theo ngày, Sheets có thể cộng các khoản bằng SUM, còn Bobby giới thiệu tính năng quản lý subscription và nhắc hóa đơn. Cần thử xem việc đặt hai mốc và số dư cạnh nhau có thực sự giảm công sức nhập và tra cứu. [Nguồn và giới hạn](docs/02-product/desk-research.md).
+**Kết quả đối chiếu sơ bộ** — Google Calendar, Google Sheets, Bobby và Sổ Thu Chi MISA giải quyết từng phần của bài toán. Payment Calendar đã hỗ trợ trả góp và subscription. Thinkific cho phép xem hạn học và giao dịch trong chi tiết đơn hàng. Nếu học viên đã tra cứu thuận tiện tại một cổng duy nhất, họ có thể không cần nhập lại dữ liệu. [Bảng so sánh, nguồn và kịch bản dùng thử](docs/02-product/desk-research.md).
 
 **Research Questions**
 
@@ -135,9 +142,13 @@ Cho phép người dùng ghi nhận một dịch vụ và cập nhật các kho�
 | Export | Xuất bản ghi để dùng trong công cụ khác | Tự lưu và đối chiếu dữ liệu | P2 | Proposed |
 | Advanced Analytics | Phân tích chi phí qua nhiều kỳ | Nhận biết thay đổi chi tiêu | P2 | Proposed |
 
+**Hướng cải tiến cần cân nhắc** — P0 chỉ cảnh báo sắp hết hạn sử dụng trong app và hiển thị riêng ngày trả tiếp theo. Nếu người dùng hay bỏ lỡ kỳ đóng tiền, đề xuất thử thêm cảnh báo thanh toán. Sau khi luồng chính ổn định, có thể thử dòng thời gian các lần trả ở P1 và phân tích chi phí theo tháng ở P2. Các ý tưởng này chưa làm thay đổi phạm vi MVP.
+
 ## 7. Feasibility and Limitations
 
-Đánh giá sơ bộ dựa trên phạm vi đề xuất. Chưa có prototype hoặc kết quả thử nghiệm để xác nhận khả năng hoàn thành.
+**Giới hạn của MVP** — Người dùng tự ghi các khoản đã trả. Thiếu một lần nhập sẽ làm sai số dư vì chưa có đồng bộ với nhà cung cấp. Ứng dụng chỉ lưu một hạn trả tiếp theo, chưa tự chia lịch trả và chưa gửi thông báo khi đóng ứng dụng. Một bảng tính có thể đã đáp ứng đủ nhu cầu này.
+
+Chưa có prototype hoặc kết quả dùng thử để xác nhận lợi ích và khả năng hoàn thành trong 14 ngày.
 
 | Khía cạnh | Đánh giá và rủi ro | Mitigation |
 | --- | --- | --- |
@@ -222,10 +233,10 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
 | Current Phase | Research & Topic Selection |
-| Completed | Đã soạn bản đề xuất, kế hoạch học tập và kế hoạch xác thực đề tài |
+| Completed | Đã soạn đề xuất và kế hoạch học tập, đối chiếu 6 phương án qua tài liệu và viết 8 Business Rules dự kiến |
 | In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
 | Pending | Tự vẽ lại Mind Map, bằng chứng nghiên cứu và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
-| Next Steps | Xin ý kiến về nhóm người dùng và P0, tự phân rã một tình huống khác bằng XMind, sau đó thu thập tình huống thực tế để kiểm tra giả thuyết |
+| Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Thu thập một tình huống ẩn danh và một phản ví dụ, thử cùng kịch bản với công cụ đang dùng, xin ý kiến mentor về P0 |
 
 ## 12. Documentation Index
 
@@ -234,6 +245,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Documentation](docs/README.md) | Điều hướng, quy ước viết bài và cách ghi nguồn |
 | [Learning and Research](docs/01-learning/README.md) | Lộ trình học tập, bài thực hành và tiêu chí đánh giá |
 | [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
+| [Business Rules](docs/02-product/business-rules.md) | 8 quy tắc đề xuất và 7 tình huống Given/When/Then để review |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
 
 ## 13. Open Questions for Mentor
@@ -241,7 +253,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 1. ServicePass có phù hợp với mục tiêu học Software Engineering và C# trong 14 ngày không?
 2. Năm tính năng P0 có quá rộng cho một developer mới học C# không? Nếu cần giảm, nên giới hạn luồng nào trước?
 3. Pain Points về hạn sử dụng và khoản trả nhiều đợt có đủ thực tế để khảo sát không? Nên bắt đầu với nhóm người dùng nào?
-4. Nên tập trung kiểm chứng điểm khác biệt nào so với lịch, bảng tính hoặc công cụ hiện có?
+4. Với khóa học trả nhiều đợt, chỉ cần tổng còn nợ và ngày trả tiếp theo hay cần thêm số tiền phải trả của riêng kỳ đó?
 5. Chủ đề nào cần nghiên cứu sâu hơn và mentor kỳ vọng bằng chứng thực hành ở mức nào?
 
 ## 14. References
