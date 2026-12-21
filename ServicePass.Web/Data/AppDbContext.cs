@@ -14,6 +14,12 @@ public class AppDbContext(DbContextOptions<AppDbContext> options)
     {
         base.OnModelCreating(builder);
         var periods = builder.Entity<ServicePeriod>();
+        var payments = builder.Entity<Payment>();
+        payments.ToTable("Payments", t => t.HasCheckConstraint("CK_Payment_Amount", "[Amount] > 0"));
+        payments.HasOne<ServicePeriod>().WithMany(p => p.Payments).HasForeignKey(p => p.ServicePeriodId)
+            .OnDelete(DeleteBehavior.Restrict);
+        payments.HasIndex(p => new { p.ServicePeriodId, p.RequestId }).IsUnique();
+        payments.HasIndex(p => new { p.ServicePeriodId, p.PaidOn });
         periods.HasOne<IdentityUser>().WithMany().HasForeignKey(p => p.OwnerId)
             .OnDelete(DeleteBehavior.Restrict);
         periods.HasIndex(p => new { p.OwnerId, p.EndDate });

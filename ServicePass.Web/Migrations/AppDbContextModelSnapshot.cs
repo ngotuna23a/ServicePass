@@ -153,6 +153,40 @@ namespace ServicePass.Web.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("ServicePass.Web.Models.Payment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18)
+                        .HasColumnType("decimal(18,0)");
+
+                    b.Property<DateOnly>("PaidOn")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("RequestId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ServicePeriodId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ServicePeriodId", "PaidOn");
+
+                    b.HasIndex("ServicePeriodId", "RequestId")
+                        .IsUnique();
+
+                    b.ToTable("Payments", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Payment_Amount", "[Amount] > 0");
+                        });
+                });
+
             modelBuilder.Entity("ServicePass.Web.Models.ServicePeriod", b =>
                 {
                     b.Property<int>("Id")
@@ -242,6 +276,15 @@ namespace ServicePass.Web.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("ServicePass.Web.Models.Payment", b =>
+                {
+                    b.HasOne("ServicePass.Web.Models.ServicePeriod", null)
+                        .WithMany("Payments")
+                        .HasForeignKey("ServicePeriodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("ServicePass.Web.Models.ServicePeriod", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityUser", null)
@@ -249,6 +292,11 @@ namespace ServicePass.Web.Migrations
                         .HasForeignKey("OwnerId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("ServicePass.Web.Models.ServicePeriod", b =>
+                {
+                    b.Navigation("Payments");
                 });
 #pragma warning restore 612, 618
         }

@@ -6,6 +6,9 @@ namespace ServicePass.Web.Models;
 public class ServicePeriod
 {
     public int Id { get; set; }
+    public List<Payment> Payments { get; } = [];
+    public decimal Paid => Payments.Sum(p => p.Amount);
+    public decimal Balance => TotalFee - Paid;
     public required string OwnerId { get; init; }
     [MaxLength(100)] public string Name { get; set; } = "";
     [MaxLength(100)] public string? Provider { get; set; }
