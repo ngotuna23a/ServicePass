@@ -2,7 +2,7 @@
 
 [Bản đề xuất](../../README.md) · [Quy tắc và Acceptance Criteria](../02-product/business-rules.md) · [Mẫu dùng thử](../02-product/walkthrough.md)
 
-**Bản dự thảo để review.** Đã chọn Multi-user và ASP.NET Core Identity. Chủ dự án đã chọn SQL Server 2022 và demo local. Chưa triển khai. Các mục giữ số thứ tự arc42 để dễ cập nhật theo tiến độ.
+**Bản dự thảo để review.** Đã chọn Multi-user và ASP.NET Core Identity. Chủ dự án đã chọn SQL Server 2022 và demo local. Đã triển khai tài khoản và hồ sơ dịch vụ trong bản local. Các mục giữ số thứ tự arc42 để dễ cập nhật theo tiến độ.
 
 ## 1. Mục tiêu và yêu cầu
 
@@ -23,6 +23,9 @@ Người dùng đọc thông tin từ nhà cung cấp và tự nhập vào Servi
 Bắt đầu với một ứng dụng web MVC và một cơ sở dữ liệu. Tách phép tính tiền và so sánh ngày khỏi giao diện để kiểm thử với ngày cố định. Tính số dư từ các khoản đã lưu, tránh duy trì hai số liệu có thể lệch nhau. Khi ghi, cần kiểm tra và lưu thay đổi cùng nhau để tránh tình trạng đã thêm khoản trả nhưng vẫn còn hạn chờ sai.
 
 ## 5. Thành phần và dữ liệu
+
+Bản đầu dùng [AppDbContext](../../ServicePass.Web/Data/AppDbContext.cs) cho Identity và ServicePeriods. [ServicesController](../../ServicePass.Web/Controllers/ServicesController.cs) lấy OwnerId từ tài khoản đăng nhập, lọc theo chủ sở hữu trước khi đọc hoặc sửa. [ServiceInput](../../ServicePass.Web/ViewModels/ServiceInput.cs) kiểm tra ngày và tiền. [Deadline](../../ServicePass.Web/Services/Deadline.cs) xác định trạng thái sử dụng theo ngày Việt Nam. Lịch sử thanh toán vẫn thuộc thiết kế dự kiến.
+
 
 [Xem C4 và ERD dự kiến](system-design.md). Tài khoản sở hữu từng hồ sơ dịch vụ. Khoản trả kế thừa quyền truy cập của hồ sơ.
 
@@ -53,7 +56,7 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 
 ## 10. Kịch bản chất lượng
 
-[Chiến lược kiểm thử và ma trận AC-01–28](../05-testing/strategy.md) · Chưa có kết quả chạy.
+[Chiến lược kiểm thử và ma trận AC-01–28](../05-testing/strategy.md) · 11 unit test đạt. Chưa chạy trên SQL Server.
 
 | Mục tiêu | Kiểm tra dự kiến | Điều kiện đạt |
 | --- | --- | --- |

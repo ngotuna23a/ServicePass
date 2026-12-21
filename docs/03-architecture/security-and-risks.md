@@ -2,7 +2,7 @@
 
 [arc42 §8 và §11](overview.md) · [Luồng lưu](system-design.md) · [Business Rules](../02-product/business-rules.md)
 
-**Yêu cầu thiết kế cho P0 · Chưa kiểm thử.** Mỗi người chỉ quản lý hồ sơ thuộc tài khoản của mình. Mentor review bằng dữ liệu giả lập, không có quyền xem mặc định trên tài khoản khác.
+**Yêu cầu thiết kế cho P0 · Đã thử truy cập chéo trên dữ liệu tạm. Chờ kiểm tra trên SQL Server.** Mỗi người chỉ quản lý hồ sơ thuộc tài khoản của mình. Mentor review bằng dữ liệu giả lập, không có quyền xem mặc định trên tài khoản khác.
 
 ## Ranh giới dữ liệu
 

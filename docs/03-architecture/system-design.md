@@ -2,7 +2,7 @@
 
 [arc42](overview.md) · [Business Rules](../02-product/business-rules.md) · [User Stories](../02-product/user-stories.md)
 
-**Dự thảo để review.** Đã chốt tài khoản riêng và ASP.NET Core Identity. Đã chọn MVC, EF Core và SQL Server 2022. Sơ đồ là thiết kế trước triển khai. Chưa tạo database hoặc triển khai ứng dụng.
+**Dự thảo để review.** Đã chốt tài khoản riêng và ASP.NET Core Identity. Đã chọn MVC, EF Core và SQL Server 2022. Sơ đồ là thiết kế trước triển khai. Migration đầu tiên có Identity và ServicePeriods. Chưa chạy migration trên SQL Server.
 
 ## C4 cấp 1 · System Context
 

@@ -2,7 +2,7 @@
 
 [ADR-002](decisions.md) · [Thiết kế dữ liệu](system-design.md) · [Quy ước hiện hành](../../AGENTS.md)
 
-**Cấu trúc đã chọn** · Chưa khởi tạo Solution. Ba lớp là cách chia trách nhiệm trong cùng ứng dụng. Chỉ Web cần triển khai.
+**Cấu trúc đã chọn** · Đã tạo [Solution](../../ServicePass.slnx) gồm ServicePass.Web và ServicePass.Tests. Ba lớp là cách chia trách nhiệm trong cùng ứng dụng. Chỉ Web cần triển khai.
 
 | Thành phần dự kiến | Trách nhiệm | Giới hạn |
 | --- | --- | --- |

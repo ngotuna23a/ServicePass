@@ -2,7 +2,14 @@
 
 [28 Acceptance Criteria](../02-product/business-rules.md) · [Rủi ro](../03-architecture/security-and-risks.md) · [Thiết kế dữ liệu](../03-architecture/system-design.md)
 
-**Kế hoạch · Chưa chạy.** Ưu tiên phát hiện sai số dư, truy cập chéo và mất dữ liệu trước khi kiểm tra tiện ích mở rộng. Dùng dữ liệu giả lập, ngày cố định theo giờ Việt Nam, hai tài khoản A và B cùng có gói tên Khóa A. Dùng database kiểm thử riêng, cùng loại với database dự kiến triển khai.
+**Kế hoạch kiểm thử P0.** Ưu tiên phát hiện sai số dư, truy cập chéo và mất dữ liệu trước khi kiểm tra tiện ích mở rộng. Dùng dữ liệu giả lập, ngày cố định theo giờ Việt Nam, hai tài khoản A và B cùng có gói tên Khóa A. Dùng database kiểm thử riêng, cùng loại với database dự kiến triển khai.
+
+## Kiểm tra bản đầu · 21/12/2026
+
+- .NET SDK 10.0.405 trên Linux. Chạy `dotnet test ServicePass.slnx` từ thư mục gốc. [11 trường hợp](../../ServicePass.Tests/Unit/PeriodTests.cs) đạt, gồm ngày biên, năm nhuận, phí nguyên dương và điều kiện nhập khoản kỳ tới.
+- Đã sinh SQL script và kiểm tra model khớp migration bằng EF Core. Chưa áp dụng migration trên SQL Server.
+- Smoke test trình duyệt với bản sao tạm dùng EF InMemory và giá trị phiên bản giả lập. Đăng ký, đăng nhập, đăng xuất, tạo và sửa hồ sơ thành công. Khoản kỳ tới vượt tổng phí bị từ chối. Tài khoản B đọc hoặc sửa hồ sơ A nhận 404, POST thiếu token nhận 400.
+- Cần chạy lại với SQL Server theo [README](../../README.md), kiểm tra dữ liệu sau khi khởi động lại và sửa cùng hồ sơ ở hai tab. Tab lưu sau phải nhận 409 và không ghi đè bản mới. Chưa xác nhận toàn bộ AC.
 
 ## Ma trận kiểm tra
 
@@ -38,4 +45,4 @@
 
 Khi sửa lỗi, lưu tình huống tái hiện, chạy lại trước và sau sửa, sau đó chạy nhóm AC liên quan. Trước demo, chạy toàn bộ P0 đã duyệt, gồm kiểm tra truy cập chéo và ghi đồng thời. Nếu còn sai số dư hoặc sai quyền, chưa đánh dấu đạt.
 
-Mỗi kết quả cần có commit, môi trường, ID, dữ liệu giả lập, mong đợi, thực tế, trạng thái và link bằng chứng đã rà soát. Phân biệt chưa chạy, bị chặn, đạt và lỗi. Chỉ thêm lệnh chạy cụ thể khi có Solution.
+Mỗi kết quả cần có commit, môi trường, ID, dữ liệu giả lập, mong đợi, thực tế, trạng thái và link bằng chứng đã rà soát. Phân biệt chưa chạy, bị chặn, đạt và lỗi.

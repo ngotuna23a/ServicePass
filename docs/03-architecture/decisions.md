@@ -2,7 +2,7 @@
 
 [arc42 §9](overview.md) · [C4 và ERD](system-design.md) · [Kiểm thử](../05-testing/strategy.md)
 
-**21/12/2026** · Chủ dự án đã xác nhận D1–D7. “Đã chọn” chỉ thể hiện lựa chọn của chủ dự án. Chưa có code hoặc xác nhận của mentor.
+**21/12/2026** · Chủ dự án đã xác nhận D1–D7. “Đã chọn” chỉ thể hiện lựa chọn của chủ dự án. Đã bắt đầu triển khai. Chờ mentor review.
 
 ## ADR-001 · Công nghệ web và lưu trữ · Đã chọn
 
@@ -36,4 +36,4 @@ Hai mốc có thể khác nhau. Hiện hai nhãn độc lập khi mở ứng d�
 | D6 | Dùng mã riêng cho mỗi lần gửi mới để chống ghi lặp | Cần ràng buộc duy nhất theo kỳ và mã gửi. Hai lần trả thật cùng số tiền vẫn hợp lệ |
 | D7 | Demo local bằng hai tài khoản giả lập | Chưa phát hành Internet. Nếu cần thử từ xa, đánh giá lại hosting và bảo vệ dữ liệu trước |
 
-D5 và D6 đã được phản ánh trong [ERD](system-design.md) và [BR-19–20, AC-25–28](../02-product/business-rules.md). Chưa tạo migration.
+D5 và D6 đã được phản ánh trong [ERD](system-design.md) và [BR-19–20, AC-25–28](../02-product/business-rules.md). Migration đầu tiên chỉ gồm Identity và kỳ dịch vụ.
