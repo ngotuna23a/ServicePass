@@ -15,13 +15,13 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 | Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
 | Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
 | Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
-| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 11 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
+| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 15 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
 
 **Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
 
-**Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí trực tiếp cho trung tâm theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Phạm vi P0 vẫn chờ duyệt.
+**Đề xuất để mentor duyệt** — Thử với người quản lý nhiều dịch vụ cá nhân. Khóa học trả theo đợt và gói gym trả một lần dùng chung một hồ sơ dịch vụ. [15 phản hồi](docs/02-product/survey-2026-12-21.md) gợi ý ưu tiên hai loại nhắc hạn. [User Stories](docs/02-product/user-stories.md) mô tả phạm vi chờ duyệt.
 
-[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [11 Business Rules](docs/02-product/business-rules.md)
+[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [15 Business Rules](docs/02-product/business-rules.md)
 
 ## Table of Contents
 
@@ -57,7 +57,7 @@ Gói gym, khóa học online và các subscription cá nhân có thể có thờ
 
 ## 2. Target Users and Pain Points
 
-Các nhóm dưới đây là đối tượng dự kiến để khảo sát.
+Ưu tiên thử với người quản lý nhiều gói, đối chiếu với người chỉ dùng một gói. Nhóm từ 4 gói trở lên mới có 3 phản hồi.
 
 | Nhóm người dùng | Pain Point giả định | Điều cần kiểm chứng |
 | --- | --- | --- |
@@ -73,16 +73,16 @@ Cho phép người dùng ghi nhận một dịch vụ và cập nhật các kho�
 
 | Nhóm thông tin | Dữ liệu dự kiến |
 | --- | --- |
-| Dịch vụ | Service name, Provider, Service status |
+| Dịch vụ | Tên, nhà cung cấp và loại tùy chọn, trạng thái tính từ ngày |
 | Thời hạn | Start date, Expiration date, Payment due date nếu có |
 | Thanh toán | Total amount, Paid amount, Remaining balance, Payment history |
 
 **Luồng sử dụng dự kiến**
 
-1. Nhập dịch vụ, nhà cung cấp, tổng phí, thời hạn sử dụng và ngày trả tiếp theo nếu có.
+1. Nhập tên, ngày bắt đầu, ngày cuối và tổng phí của một kỳ. Thêm hạn trả nếu biết.
 2. Ghi từng khoản đã trả. Hệ thống dự kiến tổng hợp lịch sử để tính số còn lại.
 3. Mở lại hồ sơ để xem trạng thái sử dụng, số dư và ngày đến hạn thanh toán.
-4. Kiểm tra cảnh báo sắp hết hạn trong ứng dụng. Người dùng tự quyết định hành động tiếp theo.
+4. Kiểm tra riêng cảnh báo sử dụng và thanh toán trong ứng dụng. Người dùng tự quyết định hành động tiếp theo.
 
 ### Điểm khác biệt cần kiểm chứng
 
@@ -91,7 +91,7 @@ Với học viên trả phí tại nhiều trung tâm, ServicePass đề xuất 
 - Khi trả đủ ngày 15/09, học viên vẫn thấy quyền học còn đến hết 30/11.
 - Nếu khóa đã hết hạn nhưng còn nợ, hồ sơ vẫn giữ số dư và lịch sử. Tổng còn nợ có thể khác số phải đóng ở kỳ tiếp theo.
 
-Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 11 Business Rules và 12 tình huống kiểm tra](docs/02-product/business-rules.md).
+Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 15 Business Rules và 18 tình huống kiểm tra](docs/02-product/business-rules.md).
 
 ## 4. Product Research
 
@@ -120,13 +120,13 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 
 | Priority | Phạm vi |
 | --- | --- |
-| P0 | Service Management, Payment Management, Basic Expiration Reminder, Essential Data Persistence, Input Validation |
-| P1 | Dashboard, Search and Filtering, Enhanced Payment History |
+| P0 | Service Management, Payment Management, Basic Expiration Reminder, Payment Reminder, Essential Data Persistence, Input Validation |
+| P1 | Dashboard, Search and Filtering, Enhanced Payment History, nhắc trước gia hạn, theo dõi buổi |
 | P2 | Advanced Data Management, Email Notification, Push Notification, Export, Advanced Analytics |
 
-Số dư chỉ tính học phí còn thiếu với trung tâm. Không suy ra số tiền kỳ tới hoặc số kỳ còn lại từ một ngày đến hạn. Quy tắc sửa khoản ghi nhầm và ngưỡng cảnh báo 7 ngày đang chờ duyệt.
+Số dư chỉ tính khoản còn thiếu với nhà cung cấp trong kỳ đang theo dõi. Không suy ra số tiền kỳ tới hoặc số kỳ còn lại từ một ngày đến hạn. Quy tắc sửa khoản ghi nhầm và ngưỡng cảnh báo 7 ngày đang chờ duyệt.
 
-**Out of Scope** — Khoản vay ngân hàng, tự chia lịch trả, Online payment integration, Automatic renewal, AI integration, Mobile application, Attendance tracking, Session counting và Microservices.
+**Out of Scope** — Khoản vay ngân hàng, tự chia lịch trả, Online payment integration, Automatic renewal, AI integration, Mobile application, Điểm danh tự động và Microservices.
 
 ## 6. Core Features
 
@@ -135,18 +135,21 @@ Số dư chỉ tính học phí còn thiếu với trung tâm. Không suy ra s�
 | Service Management | Thêm, xem, sửa dịch vụ và thời hạn. Trạng thái được tính theo ngày | Tra cứu quyền sử dụng | P0 | Proposed |
 | Payment Management | Ghi từng khoản thủ công, xem lịch sử cơ bản, số dư và hạn trả tiếp theo | Đối chiếu khoản còn phải trả | P0 | Proposed |
 | Basic Expiration Reminder | Đánh dấu dịch vụ sắp hết hạn ngay trong danh sách | Nhận biết hạn khi mở ứng dụng | P0 | Proposed |
+| Payment Reminder | Đánh dấu sắp đến hạn, đến hạn hôm nay hoặc quá hạn nếu còn thiếu và biết ngày trả | Phân biệt với hạn dùng | P0 | Proposed |
 | Essential Data Persistence | Lưu và đọc lại dịch vụ cùng các khoản đã ghi | Tiếp tục theo dõi giữa các lần sử dụng | P0 | Proposed |
 | Input Validation | Kiểm tra trường bắt buộc, thứ tự ngày và số tiền | Giảm sai sót khi nhập | P0 | Proposed |
 | Dashboard | Tổng hợp dịch vụ và khoản còn phải trả | Nắm tình hình chung | P1 | Proposed |
 | Search and Filtering | Tìm theo tên, lọc theo trạng thái | Tra cứu nhanh khi danh sách dài | P1 | Proposed |
 | Enhanced Payment History | Lọc lịch sử theo khoảng thời gian và đối chiếu các đợt | Rà soát khoản đã trả theo kỳ | P1 | Proposed |
+| Renewal Reminder | Nhắc trước ngày gia hạn do người dùng nhập | Có thời gian xem xét hủy | P1 | Proposed |
+| Session Tracking | Ghi số buổi theo điều kiện từng gói | Phân biệt buổi với ngày còn lại | P1 | Proposed |
 | Advanced Data Management | Quản lý nhiều bản ghi cùng lúc | Giảm thao tác lặp | P2 | Proposed |
 | Email Notification | Gửi nhắc hạn qua email | Xem nhắc nhở ngoài ứng dụng | P2 | Proposed |
 | Push Notification | Gửi thông báo qua trình duyệt khi được phép | Nhận thông báo trên thiết bị | P2 | Proposed |
 | Export | Xuất bản ghi để dùng trong công cụ khác | Tự lưu và đối chiếu dữ liệu | P2 | Proposed |
 | Advanced Analytics | Phân tích chi phí qua nhiều kỳ | Nhận biết thay đổi chi tiêu | P2 | Proposed |
 
-**Hướng cải tiến cần cân nhắc** — P0 chỉ cảnh báo sắp hết hạn sử dụng trong app và hiển thị riêng ngày trả tiếp theo. Nếu người dùng hay bỏ lỡ kỳ đóng tiền, đề xuất thử thêm cảnh báo thanh toán. Sau khi luồng chính ổn định, có thể thử dòng thời gian các lần trả ở P1 và phân tích chi phí theo tháng ở P2. Các ý tưởng này chưa làm thay đổi phạm vi MVP.
+**Giới hạn đề xuất** — P0 chỉ hiện cảnh báo khi mở ứng dụng. Lịch sử cơ bản nằm trong Payment Management. Với gói định kỳ, chỉ theo dõi một kỳ có ngày cuối và phí xác định. Chưa tự tạo kỳ mới. [Căn cứ ưu tiên và các lựa chọn mở](docs/02-product/user-stories.md).
 
 ## 7. Feasibility and Limitations
 
@@ -270,7 +273,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
 | Current Phase | Research & Topic Selection |
-| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 11 Business Rules, 12 tình huống kiểm tra, mẫu tĩnh và bản arc42 đầu tiên |
+| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 15 Business Rules, 18 tình huống kiểm tra, mẫu tĩnh và bản arc42 đầu tiên |
 | In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
 | Pending | Tự vẽ lại Mind Map, phỏng vấn và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
 | Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Thu thập một tình huống ẩn danh và một phản ví dụ, thử cùng kịch bản với công cụ đang dùng, xin ý kiến mentor về P0 |
@@ -282,7 +285,8 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Documentation](docs/README.md) | Điều hướng, quy ước viết bài và cách ghi nguồn |
 | [Learning and Research](docs/01-learning/README.md) | Lộ trình học tập, bài thực hành và tiêu chí đánh giá |
 | [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
-| [Business Rules](docs/02-product/business-rules.md) | 11 quy tắc đề xuất và 12 tình huống Given/When/Then để review |
+| [User Stories](docs/02-product/user-stories.md) | Liên kết ưu tiên, quy tắc và tiêu chí kiểm tra |
+| [Business Rules](docs/02-product/business-rules.md) | 15 quy tắc đề xuất và 18 tình huống Given/When/Then để review |
 | [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
 | [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
@@ -290,8 +294,8 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 ## 13. Open Questions for Mentor
 
 1. ServicePass có phù hợp với mục tiêu học Software Engineering và C# trong 14 ngày không?
-2. Năm tính năng P0 có quá rộng cho một developer mới học C# không? Nếu cần giảm, nên giới hạn luồng nào trước?
-3. Pain Points về hạn sử dụng và khoản trả nhiều đợt có đủ thực tế để khảo sát không? Nên bắt đầu với nhóm người dùng nào?
+2. Sáu nhóm P0 có quá rộng cho một developer mới học C# không? Nếu cần giảm, nên giới hạn luồng nào trước?
+3. Có nên thử hai loại cảnh báo trong app trước khi đầu tư vào thông báo ngoài ứng dụng?
 4. Với khóa học trả nhiều đợt, chỉ cần tổng còn nợ và ngày trả tiếp theo hay cần thêm số tiền phải trả của riêng kỳ đó?
 5. Demo local một người có đủ để đánh giá? Có cần sửa khoản đã ghi và dùng ngưỡng cảnh báo 7 ngày trong P0?
 6. Chủ đề nào cần nghiên cứu sâu hơn và mentor kỳ vọng bằng chứng thực hành ở mức nào?
