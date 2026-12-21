@@ -12,7 +12,7 @@ Mỗi dòng mô tả một nhu cầu dự kiến của người dùng. Các câu
 | US-02 | Mở lại lịch sử và số dư để biết còn thiếu bao nhiêu mà không cộng tay | 5/15 chọn lịch sử, 4/15 chọn theo dõi tiền | BR-03–08 · AC-03–07 |
 | US-03 | Biết khoản sắp đến hạn hoặc đã trễ dù gói vẫn còn dùng được | 7/15 chọn nhắc thanh toán | BR-08, 15 · AC-16–18 |
 | US-04 | Biết ngày cuối được dùng kể cả khi đã đóng đủ | 10/15 chọn nhắc hết hạn | BR-01, 06, 14 · AC-05, 15, 17 |
-| US-05 | Chỉnh phí hoặc sửa số tiền ghi nhầm mà không làm sai lịch sử | Rủi ro nhập tay, xác nhận trước khi sửa | BR-09–11 · AC-08–12 |
+| US-05 | Chỉnh phí, sửa hoặc hủy khoản ghi nhầm mà không làm sai lịch sử | Rủi ro nhập tay, xác nhận trước khi sửa | BR-09–11, 19–20 · AC-08–12, 25–28 |
 | US-06 | Ghi kỳ mới của gói định kỳ mà vẫn xem riêng kỳ cũ | 13/15 có trả hàng tháng, chưa đo mức chịu nhập lại | BR-12, 13 · AC-14 |
 | US-07 | Đăng ký, đăng nhập và chỉ xem hoặc sửa dữ liệu của mình | Quyết định Multi-user và Identity | BR-16 · AC-19–21 |
 | US-08 | Nhập riêng số tiền đợt tới nếu biết để phân biệt với tổng còn thiếu | Quyết định cho phép nhập tùy chọn | BR-17–18 · AC-22–24 |
@@ -30,5 +30,5 @@ Kiểm tra dữ liệu và khả năng đọc lại áp dụng cho mọi luồng
 
 1. Một gói đã trả trước có cần nhập tổng phí nếu người dùng chỉ muốn theo dõi ngày? Bản mẫu hiện vẫn yêu cầu phí.
 2. Khi trả một phần, cách xác nhận lại khoản kỳ tới có dễ hiểu không?
-3. Khi ghi trùng cả khoản, cần cơ chế hủy hay chỉ sửa số tiền? BR-10 chưa xử lý hủy giao dịch.
+3. Dòng đã hủy có đủ rõ để người dùng hiểu vì sao tổng đã trả giảm không?
 4. Người dùng có dự định mở app trước ngày đến hạn hay kỳ vọng thông báo bên ngoài?

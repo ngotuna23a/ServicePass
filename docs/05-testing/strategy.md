@@ -1,6 +1,6 @@
 # Chiến lược kiểm thử ServicePass
 
-[24 Acceptance Criteria](../02-product/business-rules.md) · [Rủi ro](../03-architecture/security-and-risks.md) · [Thiết kế dữ liệu](../03-architecture/system-design.md)
+[28 Acceptance Criteria](../02-product/business-rules.md) · [Rủi ro](../03-architecture/security-and-risks.md) · [Thiết kế dữ liệu](../03-architecture/system-design.md)
 
 **Kế hoạch · Chưa chạy.** Ưu tiên phát hiện sai số dư, truy cập chéo và mất dữ liệu trước khi kiểm tra tiện ích mở rộng. Dùng dữ liệu giả lập, ngày cố định theo giờ Việt Nam, hai tài khoản A và B cùng có gói tên Khóa A. Dùng database kiểm thử riêng, cùng loại với database dự kiến triển khai.
 
@@ -14,7 +14,8 @@
 | 13–14 | Integration | Gói trả một lần và kỳ độc lập không dùng chung lịch sử |
 | 15–18 | Unit | Trước ngưỡng, đúng ngưỡng, đúng ngày và ngày sau. Kiểm tra cả hai nhãn khi còn nợ |
 | 19–21 | Integration và E2E | Đăng nhập, đăng xuất, truy cập chéo. Kiểm tra cả kết quả hiển thị và dữ liệu sau yêu cầu bị từ chối |
-| 22–24 | Unit và Integration | Khoản kỳ tới tùy chọn, số dư và trả đủ. Kết quả chi tiết phụ thuộc quyết định BR-17–18 |
+| 22–24 | Unit và Integration | Khoản kỳ tới tùy chọn, số dư và trả đủ. Áp dụng BR-17–18 |
+| 25–28 | Integration và E2E | Kiểm tra quyền hủy, số dư sau hủy và khi gửi lại cùng mã hoặc mã mới |
 
 ## Kịch bản bổ sung
 
@@ -22,7 +23,7 @@
 | --- | --- | --- |
 | T1 · R2 | Hai phiên cùng đọc số dư 1 triệu và cùng ghi 700.000 | Chỉ một lần thành công, còn 300.000, lịch sử tăng một dòng |
 | T2 · R3 | Mô phỏng lỗi trong database test sau khi thêm khoản nhưng trước khi lưu xong thay đổi hạn | Đọc từ phiên khác vẫn thấy số dư, hạn và số dòng ban đầu |
-| T3 · R4 | Gửi lại cùng một yêu cầu 200.000 khi còn 1 triệu | Đề xuất chỉ ghi một lần với cùng mã yêu cầu. Hai thao tác mới cùng số tiền vẫn có thể hợp lệ. Chờ duyệt |
+| T3 · R4 | Gửi lại cùng một yêu cầu 200.000 khi còn 1 triệu | Chỉ ghi một lần với cùng mã yêu cầu. Hai thao tác mới cùng số tiền vẫn có thể hợp lệ. |
 | T4 · R5 | Gói kết thúc 29/02/2028, xem ngày 22/02, 29/02 và 01/03 | Sắp hết hạn, hết hạn hôm nay, đã hết hạn |
 | T5 · R1 | Phiên B mở lịch sử A, sửa khoản A hoặc gửi form ghi thiếu xác thực chống CSRF | Từ chối, không lộ dữ liệu A và không đổi số dư. Tách từng trường hợp để xác định nguyên nhân |
 | T6 · R8 | Xem log và ảnh bằng chứng sau lỗi đăng nhập hoặc nhập sai | Không chứa thông tin đăng nhập, dữ liệu form hoặc secret |

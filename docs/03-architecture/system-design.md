@@ -2,7 +2,7 @@
 
 [arc42](overview.md) · [Business Rules](../02-product/business-rules.md) · [User Stories](../02-product/user-stories.md)
 
-**Dự thảo để review.** Đã chốt tài khoản riêng và ASP.NET Core Identity. MVC, EF Core, SQL Server và cấu trúc bảng dưới đây là phương án thiết kế. Chưa tạo database hoặc triển khai ứng dụng.
+**Dự thảo để review.** Đã chốt tài khoản riêng và ASP.NET Core Identity. Đã chọn MVC, EF Core và SQL Server 2022. Sơ đồ là thiết kế trước triển khai. Chưa tạo database hoặc triển khai ứng dụng.
 
 ## C4 cấp 1 · System Context
 
@@ -48,6 +48,7 @@ erDiagram
     date StartDate
     date EndDate
     decimal TotalFee
+    binary RowVersion
     date NextDueDate
     decimal NextPaymentAmount
   }
@@ -56,6 +57,8 @@ erDiagram
     int ServicePeriodId FK
     date PaidOn
     decimal Amount
+    datetime CancelledAt
+    string RequestId
   }
 ```
 
@@ -83,10 +86,12 @@ erDiagram
 | Tài khoản và kỳ | OwnerId bắt buộc, tham chiếu tài khoản tồn tại | Lấy chủ từ phiên. Lọc theo chủ trước cả khi tổng hợp |
 | Kỳ dịch vụ | Tên bắt buộc, tổng phí dương, ngày đầu không sau ngày cuối | Khi giảm phí, đọc lại tổng đã ghi và từ chối nếu số dư âm |
 | Khoản trả | Khóa ngoại tới đúng kỳ, số tiền dương, ngày trả bắt buộc | Đọc theo chủ và kỳ, kiểm tra tổng sau thay đổi và phiên bản hồ sơ |
-| Kỳ tới | Cho phép trống. Nếu D4 được duyệt, có tiền thì bắt buộc có hạn và tiền dương | So sánh với số dư mới và xóa cả hai trường khi trả đủ |
+| Kỳ tới | Cho phép trống. Có tiền thì bắt buộc có hạn và tiền dương | So sánh với số dư mới và xóa cả hai trường khi trả đủ |
 
 Đề xuất chặn xóa dây chuyền lịch sử khi xóa kỳ hoặc tài khoản. Chưa có chức năng xóa tài khoản trong P0. Khóa ngoại không tự kiểm tra quyền người đang đăng nhập.
 
-ERD phía trên mô tả dữ liệu nghiệp vụ. Nếu chọn cơ chế phiên bản, thêm RowVersion trên kỳ và cập nhật kỳ trong mọi lần ghi khoản trả. Nếu duyệt D5, bổ sung thời điểm hủy, chỉ cộng khoản còn hiệu lực và giữ dòng cũ để tra cứu. Nếu duyệt D6, thêm mã yêu cầu và ràng buộc duy nhất ghép với mã kỳ. Gửi lại cùng mã nhưng khác nội dung phải bị từ chối.
+RowVersion là phương án kiểm soát đồng thời trên kỳ. Khi ghi, sửa hoặc hủy khoản, cập nhật cả kỳ trong cùng giao dịch. CancelledAt để trống khi khoản còn hiệu lực. Khi hủy, giữ dòng với thời điểm hủy và loại khỏi tổng.
+
+Đặt ràng buộc duy nhất ghép ServicePeriodId với RequestId. Cùng mã và nội dung thì trả kết quả đã ghi, khác nội dung thì từ chối. Luôn kiểm tra chủ sở hữu trước khi đối chiếu. Đề xuất lưu dấu nhận diện nội dung gốc để đối chiếu cả khi khoản đã được sửa. Không tạo lại khoản đã hủy khi phát lại yêu cầu cũ.
 
 [Xem D1–D7 và các lựa chọn thay thế](decisions.md) · [Kiểm thử T1–T6](../05-testing/strategy.md)

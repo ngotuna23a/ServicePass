@@ -4,7 +4,7 @@
 
 Một học viên có thể đã trả đủ nhưng vẫn còn ba tháng học. Ngược lại, khóa học có thể đã kết thúc mà học viên vẫn còn nợ. Vì vậy, hồ sơ cần trả lời riêng hai câu hỏi **còn được học đến ngày nào** và **còn phải trả bao nhiêu**.
 
-## 18 quy tắc cho MVP
+## 20 quy tắc cho MVP
 
 Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu tối đa một hạn trả tiếp theo do người dùng nhập. Ứng dụng ghi nhận khoản đã trả, không chuyển tiền hoặc tự chia kỳ.
 
@@ -26,8 +26,10 @@ Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu t�
 | BR-14 | Với khóa đang hiệu lực, còn 1–7 ngày thì báo sắp hết hạn. Ngày cuối hiện “Hết hạn hôm nay”. | Sau ngày cuối hiện “Đã hết hạn”. Khoản đã trả không chi phối cảnh báo này. |
 | BR-15 | Nếu số dư dương và có hạn trả, báo sắp đến hạn khi còn 1–7 ngày, đến hạn hôm nay khi còn 0 ngày, quá hạn từ hôm sau. | Không cảnh báo khi chưa biết hạn, còn trên 7 ngày hoặc đã trả đủ. Không ẩn cảnh báo nợ chỉ vì dịch vụ hết hạn. |
 | BR-16 | Chỉ người đăng nhập được quản lý dịch vụ của mình. Máy chủ xác định chủ sở hữu từ phiên đăng nhập. | Danh sách, chi tiết, lịch sử, cảnh báo và mọi thao tác ghi đều giới hạn theo chủ dịch vụ. |
-| BR-17 | Số tiền kỳ tới là tùy chọn. Đề xuất nếu nhập thì cần hạn trả, số tiền dương và không vượt số dư. | Nếu bỏ trống, hiển thị “Chưa xác định” khi còn nợ. Không điền bằng tổng còn thiếu. |
-| BR-18 | Khi trả đủ, xóa cả hạn và số tiền kỳ tới. Đề xuất sau khi sửa phí hoặc ghi, sửa khoản trả mà vẫn còn thiếu, yêu cầu xác nhận lại số tiền kỳ tới hoặc để trống. | Không tự phân bổ khoản trả. Khi mở lại nợ từ số dư 0, cả hai trường đều trống nếu chưa nhập lại. |
+| BR-17 | Số tiền kỳ tới là tùy chọn. Nếu nhập thì cần hạn trả, số tiền dương và không vượt số dư. | Nếu bỏ trống, hiển thị “Chưa xác định” khi còn nợ. Không điền bằng tổng còn thiếu. |
+| BR-18 | Khi trả đủ, xóa cả hạn và số tiền kỳ tới. Sau khi sửa phí hoặc ghi, sửa, hủy khoản trả mà vẫn còn thiếu, yêu cầu xác nhận lại số tiền kỳ tới hoặc để trống. | Không tự phân bổ khoản trả. Khi mở lại nợ từ số dư 0, cả hai trường đều trống nếu chưa nhập lại. |
+| BR-19 | Chủ hồ sơ có thể hủy khoản ghi nhầm sau xác nhận. Giữ dòng, thời điểm hủy và số tiền ban đầu của thao tác hủy. | Loại khoản đã hủy khỏi tổng, tính lại số dư và áp dụng BR-18. Không sửa hoặc trừ lại dòng đã hủy. Không hoàn tiền thực tế. |
+| BR-20 | Mỗi lần tạo khoản có mã yêu cầu riêng trong kỳ. Gửi lại cùng thao tác dùng lại mã. | Cùng mã và cùng dữ liệu chỉ ghi một lần. Cùng mã khác dữ liệu bị từ chối. Mã mới vẫn cho phép trả cùng số tiền nếu còn đủ số dư. |
 
 ## Cách đọc trạng thái
 
@@ -69,6 +71,10 @@ Mỗi dòng là một tình huống giả lập độc lập. Dữ liệu mặc 
 | AC-22 | Còn 1 triệu, hạn 15/09 | Nhập 400.000 cho kỳ tới rồi mở lại | Hiện 400.000 cạnh hạn trả và tổng còn thiếu 1 triệu riêng biệt | BR-17 |
 | AC-23 | Còn 1 triệu | Thử số tiền kỳ tới bằng 0, âm, vượt 1 triệu hoặc có tiền nhưng thiếu hạn | Từ chối từng trường hợp. Chấp nhận chỉ có hạn và không có số tiền | BR-17 |
 | AC-24 | Còn 1 triệu, kỳ tới 400.000 | Ghi 300.000, giữ hạn và bỏ số tiền kỳ tới, sau đó trả nốt 700.000 | Lần đầu còn 700.000, tiền kỳ tới chưa xác định. Lần sau cả hai trường chờ đều trống | BR-08, BR-18 |
+| AC-25 | Đã trả đủ 3 triệu, trong đó có khoản 1 triệu ghi nhầm | Chủ xác nhận hủy khoản này hai lần | Chỉ hủy một lần, còn thiếu 1 triệu, giữ dòng đã hủy, hạn trả và tiền kỳ tới chưa xác định, hạn học giữ nguyên | BR-18, BR-19 |
+| AC-26 | A có khoản đã ghi | B yêu cầu hủy, sau đó A mở hộp xác nhận và chọn quay lại | Cả hai lần đều giữ nguyên khoản trả và số dư | BR-16, BR-19 |
+| AC-27 | Còn 1 triệu | Gửi hai lần cùng mã và khoản 200.000, sau đó gửi lại mã đó với 300.000 | Chỉ thêm một dòng 200.000, còn 800.000, lần đổi dữ liệu bị từ chối | BR-20 |
+| AC-28 | Còn 1 triệu | Ghi hai khoản 200.000 với hai mã khác nhau | Thêm hai dòng hợp lệ, còn 600.000 | BR-04, BR-20 |
 
 ## Ngày biên và cảnh báo
 
@@ -78,7 +84,7 @@ Ngày cuối là mốc đã nhập theo thỏa thuận. Nếu nơi cung cấp ng
 
 ## Trả một phần và trả gộp
 
-Với số dư 1.000.000 đồng và khoản kỳ tới 400.000 đồng, BR-04 kiểm tra theo tổng còn thiếu. Các ví dụ sau độc lập và vẫn cần duyệt cách cập nhật thông tin kỳ tới.
+Với số dư 1.000.000 đồng và khoản kỳ tới 400.000 đồng, BR-04 kiểm tra theo tổng còn thiếu. Các ví dụ sau độc lập và áp dụng BR-17–18 khi cập nhật khoản kỳ tới.
 
 | Khoản thực trả | Số dư sau ghi | Cách ghi dự kiến |
 | --- | ---: | --- |
@@ -87,11 +93,10 @@ Với số dư 1.000.000 đồng và khoản kỳ tới 400.000 đồng, BR-04 k
 | 1.000.000 | 0 | Xóa cả hạn chờ và số tiền kỳ tới |
 | 1.000.001 | Không đổi | Từ chối toàn bộ |
 
-Phân biệt đóng gộp nhiều đợt của một kỳ dịch vụ với chia một khoản cho nhiều hồ sơ. Đề xuất hoãn phân bổ chéo hồ sơ. Với gói định kỳ, mỗi kỳ có lịch sử riêng theo BR-13.
+Phân biệt đóng gộp nhiều đợt của một kỳ dịch vụ với chia một khoản cho nhiều hồ sơ. Hoãn phân bổ chéo hồ sơ. Với gói định kỳ, mỗi kỳ có lịch sử riêng theo BR-13.
 
-## Chi tiết cần review
+## Giới hạn
 
-- Cách ràng buộc và xác nhận lại số tiền kỳ tới trong BR-17–18 và AC-22–24 là đề xuất thiết kế. Chủ dự án đã xác nhận trường này là tùy chọn.
-- Sửa số tiền cần xác nhận. Cần chọn cách xử lý khoản ghi trùng. Đề xuất cho hủy sau xác nhận, giữ dòng đã hủy, loại khỏi tổng và tính lại số dư. Chưa có quyết định thêm chức năng này. Hoàn tiền thực tế vẫn ngoài P0.
+Hủy khoản là hiệu chỉnh sổ ghi cá nhân. Không chuyển tiền, xóa vĩnh viễn hoặc tự phân bổ giữa các hồ sơ. Xem [D3–D6](../03-architecture/decisions.md).
 
 [Đề xuất đề tài](topic-selection.md) · [Đối chiếu 6 phương án](desk-research.md) · [Phạm vi MVP](../../README.md#5-proposed-mvp-scope)

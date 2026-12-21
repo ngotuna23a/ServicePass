@@ -12,7 +12,7 @@
 | Danh sách, chi tiết, lịch sử, số tổng và cảnh báo | Chủ hồ sơ | Lọc theo tài khoản trước khi tính tổng hoặc hiển thị, kể cả khi hai gói trùng tên |
 | Tạo kỳ | Người đã đăng nhập | Lấy OwnerId trên server. Form không được quyết định chủ sở hữu |
 | Sửa kỳ, ghi hoặc sửa khoản trả | Chủ hồ sơ | Đối chiếu tài khoản, kỳ và khoản trả trong cùng phạm vi. Kiểm tra lại khi lưu |
-| Xóa vĩnh viễn, đổi chủ, xem hộ | Chưa thuộc P0 | Không cung cấp luồng này. Việc hủy khoản ghi trùng còn chờ quyết định |
+| Xóa vĩnh viễn, đổi chủ, xem hộ | Chưa thuộc P0 | Không cung cấp luồng này. Chủ hồ sơ được hủy sau xác nhận và giữ dấu vết theo BR-19 |
 
 ## Yêu cầu trước demo
 
@@ -31,7 +31,7 @@ Mức dưới đây là ưu tiên xử lý theo hậu quả dự kiến, chưa p
 | R1 | Cao | Lộ hoặc sửa dữ liệu tài khoản khác | AC-19–21. Nếu thấy cả số tổng của người khác, dừng demo và sửa quyền trước |
 | R2 | Cao | Hai lần ghi đồng thời khiến số dư âm | Kiểm tra phiên bản kỳ và lưu trong giao dịch. Chỉ một khoản được chấp nhận khi tổng vượt phí |
 | R3 | Cao | Lỗi giữa lúc ghi để lại hạn trả sai | Thử gián đoạn trước khi hoàn tất. Đọc lại phải có toàn bộ trạng thái cũ hoặc mới |
-| R4 | Cao | Ghi trùng nhưng cả hai khoản đều hợp lệ | Thử gửi lại một lần lưu. Cần chốt xử lý gửi lặp và hủy khoản đã ghi |
+| R4 | Cao | Ghi trùng nhưng cả hai khoản đều hợp lệ | Thử gửi lại một lần lưu. Kiểm tra AC-25–28 cho hủy và chống gửi lặp |
 | R5 | Vừa | Cảnh báo sai ngày hoặc không được nhìn thấy | AC-15–18 với ngày cố định. Khảo sát riêng kênh nhắc, không hứa nhắc ngoài app |
 | R6 | Vừa | Người dùng bỏ cập nhật | So sánh số thao tác khi tạo và ghi lần hai. Giữ dữ liệu kỳ tới tùy chọn |
 | R7 | Cao | Không đủ 49 giờ | Nếu ngày 7 chưa lưu và đọc riêng được hai tài khoản, hoãn P1/P2 và review P0. Giữ kiểm thử quyền và tiền |

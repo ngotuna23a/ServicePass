@@ -15,19 +15,19 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 | Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
 | Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
 | Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
-| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 18 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
+| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 20 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
 
 **Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
 
 **Chủ dự án xác nhận ngày 21/12/2026** · Ưu tiên cá nhân quản lý nhiều dịch vụ trả phí. Mỗi tài khoản có dữ liệu riêng. [Xem thiết kế C4 và ERD dự kiến](docs/03-architecture/system-design.md). Mentor chưa phản hồi.
 
-[Xem 4 màn hình](docs/02-product/user-flow.md) · [Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [18 Business Rules](docs/02-product/business-rules.md)
+[Xem 4 màn hình](docs/02-product/user-flow.md) · [Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [20 Business Rules](docs/02-product/business-rules.md)
 
 ## Table of Contents
 
 | Đề tài và phạm vi | Kế hoạch và đánh giá |
 | --- | --- |
-| [1. Project Introduction](#1-project-introduction) | [8. Proposed Technology Stack](#8-proposed-technology-stack) |
+| [1. Project Introduction](#1-project-introduction) | [8. Technology Stack](#8-technology-stack) |
 | [2. Target Users and Pain Points](#2-target-users-and-pain-points) | [9. Learning and Research](#9-learning-and-research) |
 | [3. Proposed Solution](#3-proposed-solution) | [10. Expected Outcomes and Success Criteria](#10-expected-outcomes-and-success-criteria) |
 | [4. Product Research](#4-product-research) | [11. Project Progress](#11-project-progress) |
@@ -91,7 +91,7 @@ Với học viên trả phí tại nhiều trung tâm, ServicePass đề xuất 
 - Khi trả đủ ngày 15/09, học viên vẫn thấy quyền học còn đến hết 30/11.
 - Nếu khóa đã hết hạn nhưng còn nợ, hồ sơ vẫn giữ số dư và lịch sử. Tổng còn nợ có thể khác số phải đóng ở kỳ tiếp theo.
 
-Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 18 Business Rules và 24 tình huống kiểm tra](docs/02-product/business-rules.md).
+Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 20 Business Rules và 28 tình huống kiểm tra](docs/02-product/business-rules.md).
 
 ## 4. Product Research
 
@@ -116,7 +116,7 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 
 ## 5. Proposed MVP Scope
 
-**Đã chọn P0 cho 14 ngày.** Hỗ trợ trả một lần, nhiều đợt hoặc nhập thủ công từng kỳ. Cho phép nhập số tiền kỳ tới nếu biết và sửa khoản đã ghi sau xác nhận. Cả hai loại hạn mặc định cảnh báo trước 7 ngày trong app. Email để sau MVP. P1 và P2 vẫn là đề xuất.
+**Đã chọn P0 cho 14 ngày.** Hỗ trợ trả một lần, nhiều đợt hoặc nhập thủ công từng kỳ. Cho phép nhập số tiền kỳ tới nếu biết và sửa hoặc hủy khoản đã ghi sau xác nhận, giữ dấu vết và chống gửi lặp. Cả hai loại hạn mặc định cảnh báo trước 7 ngày trong app. Email để sau MVP. P1 và P2 vẫn là đề xuất.
 
 | Priority | Phạm vi |
 | --- | --- |
@@ -180,13 +180,13 @@ Ngày 1 tính từ khi thống nhất bắt đầu đợt triển khai. Chưa �
 
 **Scope Reduction Strategy** — Hoãn P2, sau đó bỏ P1 nếu thiếu thời gian. Nếu P0 vẫn quá rộng, đề nghị mentor giới hạn đối tượng vào một loại dịch vụ trả nhiều đợt và dùng một mốc nhắc hạn cố định. Giữ kiểm tra dữ liệu, lưu trữ và kiểm thử luồng chính. Mọi thay đổi P0 cần được xem xét lại.
 
-## 8. Proposed Technology Stack
+## 8. Technology Stack
 
-[7 điểm cần chủ dự án chốt](docs/03-architecture/decisions.md#đề-nghị-chủ-dự-án-chốt) · [Cấu trúc Solution dự kiến](docs/03-architecture/project-structure.md)
+[7 quyết định đã xác nhận](docs/03-architecture/decisions.md) · [Cấu trúc Solution dự kiến](docs/03-architecture/project-structure.md)
 
-Đã chọn ASP.NET Core Identity cho đăng ký và đăng nhập. Các lựa chọn còn lại trong [thiết kế arc42](docs/03-architecture/overview.md) là dự kiến. Multi-user làm tăng thời gian kiểm thử trong ngân sách 49 giờ.
+Đã chọn ASP.NET Core Identity cho đăng ký và đăng nhập. Đã chốt MVC, EF Core, SQL Server 2022 và xUnit theo [arc42](docs/03-architecture/overview.md). Demo local bằng hai tài khoản giả lập. Multi-user làm tăng thời gian kiểm thử trong ngân sách 49 giờ.
 
-| Công nghệ hoặc công cụ | Lý do đề xuất |
+| Công nghệ hoặc công cụ | Lý do lựa chọn |
 | --- | --- |
 | C# | Rèn lập trình hướng đối tượng và mô hình hóa quy tắc ngày, tiền |
 | .NET 10 LTS | Dùng một nền tảng chung cho ứng dụng và bài tập C# |
@@ -276,7 +276,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
 | Current Phase | System Design |
-| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 18 Business Rules, 24 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42 |
+| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 20 Business Rules, 28 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42 |
 | In Progress | Thiết kế hệ thống và tiếp tục kiểm chứng nhu cầu. Chưa có kết quả đánh giá của mentor. |
 | Pending | Tự vẽ lại Mind Map, thực hành, tự thử công cụ nếu có điều kiện và nhận mentor review. Chưa triển khai sản phẩm. |
 | Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · So sánh với Payment Calendar bằng dữ liệu giả lập nếu có iPhone. Ghi giới hạn và xin mentor review |
@@ -289,12 +289,12 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Learning and Research](docs/01-learning/README.md) | Lộ trình học tập, bài thực hành và tiêu chí đánh giá |
 | [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
 | [User Stories](docs/02-product/user-stories.md) | Liên kết ưu tiên, quy tắc và tiêu chí kiểm tra |
-| [Business Rules](docs/02-product/business-rules.md) | 18 quy tắc đề xuất và 24 tình huống Given/When/Then để review |
+| [Business Rules](docs/02-product/business-rules.md) | 20 quy tắc đề xuất và 28 tình huống Given/When/Then để review |
 | [User Flow và Wireframe](docs/02-product/user-flow.md) | 4 màn hình, luồng ghi tiền và 3 bài thử |
 | [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
 | [Quyền và rủi ro](docs/03-architecture/security-and-risks.md) | Phạm vi từng tài khoản, dữ liệu riêng và 8 rủi ro |
-| [Testing Strategy](docs/05-testing/strategy.md) | Kế hoạch cho 24 AC, kiểm tra đồng thời và E2E. Chưa chạy |
-| [5 ADR](docs/03-architecture/decisions.md) | 2 quyết định đã chọn và 3 phương án kỹ thuật chờ duyệt |
+| [Testing Strategy](docs/05-testing/strategy.md) | Kế hoạch cho 28 AC, kiểm tra đồng thời và E2E. Chưa chạy |
+| [5 ADR](docs/03-architecture/decisions.md) | 5 quyết định đã chọn, chờ triển khai |
 | [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
 
@@ -303,7 +303,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 1. ServicePass có phù hợp với mục tiêu học Software Engineering và C# trong 14 ngày không?
 2. Bảy nhóm P0 có quá rộng cho một developer mới học C# không? Nếu cần giảm, nên giới hạn luồng nào trước?
 3. Có nên thử hai loại cảnh báo trong app trước khi đầu tư vào thông báo ngoài ứng dụng?
-4. Có nên yêu cầu xác nhận lại số tiền kỳ tới sau mỗi lần trả một phần?
+4. Luồng xác nhận lại số tiền kỳ tới sau khi trả một phần có dễ hiểu không?
 5. Demo hai tài khoản và kiểm thử quyền AC-19–21 đã đủ cho đợt review đầu chưa?
 6. Chủ đề nào cần nghiên cứu sâu hơn và mentor kỳ vọng bằng chứng thực hành ở mức nào?
 

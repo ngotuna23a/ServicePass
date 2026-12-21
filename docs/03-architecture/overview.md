@@ -2,7 +2,7 @@
 
 [Bản đề xuất](../../README.md) · [Quy tắc và Acceptance Criteria](../02-product/business-rules.md) · [Mẫu dùng thử](../02-product/walkthrough.md)
 
-**Bản dự thảo để review.** Đã chọn Multi-user và ASP.NET Core Identity. Thiết kế lưu trữ và môi trường triển khai còn chờ review. Các mục giữ số thứ tự arc42 để dễ cập nhật theo tiến độ.
+**Bản dự thảo để review.** Đã chọn Multi-user và ASP.NET Core Identity. Chủ dự án đã chọn SQL Server 2022 và demo local. Chưa triển khai. Các mục giữ số thứ tự arc42 để dễ cập nhật theo tiến độ.
 
 ## 1. Mục tiêu và yêu cầu
 
@@ -16,9 +16,9 @@ Một người vừa học C# vừa phát triển trong 14 ngày, dự kiến 42
 
 Người dùng đọc thông tin từ nhà cung cấp và tự nhập vào ServicePass. Ứng dụng trả về tình trạng dựa trên dữ liệu đã ghi. Nhà cung cấp là nguồn thông tin bên ngoài, không có luồng API. Người dùng tự thanh toán bên ngoài ứng dụng. Một khoản vay riêng không thuộc số dư học phí.
 
-## 4. Chiến lược đề xuất
+## 4. Chiến lược đã chọn
 
-[Ba lớp logic và quy ước C#](project-structure.md) · Phương án triển khai trong một Web project.
+[Ba lớp logic và quy ước C#](project-structure.md) · Tổ chức trong một Web project.
 
 Bắt đầu với một ứng dụng web MVC và một cơ sở dữ liệu. Tách phép tính tiền và so sánh ngày khỏi giao diện để kiểm thử với ngày cố định. Tính số dư từ các khoản đã lưu, tránh duy trì hai số liệu có thể lệch nhau. Khi ghi, cần kiểm tra và lưu thay đổi cùng nhau để tránh tình trạng đã thêm khoản trả nhưng vẫn còn hạn chờ sai.
 
@@ -42,7 +42,7 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 
 ## 9. Quyết định của chủ dự án ngày 21/12/2026
 
-[5 ADR và 7 điểm cần duyệt](decisions.md) phân biệt lựa chọn đã chốt với phương án đang cân nhắc.
+[5 ADR và 7 quyết định đã chốt](decisions.md) ghi nhận lựa chọn của chủ dự án, chưa có mentor review.
 
 | Quyết định | Lý do và hệ quả |
 | --- | --- |
@@ -53,7 +53,7 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 
 ## 10. Kịch bản chất lượng
 
-[Chiến lược kiểm thử và ma trận AC-01–24](../05-testing/strategy.md) · Chưa có kết quả chạy.
+[Chiến lược kiểm thử và ma trận AC-01–28](../05-testing/strategy.md) · Chưa có kết quả chạy.
 
 | Mục tiêu | Kiểm tra dự kiến | Điều kiện đạt |
 | --- | --- | --- |
@@ -64,6 +64,7 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 | Độc lập hai mốc | AC-05, AC-06, AC-10 | Thay đổi thanh toán giữ nguyên ngày cuối. Hết hạn học vẫn xem được số dư |
 | Dễ hiểu | Phiếu A, B và tình huống thiếu dữ liệu | Ghi từng câu trả lời đúng hoặc sai, đặc biệt trường hợp không suy ra được số tiền kỳ sau |
 | Lưu bền vững | Đóng và khởi động lại ứng dụng sau AC-04 | Đủ 3 khoản, còn 700.000 đồng, hạn trả 15/09, hạn học 30/11 |
+| Hủy và chống ghi lặp | AC-25–28 | Giữ dấu vết, không trừ hoặc ghi lặp cùng yêu cầu |
 
 ## 11. Rủi ro
 

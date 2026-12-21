@@ -38,6 +38,10 @@ flowchart TD
 
 Nếu đã trả đủ, ẩn thao tác ghi thêm. Khi sửa một khoản đã có, thay số tiền trên đúng dòng trong bản xem trước và kiểm tra lại tổng theo BR-10. Nếu lưu thất bại, giữ nguyên hồ sơ đã lưu và báo lỗi trước khi thử lại.
 
+## Sửa sai và gửi lại
+
+Chủ hồ sơ xem trước số dư và xác nhận trước khi hủy. Dòng đã hủy vẫn hiện trong lịch sử, không cộng vào tổng. Khi gửi lại yêu cầu tạo khoản do mất kết nối, dùng lại mã của lần gửi đầu. Xem [AC-25–28](business-rules.md).
+
 ## Ba bài thử cho mentor
 
 | Tác vụ | Câu hỏi khi quan sát | Dấu hiệu cần sửa |
