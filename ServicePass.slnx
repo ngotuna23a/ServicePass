@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ServicePass.Tests/ServicePass.Tests.csproj" />
+  <Project Path="ServicePass.Web/ServicePass.Web.csproj" />
+</Solution>
