@@ -3,7 +3,7 @@ using ServicePass.Web.Models;
 
 namespace ServicePass.Web.ViewModels;
 
-public class ServiceInput : IValidatableObject
+public class ServiceInput : ScheduleInput
 {
     [Required(ErrorMessage = "Hãy điền tên dịch vụ.")]
     [StringLength(100, ErrorMessage = "Tên dịch vụ tối đa 100 ký tự.")]
@@ -24,31 +24,25 @@ public class ServiceInput : IValidatableObject
     [Required(ErrorMessage = "Hãy nhập tổng phí.")]
     public decimal? TotalFee { get; set; }
 
-    public DateOnly? NextDueDate { get; set; }
-    public decimal? NextPaymentAmount { get; set; }
-    public string? Version { get; set; }
+    public decimal AlreadyPaid { get; private set; }
 
-    public IEnumerable<ValidationResult> Validate(ValidationContext context)
+    public IEnumerable<ValidationResult> ValidateFor(decimal paid)
     {
+        AlreadyPaid = paid;
         if (EndDate < StartDate)
             yield return new("Ngày cuối không được trước ngày bắt đầu.", [nameof(EndDate)]);
-        if (TotalFee is decimal fee && !IsValidMoney(fee))
-            yield return new("Tổng phí phải là số nguyên dương, tối đa 18 chữ số.", [nameof(TotalFee)]);
-        if (NextPaymentAmount is decimal amount)
+        if (TotalFee is not decimal fee || !IsValidMoney(fee) || fee < paid)
         {
-            if (NextDueDate is null)
-                yield return new("Cần chọn hạn trả khi nhập số tiền kỳ tới.", [nameof(NextDueDate)]);
-            if (!IsValidMoney(amount) || amount > TotalFee)
-                yield return new("Tiền kỳ tới phải là số nguyên dương và không vượt tổng phí.", [nameof(NextPaymentAmount)]);
+            yield return new("Tổng phí phải là số nguyên dương, tối đa 18 chữ số và không thấp hơn số đã trả.", [nameof(TotalFee)]);
+            yield break;
         }
+        if (StartDate is DateOnly start && EndDate is DateOnly end && start <= end)
+            foreach (var error in CheckSchedule(start, end, fee - paid)) yield return error;
     }
-
-    private static bool IsValidMoney(decimal amount) =>
-        amount is > 0 and < 1_000_000_000_000_000_000m && decimal.IsInteger(amount);
 
     public static ServiceInput From(ServicePeriod period) => new()
     {
-        Name = period.Name, Provider = period.Provider, Category = period.Category,
+        AlreadyPaid = period.Paid, Name = period.Name, Provider = period.Provider, Category = period.Category,
         StartDate = period.StartDate, EndDate = period.EndDate, TotalFee = period.TotalFee,
         NextDueDate = period.NextDueDate, NextPaymentAmount = period.NextPaymentAmount,
         Version = Convert.ToBase64String(period.Version)
@@ -62,7 +56,6 @@ public class ServiceInput : IValidatableObject
         period.StartDate = StartDate!.Value;
         period.EndDate = EndDate!.Value;
         period.TotalFee = TotalFee!.Value;
-        period.NextDueDate = NextDueDate;
-        period.NextPaymentAmount = NextPaymentAmount;
+        ApplySchedule(period);
     }
 }

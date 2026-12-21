@@ -17,6 +17,7 @@
         </div>
         <label asp-for="TotalFee">Tổng phí (đồng)</label>
         <input asp-for="TotalFee" type="number" min="1" step="1" required placeholder="3000000">
+        @if (Model.AlreadyPaid > 0) { <small>Đã trả @Model.AlreadyPaid.ToString("N0", CultureInfo.GetCultureInfo("vi-VN")) đ. Nếu giảm phí về đúng số đã trả, hạn chờ và tiền kỳ tới sẽ được xóa.</small> }
         <h3>Thông tin tùy chọn</h3>
         <div class="pair">
             <div><label asp-for="NextDueDate">Hạn trả tiếp theo</label><input asp-for="NextDueDate" type="date"></div>
@@ -24,6 +25,6 @@
             <div><label asp-for="Provider">Nhà cung cấp</label><input asp-for="Provider" maxlength="100"></div>
             <div><label asp-for="Category">Loại dịch vụ</label><input asp-for="Category" maxlength="50" placeholder="Gym, khóa học, phần mềm…"></div>
         </div>
-        <div class="actions"><a asp-action="Index">Hủy</a><button class="primary">Lưu dịch vụ</button></div>
+        <div class="actions"><a asp-action="Index">Hủy</a><partial name="_Save" model="Model" /></div>
     </form>
 </section>

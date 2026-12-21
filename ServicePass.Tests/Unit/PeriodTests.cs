@@ -13,7 +13,7 @@ public class PeriodTests
     };
 
     private static bool Valid(ServiceInput input) =>
-        Validator.TryValidateObject(input, new ValidationContext(input), new List<ValidationResult>(), true);
+        Validator.TryValidateObject(input, new ValidationContext(input), new List<ValidationResult>(), true) && !input.ValidateFor(0).Any();
 
     [Fact]
     public void LastDayIsInclusive()

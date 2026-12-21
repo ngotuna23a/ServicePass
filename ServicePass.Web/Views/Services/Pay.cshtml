@@ -1,0 +1,41 @@
+@model PaymentInput
+@{
+    var period = (ServicePeriod)ViewBag.Period;
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+    ViewData["Title"] = "Thanh toán";
+}
+<section class="editor">
+    <a asp-action="Index">← Dịch vụ của tôi</a>
+    <h1>@period.Name</h1>
+    <section class="panel">
+        <h2>Còn lại @period.Balance.ToString("N0", vi) đ</h2>
+        <p>Đã trả @period.Paid.ToString("N0", vi) đ trên tổng phí @period.TotalFee.ToString("N0", vi) đ.</p>
+        <h3>Lịch sử thanh toán</h3>
+        @if (period.Payments.Count == 0) { <small>Chưa ghi nhận khoản nào.</small> }
+        @foreach (var payment in period.Payments.OrderByDescending(p => p.PaidOn).ThenByDescending(p => p.Id))
+        {
+            <div class="entry"><span>@payment.PaidOn.ToString("dd/MM/yyyy")</span><strong>@payment.Amount.ToString("N0", vi) đ</strong></div>
+        }
+    </section>
+    @if (period.Balance > 0)
+    {
+        <form asp-action="Pay" asp-route-id="@period.Id" method="post" class="panel period">
+            <h2>Ghi khoản đã trả</h2>
+            <small>Chỉ ghi sổ, không chuyển tiền. Kiểm tra kỹ vì bản này chưa hỗ trợ sửa hoặc hủy khoản trả.</small>
+            <div asp-validation-summary="All" role="alert"></div>
+            <input asp-for="Version" type="hidden">
+            <input asp-for="RequestId" type="hidden">
+            <div class="pair">
+                <div><label asp-for="PaidOn">Ngày đã trả</label><input asp-for="PaidOn" type="date" required></div>
+                <div><label asp-for="Amount">Số tiền đã trả (đồng)</label><input asp-for="Amount" type="number" step="1" min="1" required></div>
+            </div>
+            <h3>Kỳ tiếp theo</h3>
+            <small>Giữ, đổi hoặc xóa hạn trả. Nhập lại số tiền dự kiến nếu đã biết. Khi trả đủ, cả hai trường sẽ được xóa.</small>
+            <div class="pair">
+                <div><label asp-for="NextDueDate">Hạn trả tiếp theo</label><input asp-for="NextDueDate" type="date"></div>
+                <div><label asp-for="NextPaymentAmount">Số tiền kỳ tới (đồng)</label><input asp-for="NextPaymentAmount" type="number" min="1" step="1"></div>
+            </div>
+            <div class="actions"><a asp-action="Index">Hủy</a><partial name="_Save" model="Model" /></div>
+        </form>
+    }
+</section>

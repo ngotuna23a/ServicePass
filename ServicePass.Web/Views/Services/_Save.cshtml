@@ -1,0 +1,13 @@
+@model ScheduleInput
+@if (Model.Warning != null)
+{
+    <div class="confirmation" role="alert">
+        <strong>@Model.Warning</strong>
+        <p>Kiểm tra lại các ngày. Nếu đúng theo thỏa thuận, bạn có thể giữ hạn trả này.</p>
+        <button class="primary" type="submit" name="Confirmation" value="@Model.DateKey">Xác nhận và lưu</button>
+    </div>
+}
+else
+{
+    <button class="primary">@(Model is PaymentInput ? "Ghi nhận khoản trả" : "Lưu dịch vụ")</button>
+}

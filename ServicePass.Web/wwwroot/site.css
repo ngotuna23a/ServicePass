@@ -58,3 +58,10 @@ dd { font-size:20px; font-weight:700; margin:2px 0 5px; overflow-wrap:anywhere }
     nav,nav form { gap:4px }
     .brand { font-size:18px }
 }
+.tag.late { color:#98251e; background:#ffe6e3 }
+.tag.neutral { color:#375263; background:#eef3f6 }
+.tag + small { display:block; margin-top:6px }
+.entry { display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; border-top:1px solid var(--line); padding-top:14px; margin-top:14px; overflow-wrap:anywhere }
+.confirmation { padding:16px; border-radius:12px; color:#753700; background:#fff1d8 }
+.confirmation p { margin:6px 0 14px }
+.editor h3 { margin-top:22px }

@@ -20,6 +20,7 @@
 @foreach (var period in Model)
 {
     var status = Deadline.Usage(period.StartDate, period.EndDate, today);
+    var payment = Deadline.Payment(period.NextDueDate, today, period.Balance);
     <article class="panel period">
         <div class="rowhead">
             <h2>@period.Name</h2>
@@ -27,12 +28,25 @@
         </div>
         <small>@string.Join(" · ", new[] { period.Category, period.Provider }.Where(v => !string.IsNullOrWhiteSpace(v)))</small>
         <dl>
-            <div><dt>Hạn thanh toán</dt><dd>@(period.NextDueDate?.ToString("dd/MM/yyyy") ?? "Chưa xác định")</dd>
-                <small>@(period.NextPaymentAmount?.ToString("N0", vi) is string amount ? amount + " đ" : "Chưa nhập số tiền kỳ tới")</small></div>
+            <div><dt>Hạn thanh toán</dt>
+                <dd>@(period.NextDueDate?.ToString("dd/MM/yyyy") ?? (period.Balance == 0 ? "—" : "Chưa xác định"))</dd>
+                @if (period.NextDueDate.HasValue || period.Balance == 0)
+                {
+                    <span class="tag @payment.Style">@payment.Text</span>
+                }
+                @if (period.NextDueDate.HasValue)
+                {
+                    <small>@(period.NextPaymentAmount?.ToString("N0", vi) is string amount ? $"Kỳ tới {amount} đ" : "Chưa nhập số tiền kỳ tới")</small>
+                }
+            </div>
             <div><dt>Dùng đến hết</dt><dd>@period.EndDate.ToString("dd/MM/yyyy")</dd>
                 <span class="tag @(status.Contains("hạn") ? "warn" : "")">@status</span></div>
             <div><dt>Tổng phí</dt><dd>@period.TotalFee.ToString("N0", vi) đ</dd>
                 <small>Từ @period.StartDate.ToString("dd/MM/yyyy")</small></div>
         </dl>
+        <div class="entry">
+            <div>Đã trả @period.Paid.ToString("N0", vi) đ · <strong>Còn lại @period.Balance.ToString("N0", vi) đ</strong></div>
+            <a asp-action="Pay" asp-route-id="@period.Id">@(period.Balance == 0 ? "Lịch sử thanh toán" : "Ghi khoản trả và xem lịch sử") →</a>
+        </div>
     </article>
 }
