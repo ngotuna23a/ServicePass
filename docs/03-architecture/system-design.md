@@ -75,3 +75,18 @@ erDiagram
 - Dùng hai tài khoản giả lập, mỗi bên có một khóa cùng tên. Chạy AC-19–21 cả trên danh sách và qua yêu cầu trực tiếp. Kiểm tra cả số tổng và cảnh báo.
 - Mở hai tab cùng hồ sơ còn thiếu một triệu. Mỗi tab ghi 700.000 đồng. Mong đợi chỉ một lần thành công, số dư 300.000 đồng và lịch sử không trùng.
 - Chạy AC-22–24 với số tiền kỳ tới có và không có giá trị. Mở lại để đối chiếu. Chưa có kết quả chạy.
+
+## Ràng buộc dữ liệu đề xuất cho ADR-001–003
+
+| Thành phần | Kiểm tra tại nơi lưu | Kiểm tra qua ứng dụng và giao dịch |
+| --- | --- | --- |
+| Tài khoản và kỳ | OwnerId bắt buộc, tham chiếu tài khoản tồn tại | Lấy chủ từ phiên. Lọc theo chủ trước cả khi tổng hợp |
+| Kỳ dịch vụ | Tên bắt buộc, tổng phí dương, ngày đầu không sau ngày cuối | Khi giảm phí, đọc lại tổng đã ghi và từ chối nếu số dư âm |
+| Khoản trả | Khóa ngoại tới đúng kỳ, số tiền dương, ngày trả bắt buộc | Đọc theo chủ và kỳ, kiểm tra tổng sau thay đổi và phiên bản hồ sơ |
+| Kỳ tới | Cho phép trống. Nếu D4 được duyệt, có tiền thì bắt buộc có hạn và tiền dương | So sánh với số dư mới và xóa cả hai trường khi trả đủ |
+
+Đề xuất chặn xóa dây chuyền lịch sử khi xóa kỳ hoặc tài khoản. Chưa có chức năng xóa tài khoản trong P0. Khóa ngoại không tự kiểm tra quyền người đang đăng nhập.
+
+ERD phía trên mô tả dữ liệu nghiệp vụ. Nếu chọn cơ chế phiên bản, thêm RowVersion trên kỳ và cập nhật kỳ trong mọi lần ghi khoản trả. Nếu duyệt D5, bổ sung thời điểm hủy, chỉ cộng khoản còn hiệu lực và giữ dòng cũ để tra cứu. Nếu duyệt D6, thêm mã yêu cầu và ràng buộc duy nhất ghép với mã kỳ. Gửi lại cùng mã nhưng khác nội dung phải bị từ chối.
+
+[Xem D1–D7 và các lựa chọn thay thế](decisions.md) · [Kiểm thử T1–T6](../05-testing/strategy.md)

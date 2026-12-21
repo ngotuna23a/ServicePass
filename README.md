@@ -182,6 +182,8 @@ Ngày 1 tính từ khi thống nhất bắt đầu đợt triển khai. Chưa �
 
 ## 8. Proposed Technology Stack
 
+[7 điểm cần chủ dự án chốt](docs/03-architecture/decisions.md#đề-nghị-chủ-dự-án-chốt) · [Cấu trúc Solution dự kiến](docs/03-architecture/project-structure.md)
+
 Đã chọn ASP.NET Core Identity cho đăng ký và đăng nhập. Các lựa chọn còn lại trong [thiết kế arc42](docs/03-architecture/overview.md) là dự kiến. Multi-user làm tăng thời gian kiểm thử trong ngân sách 49 giờ.
 
 | Công nghệ hoặc công cụ | Lý do đề xuất |
@@ -292,6 +294,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
 | [Quyền và rủi ro](docs/03-architecture/security-and-risks.md) | Phạm vi từng tài khoản, dữ liệu riêng và 8 rủi ro |
 | [Testing Strategy](docs/05-testing/strategy.md) | Kế hoạch cho 24 AC, kiểm tra đồng thời và E2E. Chưa chạy |
+| [5 ADR](docs/03-architecture/decisions.md) | 2 quyết định đã chọn và 3 phương án kỹ thuật chờ duyệt |
 | [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
 

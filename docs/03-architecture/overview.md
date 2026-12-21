@@ -18,6 +18,8 @@ Người dùng đọc thông tin từ nhà cung cấp và tự nhập vào Servi
 
 ## 4. Chiến lược đề xuất
 
+[Ba lớp logic và quy ước C#](project-structure.md) · Phương án triển khai trong một Web project.
+
 Bắt đầu với một ứng dụng web MVC và một cơ sở dữ liệu. Tách phép tính tiền và so sánh ngày khỏi giao diện để kiểm thử với ngày cố định. Tính số dư từ các khoản đã lưu, tránh duy trì hai số liệu có thể lệch nhau. Khi ghi, cần kiểm tra và lưu thay đổi cùng nhau để tránh tình trạng đã thêm khoản trả nhưng vẫn còn hạn chờ sai.
 
 ## 5. Thành phần và dữ liệu
@@ -39,6 +41,8 @@ Demo local bằng hai tài khoản với dữ liệu giả lập. Chưa chọn h
 Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dùng ngày địa phương Việt Nam và tiền VND. Không lưu số dư như một giá trị có thể sửa độc lập.
 
 ## 9. Quyết định của chủ dự án ngày 21/12/2026
+
+[5 ADR và 7 điểm cần duyệt](decisions.md) phân biệt lựa chọn đã chốt với phương án đang cân nhắc.
 
 | Quyết định | Lý do và hệ quả |
 | --- | --- |
