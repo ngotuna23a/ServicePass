@@ -15,13 +15,13 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 | Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
 | Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
 | Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
-| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 8 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
+| Kết quả hiện có | Bản đề xuất, 7 bài đọc, đối chiếu 6 phương án và 11 quy tắc nghiệp vụ dự kiến. Chưa triển khai sản phẩm |
 
 **Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
 
-**Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Phạm vi P0 vẫn chờ duyệt.
+**Đề xuất để mentor duyệt** — Ưu tiên học viên đóng học phí trực tiếp cho trung tâm theo đợt. Một hồ sơ chỉ cần lịch sử khoản đã trả, một hạn trả tiếp theo và một ngày kết thúc khóa học. Khi trả đủ, số dư về 0 và hạn học vẫn giữ nguyên. Phạm vi P0 vẫn chờ duyệt.
 
-[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [8 Business Rules](docs/02-product/business-rules.md)
+[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [11 Business Rules](docs/02-product/business-rules.md)
 
 ## Table of Contents
 
@@ -65,7 +65,7 @@ Các nhóm dưới đây là đối tượng dự kiến để khảo sát.
 | Người dùng nhiều subscription cá nhân | Phải mở nhiều nơi để biết dịch vụ nào sắp hết hạn | Việc xem chung có giúp họ quyết định sớm hơn không? |
 | Người trả phí dịch vụ theo đợt | Khó đối chiếu số dư và phân biệt ngày trả với ngày hết hạn | Họ có cần xem cả hai mốc khi lập kế hoạch chi tiêu không? |
 
-> **Tình huống minh họa, dữ liệu giả lập.** Một khóa học giá 3.000.000 đồng, đã trả hai đợt mỗi đợt 1.000.000 đồng. Đợt cuối đến hạn ngày 15/09, quyền học kéo dài đến 30/11. Nếu chỉ ghi ngày kết thúc khóa học, người học có thể bỏ sót khoản 1.000.000 đồng cần trả trước đó.
+> **Tình huống minh họa, dữ liệu giả lập.** Một khóa học giá 3.000.000 đồng, đã trả hai đợt 800.000 đồng và 1.200.000 đồng. Đợt cuối đến hạn ngày 15/09, quyền học kéo dài đến 30/11. Nếu chỉ ghi ngày kết thúc khóa học, người học có thể bỏ sót khoản 1.000.000 đồng cần trả trước đó.
 
 ## 3. Proposed Solution
 
@@ -91,7 +91,7 @@ Với học viên trả phí tại nhiều trung tâm, ServicePass đề xuất 
 - Khi trả đủ ngày 15/09, học viên vẫn thấy quyền học còn đến hết 30/11.
 - Nếu khóa đã hết hạn nhưng còn nợ, hồ sơ vẫn giữ số dư và lịch sử. Tổng còn nợ có thể khác số phải đóng ở kỳ tiếp theo.
 
-Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 8 Business Rules và 7 tình huống kiểm tra](docs/02-product/business-rules.md).
+Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 11 Business Rules và 12 tình huống kiểm tra](docs/02-product/business-rules.md).
 
 ## 4. Product Research
 
@@ -122,13 +122,15 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 | P1 | Dashboard, Search and Filtering, Enhanced Payment History |
 | P2 | Advanced Data Management, Email Notification, Push Notification, Export, Advanced Analytics |
 
-**Out of Scope** — Online payment integration, Automatic renewal, AI integration, Mobile application, Attendance tracking, Session counting và Microservices.
+Số dư chỉ tính học phí còn thiếu với trung tâm. Không suy ra số tiền kỳ tới hoặc số kỳ còn lại từ một ngày đến hạn. Quy tắc sửa khoản ghi nhầm và ngưỡng cảnh báo 7 ngày đang chờ duyệt.
+
+**Out of Scope** — Khoản vay ngân hàng, tự chia lịch trả, Online payment integration, Automatic renewal, AI integration, Mobile application, Attendance tracking, Session counting và Microservices.
 
 ## 6. Core Features
 
 | Feature | Description | User Value | Priority | Status |
 | --- | --- | --- | --- | --- |
-| Service Management | Thêm, xem và sửa thông tin dịch vụ, ngày và trạng thái | Tra cứu quyền sử dụng | P0 | Proposed |
+| Service Management | Thêm, xem, sửa dịch vụ và thời hạn. Trạng thái được tính theo ngày | Tra cứu quyền sử dụng | P0 | Proposed |
 | Payment Management | Ghi từng khoản thủ công, xem lịch sử cơ bản, số dư và hạn trả tiếp theo | Đối chiếu khoản còn phải trả | P0 | Proposed |
 | Basic Expiration Reminder | Đánh dấu dịch vụ sắp hết hạn ngay trong danh sách | Nhận biết hạn khi mở ứng dụng | P0 | Proposed |
 | Essential Data Persistence | Lưu và đọc lại dịch vụ cùng các khoản đã ghi | Tiếp tục theo dõi giữa các lần sử dụng | P0 | Proposed |
@@ -148,7 +150,20 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 
 **Giới hạn của MVP** — Người dùng tự ghi các khoản đã trả. Thiếu một lần nhập sẽ làm sai số dư vì chưa có đồng bộ với nhà cung cấp. Ứng dụng chỉ lưu một hạn trả tiếp theo, chưa tự chia lịch trả và chưa gửi thông báo khi đóng ứng dụng. Một bảng tính có thể đã đáp ứng đủ nhu cầu này.
 
-Chưa có prototype hoặc kết quả dùng thử để xác nhận lợi ích và khả năng hoàn thành trong 14 ngày.
+Đã có [bản mẫu tĩnh trước và sau thanh toán](docs/02-product/walkthrough.md). Chưa có ứng dụng chạy được hoặc kết quả dùng thử.
+
+### Kế hoạch 14 ngày dự kiến
+
+Ngày 1 tính từ khi thống nhất bắt đầu đợt triển khai. Chưa ấn định ngày lịch. Dự trù 49 giờ, gồm cả học và kiểm thử.
+
+| Ngày | Giờ | Kết quả cần có |
+| --- | ---: | --- |
+| 1–2 | 7 | Thử bản mẫu, ghi giới hạn bằng chứng, chốt P0 và cách demo trước khi thiết kế dữ liệu |
+| 3–5 | 11 | Học C# và MVC qua luồng tạo, xem, sửa khóa học. Kiểm tra ngày và tổng phí |
+| 6–7 | 7 | Demo lần 1 với một khóa đã lưu, đóng rồi mở lại vẫn đọc được dữ liệu |
+| 8–10 | 10 | Ghi khoản trả, kiểm tra số dư, hạn trả và trường hợp nhập sai theo phạm vi duyệt |
+| 11–12 | 7 | Kiểm tra cảnh báo ngày biên, dữ liệu sau khởi động lại và các tình huống P0 |
+| 13–14 | 7 | Sửa lỗi, cập nhật arc42, ghi kết quả thực tế và demo luồng trước/sau thanh toán |
 
 | Khía cạnh | Đánh giá và rủi ro | Mitigation |
 | --- | --- | --- |
@@ -161,7 +176,7 @@ Chưa có prototype hoặc kết quả dùng thử để xác nhận lợi ích 
 
 ## 8. Proposed Technology Stack
 
-Các lựa chọn dưới đây phục vụ đánh giá ban đầu trên Windows. Chưa có quyết định kiến trúc cuối cùng.
+Các lựa chọn dưới đây phục vụ đánh giá ban đầu trên Windows. [Bản dự thảo arc42](docs/03-architecture/overview.md) đề xuất demo local cho một người với dữ liệu giả lập. Cần chốt mô hình truy cập trước khi thiết kế dữ liệu.
 
 | Công nghệ hoặc công cụ | Lý do đề xuất |
 | --- | --- |
@@ -253,7 +268,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
 | Current Phase | Research & Topic Selection |
-| Completed | Đã soạn đề xuất và kế hoạch học tập, đối chiếu 6 phương án qua tài liệu và viết 8 Business Rules dự kiến |
+| Completed | Đã có đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 11 Business Rules, 12 tình huống kiểm tra, mẫu tĩnh và bản arc42 đầu tiên |
 | In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
 | Pending | Tự vẽ lại Mind Map, bằng chứng nghiên cứu và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
 | Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Thu thập một tình huống ẩn danh và một phản ví dụ, thử cùng kịch bản với công cụ đang dùng, xin ý kiến mentor về P0 |
@@ -265,7 +280,9 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Documentation](docs/README.md) | Điều hướng, quy ước viết bài và cách ghi nguồn |
 | [Learning and Research](docs/01-learning/README.md) | Lộ trình học tập, bài thực hành và tiêu chí đánh giá |
 | [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
-| [Business Rules](docs/02-product/business-rules.md) | 8 quy tắc đề xuất và 7 tình huống Given/When/Then để review |
+| [Business Rules](docs/02-product/business-rules.md) | 11 quy tắc đề xuất và 12 tình huống Given/When/Then để review |
+| [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
+| [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
 
 ## 13. Open Questions for Mentor
@@ -274,7 +291,8 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 2. Năm tính năng P0 có quá rộng cho một developer mới học C# không? Nếu cần giảm, nên giới hạn luồng nào trước?
 3. Pain Points về hạn sử dụng và khoản trả nhiều đợt có đủ thực tế để khảo sát không? Nên bắt đầu với nhóm người dùng nào?
 4. Với khóa học trả nhiều đợt, chỉ cần tổng còn nợ và ngày trả tiếp theo hay cần thêm số tiền phải trả của riêng kỳ đó?
-5. Chủ đề nào cần nghiên cứu sâu hơn và mentor kỳ vọng bằng chứng thực hành ở mức nào?
+5. Demo local một người có đủ để đánh giá? Có cần sửa khoản đã ghi và dùng ngưỡng cảnh báo 7 ngày trong P0?
+6. Chủ đề nào cần nghiên cứu sâu hơn và mentor kỳ vọng bằng chứng thực hành ở mức nào?
 
 ## 14. References
 

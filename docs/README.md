@@ -12,6 +12,9 @@ README gốc trình bày đề tài và tiến độ để mentor review. Thư m
 | --- | --- | --- |
 | Cách người học chứng minh kiến thức | [Learning and Research](01-learning/README.md) | Phương pháp tự học, bài tập, deliverables và tiêu chí cho từng cột tiến độ |
 | Cách đánh giá đề tài | [Product Research](02-product/README.md) | Kế hoạch khảo sát, đối chiếu giải pháp, kiểm tra giả thuyết và lựa chọn đề tài |
+| Cách thử luồng học phí | [Phiếu dùng thử](02-product/walkthrough.md) | Hai trạng thái hồ sơ, hướng dẫn quan sát và phiếu ghi |
+| Cách kiểm tra yêu cầu | [Business Rules](02-product/business-rules.md) | Tình huống hợp lệ, lỗi và ngày biên |
+| Kiến trúc dự kiến | [arc42](03-architecture/overview.md) | Mục tiêu chất lượng, ràng buộc, quyết định còn mở |
 | Cách phối hợp với agent | [Quy ước dự án](../AGENTS.md) | Ranh giới hỗ trợ, Git workflow và chuẩn bị review |
 
 ## Quản lý bằng chứng
