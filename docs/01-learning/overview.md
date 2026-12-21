@@ -17,6 +17,8 @@
 | [06 · 10 Design Patterns](design-patterns.md) | Phân biệt 3 nhóm qua 10 sơ đồ và ví dụ C#. |
 | [07 · Autonomy at Work](autonomy.md) | Tự quyết các việc trong phạm vi và báo sớm khi gặp trở ngại. |
 
+[Kế hoạch 6 nhóm kỹ năng triển khai và kiểm chứng](README.md#kế-hoạch-kỹ-năng-triển-khai) · Chưa có bài thực hành được ghi nhận.
+
 ## Cách dùng tài liệu
 
 | Khi muốn biết | Đọc phần | Thử tự trả lời |

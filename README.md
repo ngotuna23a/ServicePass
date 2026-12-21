@@ -188,7 +188,21 @@ Các lựa chọn dưới đây phục vụ đánh giá ban đầu trên Windows
 | [SOLID Principles](docs/01-learning/solid.md) | Giải thích năm nguyên tắc và cân nhắc chi phí tách trách nhiệm |
 | [10 Design Patterns](docs/01-learning/design-patterns.md) | So sánh từng pattern với giải pháp đơn giản hơn, xác định khi nào nên dùng hoặc bỏ qua |
 | [Autonomy at Work](docs/01-learning/autonomy.md) | Tự lập kế hoạch, xử lý trở ngại và biết khi nào cần xin ý kiến |
-| arc42 và C4 Model · học thêm | Chọn nội dung và mức sơ đồ cần thiết để giải thích thiết kế sau này |
+| arc42 | Duy trì tài liệu kiến trúc theo giai đoạn, giải thích quyết định và gắn với bằng chứng kiểm tra |
+| C4 Model | Chọn mức sơ đồ phù hợp để giải thích ranh giới hệ thống và các thành phần chính |
+
+### Kỹ năng triển khai và kiểm chứng · kế hoạch
+
+Các nhóm dưới đây sẽ học và thực hành từng bước khi chuyển sang triển khai. Chúng chưa có bài thực hành hoặc kết quả kiểm thử được ghi nhận.
+
+| Nhóm | Mục tiêu học |
+| --- | --- |
+| [C# and ASP.NET Core MVC](docs/01-learning/README.md#c-và-mvc) | Giải thích OOP, Collections, LINQ, Exception Handling, Dependency Injection và luồng yêu cầu MVC. |
+| [Requirements and Acceptance Criteria](docs/01-learning/README.md#requirements-và-acceptance-criteria) | Chuyển yêu cầu thành luồng chính, quy tắc và tình huống Given/When/Then. |
+| [Database Design and EF Core](docs/01-learning/README.md#database-design-và-ef-core) | Mô tả quan hệ dữ liệu, ràng buộc, Migrations và cách lưu rồi đọc lại. |
+| [Testing and Debugging](docs/01-learning/README.md#testing-và-debugging) | Chọn Unit Test, Integration Test và kiểm tra giao diện phù hợp với từng hành vi. |
+| [Git and Code Review](docs/01-learning/README.md#git-và-code-review) | Đọc diff, tạo commit có ý nghĩa và review một thay đổi trước khi đưa lên main. |
+| [CI and Deployment](docs/01-learning/README.md#ci-và-deployment) | Tự động build/test và mô tả cách cài đặt, chạy, triển khai bản demo. |
 
 [Xem Mind Map tổng quan](docs/01-learning/maps/overview.svg) · [Cách phân rã Top-down](docs/01-learning/top-down.md)
 
@@ -196,7 +210,7 @@ Các bài đọc trên là tài liệu tham khảo. Ma trận bên dưới dành
 
 ### Learning Progress Matrix
 
-Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cột được đánh giá độc lập theo [kế hoạch học tập](docs/01-learning/README.md). Cột Applied dành cho giai đoạn sau. Bài đọc và sơ đồ minh họa được tách riêng khỏi kết quả tự học.
+Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cột được đánh giá độc lập theo [kế hoạch học tập](docs/01-learning/README.md). Cột Applied dành cho giai đoạn vận dụng. Với Design Pattern không phù hợp, có thể ghi **Không áp dụng** kèm lý do trong Evidence. Bài đọc và sơ đồ minh họa chưa phải kết quả tự học.
 
 | Topic | Research | Practice | Applied | Evidence |
 | --- | --- | --- | --- | --- |
@@ -218,6 +232,12 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Autonomy at Work | — | — | — | — |
 | arc42 | — | — | — | — |
 | C4 Model | — | — | — | — |
+| C# and ASP.NET Core MVC | — | — | — | — |
+| Requirements and Acceptance Criteria | — | — | — | — |
+| Database Design and EF Core | — | — | — | — |
+| Testing and Debugging | — | — | — | — |
+| Git and Code Review | — | — | — | — |
+| CI and Deployment | — | — | — | — |
 
 ## 10. Expected Outcomes and Success Criteria
 
