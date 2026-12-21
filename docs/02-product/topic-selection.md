@@ -1,5 +1,5 @@
 # Đánh giá và chọn đề tài
-> Sau [khảo sát sơ bộ](survey-2026-12-21.md), đề xuất thử với cá nhân quản lý nhiều dịch vụ. Khóa học trả theo đợt là tình huống chính để kiểm tra số dư. Gym trả một lần giúp kiểm tra biểu mẫu có gây thêm việc hay không. Chờ mentor duyệt.
+> Chủ dự án chọn người quản lý nhiều dịch vụ trả phí. Khóa học trả theo đợt và gym trả một lần là hai kịch bản demo. Chờ mentor review.
 
 Mind Map dưới đây ghi nhận hướng ban đầu trước khảo sát.
 

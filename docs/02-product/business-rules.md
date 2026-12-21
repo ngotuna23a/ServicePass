@@ -1,10 +1,10 @@
 # Business Rules cho dịch vụ trả phí theo đợt
 
-**Đề xuất để mentor review** · [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Chưa triển khai hoặc chạy kiểm thử.
+**Phạm vi chủ dự án xác nhận ngày 21/12/2026, chờ mentor review** · [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Chưa triển khai hoặc chạy kiểm thử.
 
 Một học viên có thể đã trả đủ nhưng vẫn còn ba tháng học. Ngược lại, khóa học có thể đã kết thúc mà học viên vẫn còn nợ. Vì vậy, hồ sơ cần trả lời riêng hai câu hỏi **còn được học đến ngày nào** và **còn phải trả bao nhiêu**.
 
-## 15 quy tắc đề xuất
+## 18 quy tắc cho MVP
 
 Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu tối đa một hạn trả tiếp theo do người dùng nhập. Ứng dụng ghi nhận khoản đã trả, không chuyển tiền hoặc tự chia kỳ.
 
@@ -19,12 +19,15 @@ Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu t�
 | BR-07 | Hết hạn sử dụng không xóa số dư hoặc lịch sử thanh toán. | Sau ngày cuối vẫn xem được khoản còn thiếu và có thể ghi nhận thanh toán. |
 | BR-08 | Khi số dư bằng 0, không còn hạn trả đang chờ. Nếu còn nợ nhưng chưa biết hạn tiếp theo, cho phép để trống. | Khi trả đủ, giữ lịch sử và xóa hạn trả đang chờ. Khi chưa biết hạn, hiện “Chưa xác định” và không suy ra hạn từ ngày kết thúc khóa học. |
 | BR-09 | Khi sửa tổng phí, kiểm tra tổng mới dương và ít nhất bằng tổng đã trả. | Nếu hợp lệ, tính lại số dư. Nếu sai, giữ nguyên phí, lịch sử và hạn trả. |
-| BR-10 | Đề xuất cho phép sửa số tiền ghi nhầm sau khi xác nhận. Tổng mới bằng tổng đã trả trừ khoản cũ cộng khoản thay thế. | Khoản thay thế phải dương, tổng đã trả mới không vượt tổng phí. Sửa đúng dòng, giữ ngày trả và số dòng. Hủy hoặc lỗi thì giữ nguyên hồ sơ. |
+| BR-10 | Cho phép sửa số tiền ghi nhầm sau khi xác nhận. Tổng mới bằng tổng đã trả trừ khoản cũ cộng khoản thay thế. | Khoản thay thế phải dương, tổng đã trả mới không vượt tổng phí. Sửa đúng dòng, giữ ngày trả và số dòng. Hủy hoặc lỗi thì giữ nguyên hồ sơ. |
 | BR-11 | Sau khi ghi hoặc sửa, áp dụng BR-08 trên số dư mới. Nếu còn thiếu, cho người dùng giữ, đổi hoặc bỏ hạn hiện có. | Khi số dư từ 0 chuyển thành dương, hạn mặc định là “Chưa xác định”. Không khôi phục hạn cũ hoặc tự dời sang tháng sau. |
 | BR-12 | Một hồ sơ đại diện cho một kỳ có tên, ngày bắt đầu, ngày cuối và tổng phí. Nhà cung cấp, loại và hạn trả có thể bỏ trống. | Loại gợi ý gồm khóa học, gym, dịch vụ số và khác. Trả một lần và nhiều lần dùng cùng cách ghi. |
 | BR-13 | Với gói định kỳ, tạo thủ công từng kỳ độc lập. | Sang kỳ sau không sao chép khoản trả, cộng nợ hoặc tự gia hạn. Không cộng một tháng thay cho số ngày hợp đồng. |
 | BR-14 | Với khóa đang hiệu lực, còn 1–7 ngày thì báo sắp hết hạn. Ngày cuối hiện “Hết hạn hôm nay”. | Sau ngày cuối hiện “Đã hết hạn”. Khoản đã trả không chi phối cảnh báo này. |
 | BR-15 | Nếu số dư dương và có hạn trả, báo sắp đến hạn khi còn 1–7 ngày, đến hạn hôm nay khi còn 0 ngày, quá hạn từ hôm sau. | Không cảnh báo khi chưa biết hạn, còn trên 7 ngày hoặc đã trả đủ. Không ẩn cảnh báo nợ chỉ vì dịch vụ hết hạn. |
+| BR-16 | Chỉ người đăng nhập được quản lý dịch vụ của mình. Máy chủ xác định chủ sở hữu từ phiên đăng nhập. | Danh sách, chi tiết, lịch sử, cảnh báo và mọi thao tác ghi đều giới hạn theo chủ dịch vụ. |
+| BR-17 | Số tiền kỳ tới là tùy chọn. Đề xuất nếu nhập thì cần hạn trả, số tiền dương và không vượt số dư. | Nếu bỏ trống, hiển thị “Chưa xác định” khi còn nợ. Không điền bằng tổng còn thiếu. |
+| BR-18 | Khi trả đủ, xóa cả hạn và số tiền kỳ tới. Đề xuất sau khi sửa phí hoặc ghi, sửa khoản trả mà vẫn còn thiếu, yêu cầu xác nhận lại số tiền kỳ tới hoặc để trống. | Không tự phân bổ khoản trả. Khi mở lại nợ từ số dư 0, cả hai trường đều trống nếu chưa nhập lại. |
 
 ## Cách đọc trạng thái
 
@@ -32,9 +35,9 @@ Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu t�
 | --- | --- |
 | Quyền sử dụng | Chưa bắt đầu nếu hôm nay trước ngày bắt đầu. Còn hiệu lực từ ngày bắt đầu đến hết ngày cuối. Hết hạn từ ngày kế tiếp. |
 | Thanh toán | Chưa trả khi tổng đã trả bằng 0. Đã trả một phần khi tổng đã trả lớn hơn 0 và nhỏ hơn tổng phí. Đã trả đủ khi số dư bằng 0. |
-| Cảnh báo | Đề xuất hai nhãn riêng theo BR-14 và BR-15. Tính lại khi mở danh sách theo ngày địa phương. Không gửi email hoặc push. |
+| Cảnh báo | Hai nhãn riêng theo BR-14 và BR-15. Tính lại khi mở danh sách theo ngày địa phương. Không gửi email hoặc push. |
 
-**Phân biệt số dư với khoản đến hạn.** Nếu còn nợ 2 triệu đồng chia hai đợt, hồ sơ hiện chỉ biết tổng số dư và ngày trả kế tiếp. Không được hiển thị toàn bộ 2 triệu là số phải trả vào ngày đó nếu chưa có dữ liệu về số tiền từng kỳ.
+**Phân biệt số dư với khoản đến hạn.** Nếu còn nợ 2 triệu đồng chia hai đợt, người dùng có thể chỉ nhập tổng phí, lịch sử và ngày trả kế tiếp. Không được hiển thị toàn bộ 2 triệu là số phải trả vào ngày đó nếu chưa có dữ liệu về số tiền từng kỳ.
 
 ## Acceptance Criteria
 
@@ -60,18 +63,22 @@ Mỗi dòng là một tình huống giả lập độc lập. Dữ liệu mặc 
 | AC-16 | Còn thiếu, hạn trả 15/09 | Mở ngày 07/09, 08/09, 15/09 và 16/09 | Lần lượt không cảnh báo, sắp đến hạn, đến hạn hôm nay, quá hạn | BR-15 |
 | AC-17 | Ngày 29/11, còn thiếu 1 triệu, hạn trả 28/11, hạn học 30/11 | Ghi 300.000 và giữ hạn trả, sau đó ghi nốt 700.000 | Lúc đầu và sau lần trả một phần có cả hai cảnh báo. Trả đủ chỉ còn nhắc hết hạn học | BR-06, BR-08, BR-14, BR-15 |
 | AC-18 | Ngày 01/12, đã hết hạn học, còn thiếu và chưa rõ hạn trả | Mở hồ sơ rồi bổ sung hạn trả 29/11 | Ban đầu không có cảnh báo trả tiền. Sau khi lưu thấy quá hạn thanh toán và đã hết hạn học | BR-07, BR-08, BR-15 |
+| AC-19 | Chưa đăng nhập | Mở danh sách, đăng ký, đăng nhập rồi đăng xuất | Không xem được hồ sơ trước khi đăng nhập hoặc khi tải lại sau đăng xuất. Tài khoản mới có danh sách rỗng | BR-16 |
+| AC-20 | A và B có gói cùng tên | B mở danh sách, chi tiết, lịch sử và cảnh báo | Chỉ có dữ liệu B. Yêu cầu trực tiếp hồ sơ A bị từ chối, không lộ dữ liệu | BR-16 |
+| AC-21 | Gói và khoản trả thuộc A | B thử sửa gói, thêm khoản hoặc sửa khoản của A | Tất cả bị từ chối. A mở lại thấy dữ liệu cũ | BR-16 |
+| AC-22 | Còn 1 triệu, hạn 15/09 | Nhập 400.000 cho kỳ tới rồi mở lại | Hiện 400.000 cạnh hạn trả và tổng còn thiếu 1 triệu riêng biệt | BR-17 |
+| AC-23 | Còn 1 triệu | Thử số tiền kỳ tới bằng 0, âm, vượt 1 triệu hoặc có tiền nhưng thiếu hạn | Từ chối từng trường hợp. Chấp nhận chỉ có hạn và không có số tiền | BR-17 |
+| AC-24 | Còn 1 triệu, kỳ tới 400.000 | Ghi 300.000, giữ hạn và bỏ số tiền kỳ tới, sau đó trả nốt 700.000 | Lần đầu còn 700.000, tiền kỳ tới chưa xác định. Lần sau cả hai trường chờ đều trống | BR-08, BR-18 |
 
 ## Ngày biên và cảnh báo
 
-Đề xuất thử ngưỡng 7 ngày theo ngày địa phương tại Việt Nam. Với khóa đang hiệu lực đến 30/11, ngày 22/11 chưa cảnh báo, 23/11 bắt đầu cảnh báo, 30/11 hiện “Hết hạn hôm nay”, 01/12 hiện “Đã hết hạn”. Không đánh dấu sắp hết hạn cho khóa chưa bắt đầu. Thử các mốc với cùng hồ sơ và thay đổi ngày quan sát.
+Mặc định dùng ngưỡng 7 ngày theo ngày địa phương tại Việt Nam. Với khóa đang hiệu lực đến 30/11, ngày 22/11 chưa cảnh báo, 23/11 bắt đầu cảnh báo, 30/11 hiện “Hết hạn hôm nay”, 01/12 hiện “Đã hết hạn”. Không đánh dấu sắp hết hạn cho khóa chưa bắt đầu. Thử các mốc với cùng hồ sơ và thay đổi ngày quan sát.
 
 Ngày cuối là mốc đã nhập theo thỏa thuận. Nếu nơi cung cấp ngừng hoạt động sớm, ứng dụng không tự biết hoặc tự xóa khoản còn thiếu. Nếu sau này hỗ trợ bảo lưu, cần phân biệt cộng 30 ngày vào 15/10/2027 (14/11/2027) với cộng một tháng lịch (15/11/2027).
 
-## Điểm cần chốt
+## Chi tiết cần review
 
-- Ngưỡng 7 ngày có phù hợp để demo không?
-- Có đưa sửa khoản ghi nhầm vào P0? BR-10 chỉ xử lý sai số tiền. Ghi trùng nguyên khoản, hoàn tiền và lưu lịch sử chỉnh sửa cần quyết định riêng.
-- Khi còn nợ, có cần biết số tiền của riêng đợt kế tiếp ngay trong MVP không?
-- Có thống nhất chỉ hiện nhãn “Quá hạn” từ ngày sau hạn trả khi vẫn còn nợ và đã biết hạn không?
+- Cách ràng buộc và xác nhận lại số tiền kỳ tới trong BR-17–18 và AC-22–24 là đề xuất thiết kế. Chủ dự án đã xác nhận trường này là tùy chọn.
+- Sửa số tiền cần xác nhận. Hủy khoản trùng, hoàn tiền và nhật ký thay đổi vẫn ngoài luồng đã chốt.
 
 [Đề xuất đề tài](topic-selection.md) · [Đối chiếu 6 phương án](desk-research.md) · [Phạm vi MVP](../../README.md#5-proposed-mvp-scope)

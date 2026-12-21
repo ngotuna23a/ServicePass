@@ -2,7 +2,7 @@
 
 [Bản đề xuất](../../README.md) · [Quy tắc và Acceptance Criteria](../02-product/business-rules.md) · [Mẫu dùng thử](../02-product/walkthrough.md)
 
-**Bản dự thảo để review.** Chưa chốt stack, mô hình truy cập hoặc triển khai. Các mục giữ số thứ tự arc42 để dễ cập nhật theo tiến độ.
+**Bản dự thảo để review.** Đã chọn Multi-user và ASP.NET Core Identity. Thiết kế lưu trữ và môi trường triển khai còn chờ review. Các mục giữ số thứ tự arc42 để dễ cập nhật theo tiến độ.
 
 ## 1. Mục tiêu và yêu cầu
 
@@ -20,26 +20,38 @@ Người dùng đọc thông tin từ nhà cung cấp và tự nhập vào Servi
 
 Bắt đầu với một ứng dụng web MVC và một cơ sở dữ liệu. Tách phép tính tiền và so sánh ngày khỏi giao diện để kiểm thử với ngày cố định. Tính số dư từ các khoản đã lưu, tránh duy trì hai số liệu có thể lệch nhau. Khi ghi, cần kiểm tra và lưu thay đổi cùng nhau để tránh tình trạng đã thêm khoản trả nhưng vẫn còn hạn chờ sai.
 
+## 5. Thành phần và dữ liệu
+
+[Xem C4 và ERD dự kiến](system-design.md). Tài khoản sở hữu từng hồ sơ dịch vụ. Khoản trả kế thừa quyền truy cập của hồ sơ.
+
 ## 6. Luồng cần kiểm chứng
 
 Khi mở danh sách, lấy ngày địa phương một lần cho cả lượt xem. Tính hai nhãn độc lập theo BR-14 và BR-15. Giữ cảnh báo nợ khi gói hết hiệu lực. Sau khi trả đủ, chỉ đánh giá tiếp thời hạn sử dụng.
 
-Khi ghi một khoản, đọc lại tổng phí và lịch sử, kiểm tra số tiền, tính số dư dự kiến và xác định hạn trả. Nếu dữ liệu sai hoặc lưu thất bại, giữ nguyên hồ sơ. Sau khi lưu thành công, mở lại và đối chiếu cả số dư lẫn hạn học. Thử AC-03 đến AC-05, sau đó thử sửa sai theo AC-09 và AC-10 nếu được duyệt.
+Khi ghi một khoản, đọc lại tổng phí và lịch sử, kiểm tra số tiền, tính số dư dự kiến và xác định hạn trả. Nếu dữ liệu sai hoặc lưu thất bại, giữ nguyên hồ sơ. Sau khi lưu thành công, mở lại và đối chiếu cả số dư lẫn hạn học. Thử AC-03 đến AC-05, sau đó thử sửa sai theo AC-09 và AC-10.
 
-## 9. Quyết định đang mở
+## 7. Triển khai dự kiến
 
-| Vấn đề | Hướng đề xuất và lý do | Hệ quả nếu chọn phương án khác |
-| --- | --- | --- |
-| Nhắc bằng kênh nào? | Tính cảnh báo khi mở ứng dụng, tránh cần tác vụ nền trong bản demo. | Nếu người dùng cần nhắc khi đóng app, phải đánh giá lại kênh gửi, quyền nhận và cách tránh gửi lặp. |
-| Theo dõi gói định kỳ thế nào? | US-06 cho tạo từng kỳ để giữ độc lập lịch sử. | Tự sinh kỳ cần xử lý ngày cuối tháng, thay đổi giá và hủy gia hạn. |
-| Ai truy cập demo? | Một người dùng trên máy cá nhân, chỉ chạy ở localhost, dữ liệu giả lập. Giảm thời gian cấu hình và kiểm thử tài khoản. | Nếu nhiều tài khoản, phải xác định chủ sở hữu, đăng nhập, phân quyền và kiểm thử truy cập chéo trước khi chia sẻ. |
-| Cần lưu khoản kỳ tới? | Ban đầu chỉ lưu hạn trả vì các khoản đóng có thể khác nhau. | Nếu lưu thêm số tiền kỳ tới, cần quy tắc cập nhật sau khi trả một phần và kiểm tra với số dư. |
-| Sửa nhầm thế nào? | Cho sửa số tiền sau xác nhận để khôi phục số dư đúng trong demo cá nhân. | Nếu cần truy vết mọi chỉnh sửa, cân nhắc bút toán điều chỉnh và bổ sung kiểm thử lịch sử. |
+Demo local bằng hai tài khoản với dữ liệu giả lập. Chưa chọn hosting hoặc cho phép truy cập công khai.
+
+## 8. Quy ước chung
+
+Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dùng ngày địa phương Việt Nam và tiền VND. Không lưu số dư như một giá trị có thể sửa độc lập.
+
+## 9. Quyết định của chủ dự án ngày 21/12/2026
+
+| Quyết định | Lý do và hệ quả |
+| --- | --- |
+| Multi-user và ASP.NET Core Identity thay cho một hồ sơ chung | Mỗi người có dữ liệu riêng. Phải kiểm tra quyền trên từng hồ sơ và khoản trả, kể cả khi đã đăng nhập. |
+| Nhập một lần, nhiều đợt hoặc từng kỳ thủ công | Giảm xử lý lịch tự động. Người dùng tự tạo kỳ tiếp theo. |
+| Số tiền kỳ tới tùy chọn, sửa khoản đã ghi sau xác nhận | Cho phép thiếu thông tin, cần kiểm tra lại số dư và tránh giữ số tiền cũ sai. |
+| Cảnh báo trong app trước 7 ngày, email để sau | Không cần gửi nền trong P0. Người ít mở app có thể bỏ lỡ hạn. |
 
 ## 10. Kịch bản chất lượng
 
 | Mục tiêu | Kiểm tra dự kiến | Điều kiện đạt |
 | --- | --- | --- |
+| Phân tách tài khoản | AC-19–21 với hai tài khoản | Không đọc hoặc thay đổi được dữ liệu người khác, kể cả khi biết mã hồ sơ |
 | Ngày biên | AC-15 đến AC-18, cố định ngày xem | Nhãn đến hạn và hết hạn đúng từng ngày. Khi trả đủ chỉ mất nhãn thanh toán |
 | Dễ nhập | US-01, AC-13 | Có thể lưu gói với bốn trường bắt buộc, không cần nhập lịch trả |
 | Toàn vẹn | AC-03, AC-08 và thử lỗi khi lưu | Không có khoản thừa, số dư âm hoặc thay đổi dở dang sau khi mở lại |
@@ -51,6 +63,6 @@ Khi ghi một khoản, đọc lại tổng phí và lịch sử, kiểm tra số
 
 Bỏ sót một lần nhập làm số dư sai. Hiển thị lịch sử để đối chiếu. Ngày hợp đồng có thể khác quyền sử dụng thực tế nếu dịch vụ bị gián đoạn. Ghi rõ nguồn ngày do người dùng nhập. Khảo sát chưa kiểm chứng việc duy trì cập nhật. Nếu người dùng ít mở app, cả hai cảnh báo có thể bị bỏ lỡ. Thử hỏi về lần nhắc gần nhất và hành động thực tế trước khi quyết định thêm kênh gửi.
 
-## Các phần cập nhật tiếp
+## 12. Thuật ngữ
 
-Sau khi chốt phạm vi và chế độ demo, bổ sung mục 5 về thành phần, 7 về triển khai và 8 về quy ước chung. Mục 12 sẽ tập hợp thuật ngữ khi cần mở rộng [định nghĩa nghiệp vụ](../02-product/business-rules.md). Ghi quyết định đã duyệt cùng căn cứ và hệ quả ở mục 9.
+**Kỳ dịch vụ** là khoảng sử dụng có tổng phí riêng. **Đợt trả** là một lần đóng tiền trong kỳ. **Số dư** là tổng phí trừ các khoản đã ghi. **Số tiền kỳ tới** là khoản dự kiến cho lần trả tiếp theo, có thể chưa biết.

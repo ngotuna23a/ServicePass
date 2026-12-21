@@ -18,6 +18,7 @@ README gốc trình bày đề tài và tiến độ để mentor review. Thư m
 | Cách thử luồng học phí | [Phiếu dùng thử](02-product/walkthrough.md) | Hai trạng thái hồ sơ, hướng dẫn quan sát và phiếu ghi |
 | Cách kiểm tra yêu cầu | [Business Rules](02-product/business-rules.md) | Tình huống hợp lệ, lỗi và ngày biên |
 | Kiến trúc dự kiến | [arc42](03-architecture/overview.md) | Mục tiêu chất lượng, ràng buộc, quyết định còn mở |
+| Thiết kế hệ thống | [C4 và ERD](03-architecture/system-design.md) | Tài khoản, quyền sở hữu và dữ liệu theo kỳ |
 | Cách phối hợp với agent | [Quy ước dự án](../AGENTS.md) | Ranh giới hỗ trợ, Git workflow và chuẩn bị review |
 
 ## Quản lý bằng chứng

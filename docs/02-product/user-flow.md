@@ -6,6 +6,10 @@
 
 Ví dụ ngày 14/09 minh họa trả sớm một ngày. [Phiếu dùng thử](walkthrough.md) dùng cùng số tiền nhưng trả đúng ngày 15/09. Cả hai đều phải giữ ngày cuối 30/11. Các nút trong hình chỉ để minh họa.
 
+## Tài khoản và quyền truy cập
+
+Đăng ký hoặc đăng nhập qua ASP.NET Core Identity trước màn hình 01. Mở danh sách riêng của tài khoản. Sau khi đăng xuất, các trang có dữ liệu yêu cầu đăng nhập lại. Bốn màn hình trên minh họa phần nghiệp vụ. Bản vẽ chưa thể hiện màn hình Identity hoặc trường tùy chọn “Số tiền kỳ tới” cạnh hạn trả.
+
 ## Luồng tạo và ghi khoản trả
 
 ```mermaid
@@ -21,8 +25,8 @@ flowchart TD
   F --> G{"Số tiền dương và không vượt số dư?"}
   G -->|Không| F
   G -->|Có| H{"Còn thiếu sau khi ghi?"}
-  H -->|Có| I["Giữ, đổi hoặc bỏ hạn trả"]
-  H -->|Không| J["Xem trước việc gỡ hạn trả"]
+  H -->|Có| I["Xác nhận hạn và số tiền kỳ tới nếu có"]
+  H -->|Không| J["Gỡ hạn và số tiền kỳ tới khi lưu"]
   I --> K{"Xác nhận lưu?"}
   J --> K
   K -->|Hủy| L["Giữ hồ sơ ban đầu"]
