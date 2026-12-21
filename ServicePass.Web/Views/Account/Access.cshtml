@@ -1,0 +1,37 @@
+@model AccountInput
+@{
+    var register = ViewContext.RouteData.Values["action"]?.ToString() == "Register";
+    ViewData["Title"] = register ? "Tạo tài khoản" : "Đăng nhập";
+}
+<div class="welcome">
+    <section class="intro">
+        <div class="eyebrow">QUẢN LÝ DỊCH VỤ CÁ NHÂN</div>
+        <h1>Hai mốc cần nhớ.<br><em>Một nơi để xem.</em></h1>
+        <p>Theo dõi hạn thanh toán và ngày cuối sử dụng của từng gói dịch vụ.</p>
+        <div class="sample">
+            <strong>Khóa tiếng Anh</strong><small>Ví dụ</small>
+            <div class="pair"><div>Hạn thanh toán<b>15/09</b></div><div>Dùng đến hết<b>30/11</b></div></div>
+        </div>
+    </section>
+    <form method="post" asp-action="@(register ? "Register" : "Login")" class="panel access">
+        <h2>@ViewData["Title"]</h2>
+        <div asp-validation-summary="All" role="alert"></div>
+        <label asp-for="Email">Email</label>
+        <input asp-for="Email" type="email" autocomplete="username" required>
+        <label asp-for="Password">Mật khẩu</label>
+        <input asp-for="Password" type="password" autocomplete="@(register ? "new-password" : "current-password")" required>
+        @if (register)
+        {
+            <small>Từ 10 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt.</small>
+        }
+        <button class="primary">@ViewData["Title"]</button>
+        @if (register)
+        {
+            <p>Đã có tài khoản? <a asp-action="Login">Đăng nhập</a></p>
+        }
+        else
+        {
+            <p>Chưa có tài khoản? <a asp-action="Register">Tạo tài khoản</a></p>
+        }
+    </form>
+</div>

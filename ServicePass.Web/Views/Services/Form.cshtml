@@ -1,0 +1,29 @@
+@model ServiceInput
+@{
+    var edit = ViewContext.RouteData.Values["action"]?.ToString() == "Edit";
+    ViewData["Title"] = edit ? "Sửa dịch vụ" : "Thêm dịch vụ";
+}
+<section class="editor">
+    <a asp-action="Index">← Dịch vụ của tôi</a>
+    <h1>@ViewData["Title"]</h1>
+    <form method="post" asp-action="@(edit ? "Edit" : "Create")" asp-route-id="@ViewContext.RouteData.Values["id"]" class="panel">
+        <div asp-validation-summary="All" role="alert"></div>
+        @if (edit) { <input asp-for="Version" type="hidden"> }
+        <label asp-for="Name">Tên dịch vụ</label>
+        <input asp-for="Name" required placeholder="Ví dụ: Thẻ tập gym" maxlength="100">
+        <div class="pair">
+            <div><label asp-for="StartDate">Ngày bắt đầu</label><input asp-for="StartDate" type="date" required></div>
+            <div><label asp-for="EndDate">Ngày cuối sử dụng</label><input asp-for="EndDate" type="date" required></div>
+        </div>
+        <label asp-for="TotalFee">Tổng phí (đồng)</label>
+        <input asp-for="TotalFee" type="number" min="1" step="1" required placeholder="3000000">
+        <h3>Thông tin tùy chọn</h3>
+        <div class="pair">
+            <div><label asp-for="NextDueDate">Hạn trả tiếp theo</label><input asp-for="NextDueDate" type="date"></div>
+            <div><label asp-for="NextPaymentAmount">Số tiền kỳ tới (đồng)</label><input asp-for="NextPaymentAmount" type="number" min="1" step="1"></div>
+            <div><label asp-for="Provider">Nhà cung cấp</label><input asp-for="Provider" maxlength="100"></div>
+            <div><label asp-for="Category">Loại dịch vụ</label><input asp-for="Category" maxlength="50" placeholder="Gym, khóa học, phần mềm…"></div>
+        </div>
+        <div class="actions"><a asp-action="Index">Hủy</a><button class="primary">Lưu dịch vụ</button></div>
+    </form>
+</section>

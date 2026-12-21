@@ -1,0 +1,38 @@
+@model IReadOnlyList<ServicePeriod>
+@{
+    ViewData["Title"] = "Dịch vụ của tôi";
+    var today = (DateOnly)ViewBag.Today;
+    var vi = CultureInfo.GetCultureInfo("vi-VN");
+}
+<section class="heading">
+    <div><div class="eyebrow">HÔM NAY · @today.ToString("dd/MM/yyyy")</div><h1>Dịch vụ của tôi</h1></div>
+    <a class="primary" asp-action="Create">+ Thêm dịch vụ</a>
+</section>
+@if (TempData["Notice"] is string notice) { <p role="status">@notice</p> }
+@if (Model.Count == 0)
+{
+    <div class="panel empty">
+        <h2>Bắt đầu với một gói dịch vụ</h2>
+        <p>Nhập tên, ngày bắt đầu, ngày cuối và tổng phí. Bạn có thể bổ sung hạn trả sau.</p>
+        <a asp-action="Create">Thêm dịch vụ đầu tiên →</a>
+    </div>
+}
+@foreach (var period in Model)
+{
+    var status = Deadline.Usage(period.StartDate, period.EndDate, today);
+    <article class="panel period">
+        <div class="rowhead">
+            <h2>@period.Name</h2>
+            <a asp-action="Edit" asp-route-id="@period.Id">Sửa</a>
+        </div>
+        <small>@string.Join(" · ", new[] { period.Category, period.Provider }.Where(v => !string.IsNullOrWhiteSpace(v)))</small>
+        <dl>
+            <div><dt>Hạn thanh toán</dt><dd>@(period.NextDueDate?.ToString("dd/MM/yyyy") ?? "Chưa xác định")</dd>
+                <small>@(period.NextPaymentAmount?.ToString("N0", vi) is string amount ? amount + " đ" : "Chưa nhập số tiền kỳ tới")</small></div>
+            <div><dt>Dùng đến hết</dt><dd>@period.EndDate.ToString("dd/MM/yyyy")</dd>
+                <span class="tag @(status.Contains("hạn") ? "warn" : "")">@status</span></div>
+            <div><dt>Tổng phí</dt><dd>@period.TotalFee.ToString("N0", vi) đ</dd>
+                <small>Từ @period.StartDate.ToString("dd/MM/yyyy")</small></div>
+        </dl>
+    </article>
+}
