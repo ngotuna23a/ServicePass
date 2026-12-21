@@ -21,7 +21,7 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 
 **Đề xuất để mentor duyệt** — Thử với người quản lý nhiều dịch vụ cá nhân. Khóa học trả theo đợt và gói gym trả một lần dùng chung một hồ sơ dịch vụ. [15 phản hồi](docs/02-product/survey-2026-12-21.md) gợi ý ưu tiên hai loại nhắc hạn. [User Stories](docs/02-product/user-stories.md) mô tả phạm vi chờ duyệt.
 
-[Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [15 Business Rules](docs/02-product/business-rules.md)
+[Xem 4 màn hình](docs/02-product/user-flow.md) · [Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [15 Business Rules](docs/02-product/business-rules.md)
 
 ## Table of Contents
 
@@ -273,7 +273,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
 | Current Phase | Research & Topic Selection |
-| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 15 Business Rules, 18 tình huống kiểm tra, mẫu tĩnh và bản arc42 đầu tiên |
+| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 15 Business Rules, 18 tình huống kiểm tra, 6 User Stories, wireframe và dự thảo arc42 |
 | In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
 | Pending | Tự vẽ lại Mind Map, phỏng vấn và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
 | Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Thu thập một tình huống ẩn danh và một phản ví dụ, thử cùng kịch bản với công cụ đang dùng, xin ý kiến mentor về P0 |
@@ -287,6 +287,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
 | [User Stories](docs/02-product/user-stories.md) | Liên kết ưu tiên, quy tắc và tiêu chí kiểm tra |
 | [Business Rules](docs/02-product/business-rules.md) | 15 quy tắc đề xuất và 18 tình huống Given/When/Then để review |
+| [User Flow và Wireframe](docs/02-product/user-flow.md) | 4 màn hình, luồng ghi tiền và 3 bài thử |
 | [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
 | [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |

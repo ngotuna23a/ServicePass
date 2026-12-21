@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 398" width="820" height="398" font-family="DejaVu Sans, sans-serif" fill="#162d47">
 <title>Ưu tiên trong 15 phản hồi, tối đa 3 lựa chọn mỗi phiếu</title>
 <rect width="820" height="398" fill="#f6f9fc" rx="16"/>
-<text x="24" y="37" font-size="22" font-weight="bold">Người trả lời muốn được nhắc điều gì?</text>
+<text x="24" y="37" font-size="22" font-weight="bold">Tính năng người trả lời ưu tiên</text>
 <text x="24" y="63" font-size="15">15 phản hồi  ·  Tối đa 3 lựa chọn mỗi phiếu  ·  21/12/2026</text>
 <g transform="translate(24 89)" font-size="16"><text y="16">Nhắc hết hạn sử dụng</text><rect x="248" width="405" height="20" rx="4" fill="#dfe8f2"/><rect x="248" width="270" height="20" rx="4" fill="#08786d"/><text x="670" y="16">10/15</text></g>
 <g transform="translate(24 127)" font-size="16"><text y="16">Nhắc hạn thanh toán</text><rect x="248" width="405" height="20" rx="4" fill="#dfe8f2"/><rect x="248" width="189" height="20" rx="4" fill="#08786d"/><text x="670" y="16">7/15</text></g>
