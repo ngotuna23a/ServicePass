@@ -1,10 +1,10 @@
 # Business Rules cho dịch vụ trả phí theo đợt
 
-**Phạm vi chủ dự án xác nhận ngày 21/12/2026, chờ mentor review** · [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Chưa triển khai hoặc chạy kiểm thử.
+**Phạm vi chủ dự án xác nhận ngày 21/12/2026, chờ mentor review** · [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Đang triển khai từng phần. [Kết quả kiểm thử](../05-testing/strategy.md).
 
 Một học viên có thể đã trả đủ nhưng vẫn còn ba tháng học. Ngược lại, khóa học có thể đã kết thúc mà học viên vẫn còn nợ. Vì vậy, hồ sơ cần trả lời riêng hai câu hỏi **còn được học đến ngày nào** và **còn phải trả bao nhiêu**.
 
-## 20 quy tắc cho MVP
+## 21 quy tắc cho MVP
 
 Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu tối đa một hạn trả tiếp theo do người dùng nhập. Ứng dụng ghi nhận khoản đã trả, không chuyển tiền hoặc tự chia kỳ.
 
@@ -30,6 +30,7 @@ Ví dụ dùng VND và ngày theo lịch địa phương. Mỗi hồ sơ lưu t�
 | BR-18 | Khi trả đủ, xóa cả hạn và số tiền kỳ tới. Sau khi sửa phí hoặc ghi, sửa, hủy khoản trả mà vẫn còn thiếu, yêu cầu xác nhận lại số tiền kỳ tới hoặc để trống. | Không tự phân bổ khoản trả. Khi mở lại nợ từ số dư 0, cả hai trường đều trống nếu chưa nhập lại. |
 | BR-19 | Chủ hồ sơ có thể hủy khoản ghi nhầm sau xác nhận. Giữ dòng, thời điểm hủy và số tiền ban đầu của thao tác hủy. | Loại khoản đã hủy khỏi tổng, tính lại số dư và áp dụng BR-18. Không sửa hoặc trừ lại dòng đã hủy. Không hoàn tiền thực tế. |
 | BR-20 | Mỗi lần tạo khoản có mã yêu cầu riêng trong kỳ. Gửi lại cùng thao tác dùng lại mã. | Cùng mã và cùng dữ liệu chỉ ghi một lần. Cùng mã khác dữ liệu bị từ chối. Mã mới vẫn cho phép trả cùng số tiền nếu còn đủ số dư. |
+| BR-21 | Hạn trả trước ngày đầu hoặc sau ngày cuối sử dụng cần xác nhận khi lưu. Hai ngày biên thuộc kỳ. | Lần đầu giữ nguyên dữ liệu, cho phép sửa hoặc xác nhận. Đổi một trong ba ngày phải kiểm tra lại. Không suy ra đã trả từ việc dịch vụ hết hạn. |
 
 ## Cách đọc trạng thái
 
@@ -75,6 +76,8 @@ Mỗi dòng là một tình huống giả lập độc lập. Dữ liệu mặc 
 | AC-26 | A có khoản đã ghi | B yêu cầu hủy, sau đó A mở hộp xác nhận và chọn quay lại | Cả hai lần đều giữ nguyên khoản trả và số dư | BR-16, BR-19 |
 | AC-27 | Còn 1 triệu | Gửi hai lần cùng mã và khoản 200.000, sau đó gửi lại mã đó với 300.000 | Chỉ thêm một dòng 200.000, còn 800.000, lần đổi dữ liệu bị từ chối | BR-20 |
 | AC-28 | Còn 1 triệu | Ghi hai khoản 200.000 với hai mã khác nhau | Thêm hai dòng hợp lệ, còn 600.000 | BR-04, BR-20 |
+| AC-29 | Hôm nay 21/12, gói 21–31/12, hạn trả 17/12, còn dư | Lưu, xác nhận và xem danh sách | Lần đầu chưa lưu. Sau xác nhận hiện “Quá hạn 4 ngày” và “Còn hiệu lực” | BR-15, BR-21 |
+| AC-30 | Gói 01–25/12, hạn trả 26/12 | Thử lưu, đổi hạn thành 27/12 rồi xác nhận theo cảnh báo cũ | Yêu cầu kiểm tra lại ngày mới. Nếu sửa thành 25/12, cho lưu ngay. Nếu giữ 27/12 và xác nhận lại, lưu đúng hạn đó | BR-21 |
 
 ## Ngày biên và cảnh báo
 

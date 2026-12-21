@@ -10,12 +10,12 @@ Ngày phải trả tiền cho một dịch vụ có thể đến trước ngày 
 
 | Hạng mục | Thông tin |
 | --- | --- |
-| Current phase | Implementation · Tài khoản và hồ sơ dịch vụ |
+| Current phase | Implementation · Ghi nhận thanh toán và cảnh báo |
 | Project status | Owner confirmed · Pending mentor review |
 | Project duration | Dự kiến 14 ngày, 3–4 giờ/ngày |
 | Hình thức | Dự án cá nhân, 1 developer, repository public trên GitHub |
 | Learning objectives | Học Software Engineering, thực hành C# và giải thích lựa chọn kỹ thuật bằng bằng chứng |
-| Kết quả hiện có | Giao diện tiếng Việt, đăng ký và đăng nhập, thêm, xem và sửa kỳ dịch vụ. 11 unit test đạt. Đang chờ thử trên SQL Server |
+| Kết quả hiện có | Giao diện tiếng Việt, đăng ký và đăng nhập, thêm, xem và sửa kỳ dịch vụ. Ghi khoản trả, tra lịch sử, xem số dư và hai hạn riêng. 29 unit test đạt |
 
 ## Chạy bản đầu tiên trên Windows
 
@@ -32,13 +32,15 @@ dotnet run --project ServicePass.Web --launch-profile ServicePass
 
 Lệnh update tạo hoặc cập nhật database ServicePassDev. Truy cập [localhost](https://localhost:7236). Nếu máy chưa tin cậy chứng chỉ HTTPS local, chạy `dotnet dev-certs https --trust`. Khi dùng biến môi trường, chạy ứng dụng trong cùng cửa sổ PowerShell.
 
-**Thử trong 2 phút.** Đăng ký tài khoản giả lập, thêm “Khóa A” với tổng phí 3.000.000 đồng, hạn trả trước ngày hết hạn sử dụng và số tiền kỳ tới 500.000 đồng. Sửa ngày hết hạn rồi đăng nhập lại để đối chiếu hai ngày. Số tiền kỳ tới chỉ là dự kiến. Bản này chưa ghi nhận khoản đã trả, tính số dư hay gửi thông báo.
+**Thử trong 2 phút.** Đăng ký tài khoản giả lập, thêm “Khóa A” với tổng phí 3.000.000 đồng, hạn trả trước ngày hết hạn sử dụng và số tiền kỳ tới 500.000 đồng. Sửa ngày hết hạn rồi đăng nhập lại để đối chiếu hai ngày. Số tiền kỳ tới chỉ là dự kiến. Chọn **Ghi khoản trả và xem lịch sử**, ghi 500.000 đồng và kiểm tra số dư 2.500.000 đồng. Khi trả đủ, hạn chờ được xóa. Bản này chưa hỗ trợ sửa, hủy khoản trả hoặc gửi thông báo ngoài ứng dụng.
+
+**Nâng cấp từ bản đầu.** Dừng ứng dụng và chạy lại lệnh database update ở trên trên đúng instance. Migration `AddPayments` thêm bảng Payments. Các gói cũ khởi đầu với 0 đồng được ghi nhận. Hãy nhập khoản thực trả nếu có. Hạn ngoài kỳ sử dụng cần xác nhận khi lưu. [Xem Issue #7](https://github.com/ngotuna23a/ServicePass/issues/7).
 
 **Trọng tâm review** là mức độ thực tế của vấn đề, giá trị của việc theo dõi hai loại hạn và phạm vi phù hợp cho 14 ngày. [Xem câu hỏi dành cho mentor](#13-open-questions-for-mentor).
 
 **Chủ dự án xác nhận ngày 21/12/2026** · Ưu tiên cá nhân quản lý nhiều dịch vụ trả phí. Mỗi tài khoản có dữ liệu riêng. [Xem thiết kế C4 và ERD dự kiến](docs/03-architecture/system-design.md). Mentor chưa phản hồi.
 
-[Xem 4 màn hình](docs/02-product/user-flow.md) · [Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [20 Business Rules](docs/02-product/business-rules.md)
+[Xem 4 màn hình](docs/02-product/user-flow.md) · [Đánh giá và chọn đề tài](docs/02-product/topic-selection.md) · [Mind Map ServicePass](docs/02-product/maps/servicepass.svg) · [So sánh 6 phương án](docs/02-product/desk-research.md) · [21 Business Rules](docs/02-product/business-rules.md)
 
 ## Table of Contents
 
@@ -108,7 +110,7 @@ Với học viên trả phí tại nhiều trung tâm, ServicePass đề xuất 
 - Khi trả đủ ngày 15/09, học viên vẫn thấy quyền học còn đến hết 30/11.
 - Nếu khóa đã hết hạn nhưng còn nợ, hồ sơ vẫn giữ số dư và lịch sử. Tổng còn nợ có thể khác số phải đóng ở kỳ tiếp theo.
 
-Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 20 Business Rules và 28 tình huống kiểm tra](docs/02-product/business-rules.md).
+Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu so với công sức nhập từng khoản. [Xem 21 Business Rules và 30 tình huống kiểm tra](docs/02-product/business-rules.md).
 
 ## 4. Product Research
 
@@ -292,10 +294,10 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
-| Current Phase | Implementation · Tài khoản và hồ sơ dịch vụ |
-| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 20 Business Rules, 28 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42 |
-| In Progress | Kiểm tra lưu và đọc lại hồ sơ trên SQL Server, tiếp tục kiểm chứng nhu cầu. Chưa có kết quả đánh giá của mentor. |
-| Pending | Tự vẽ lại Mind Map, thực hành, tự thử công cụ nếu có điều kiện và nhận mentor review. Chưa triển khai lịch sử trả tiền và số dư. |
+| Current Phase | Implementation · Ghi nhận thanh toán và cảnh báo |
+| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 21 Business Rules, 30 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42 |
+| In Progress | Kiểm tra migration AddPayments và ghi đồng thời trên SQL Server, tiếp tục kiểm chứng nhu cầu. Chưa có kết quả đánh giá của mentor. |
+| Pending | Tự vẽ lại Mind Map, thực hành, tự thử công cụ nếu có điều kiện và nhận mentor review. Chưa triển khai sửa và hủy khoản trả. |
 | Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · So sánh với Payment Calendar bằng dữ liệu giả lập nếu có iPhone. Ghi giới hạn và xin mentor review |
 
 ## 12. Documentation Index
@@ -306,11 +308,11 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Learning and Research](docs/01-learning/README.md) | Lộ trình học tập, bài thực hành và tiêu chí đánh giá |
 | [Product Research](docs/02-product/README.md) | Kịch bản khảo sát, đối chiếu giải pháp và tiêu chí chọn đề tài |
 | [User Stories](docs/02-product/user-stories.md) | Liên kết ưu tiên, quy tắc và tiêu chí kiểm tra |
-| [Business Rules](docs/02-product/business-rules.md) | 20 quy tắc đề xuất và 28 tình huống Given/When/Then để review |
+| [Business Rules](docs/02-product/business-rules.md) | 21 quy tắc và 30 tình huống Given/When/Then để review |
 | [User Flow và Wireframe](docs/02-product/user-flow.md) | 4 màn hình, luồng ghi tiền và 3 bài thử |
 | [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
 | [Quyền và rủi ro](docs/03-architecture/security-and-risks.md) | Phạm vi từng tài khoản, dữ liệu riêng và 8 rủi ro |
-| [Testing Strategy](docs/05-testing/strategy.md) | Kế hoạch cho 28 AC và kết quả bước đầu. Chờ integration test trên SQL Server |
+| [Testing Strategy](docs/05-testing/strategy.md) | Kế hoạch cho 30 AC và kết quả bước đầu. Chờ integration test trên SQL Server |
 | [5 ADR](docs/03-architecture/decisions.md) | 5 quyết định đã chọn, chờ triển khai |
 | [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |

@@ -24,12 +24,17 @@ Bắt đầu với một ứng dụng web MVC và một cơ sở dữ liệu. T�
 
 ## 5. Thành phần và dữ liệu
 
-Bản đầu dùng [AppDbContext](../../ServicePass.Web/Data/AppDbContext.cs) cho Identity và ServicePeriods. [ServicesController](../../ServicePass.Web/Controllers/ServicesController.cs) lấy OwnerId từ tài khoản đăng nhập, lọc theo chủ sở hữu trước khi đọc hoặc sửa. [ServiceInput](../../ServicePass.Web/ViewModels/ServiceInput.cs) kiểm tra ngày và tiền. [Deadline](../../ServicePass.Web/Services/Deadline.cs) xác định trạng thái sử dụng theo ngày Việt Nam. Lịch sử thanh toán vẫn thuộc thiết kế dự kiến.
+Bản đầu dùng [AppDbContext](../../ServicePass.Web/Data/AppDbContext.cs) cho Identity và ServicePeriods. [ServicesController](../../ServicePass.Web/Controllers/ServicesController.cs) lấy OwnerId từ tài khoản đăng nhập, lọc theo chủ sở hữu trước khi đọc hoặc sửa. [ServiceInput](../../ServicePass.Web/ViewModels/ServiceInput.cs) kiểm tra ngày và tiền. [Deadline](../../ServicePass.Web/Services/Deadline.cs) xác định trạng thái sử dụng theo ngày Việt Nam. Mỗi kỳ có nhiều [khoản trả](../../ServicePass.Web/Models/Payment.cs). Số dư tính từ tổng phí trừ tổng đã ghi. Cảnh báo thanh toán dựa trên số dư và hạn trả, độc lập với ngày sử dụng.
 
 
 [Xem C4 và ERD dự kiến](system-design.md). Tài khoản sở hữu từng hồ sơ dịch vụ. Khoản trả kế thừa quyền truy cập của hồ sơ.
 
 ## 6. Luồng cần kiểm chứng
+
+[ScheduleInput](../../ServicePass.Web/ViewModels/ScheduleInput.cs) so sánh hạn trả với hai ngày biên. Máy chủ chỉ nhận xác nhận khớp bộ ba ngày hiện tại. Khi trả đủ, xóa hạn chờ và tiền kỳ tới. Khi trả một phần, người dùng chọn giữ, thay hoặc bỏ hạn và nhập lại số tiền dự kiến nếu biết.
+
+Khi ghi khoản trả, EF Core lưu dòng mới và cập nhật hàng kỳ trong cùng lần SaveChanges. Việc cập nhật này buộc kiểm tra rowversion kể cả khi lịch không đổi. Chỉ mục duy nhất theo kỳ và RequestId chống ghi trùng. Cần thử lại trên hai tab với SQL Server.
+
 
 Khi mở danh sách, lấy ngày địa phương một lần cho cả lượt xem. Tính hai nhãn độc lập theo BR-14 và BR-15. Giữ cảnh báo nợ khi gói hết hiệu lực. Sau khi trả đủ, chỉ đánh giá tiếp thời hạn sử dụng.
 
@@ -56,7 +61,7 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 
 ## 10. Kịch bản chất lượng
 
-[Chiến lược kiểm thử và ma trận AC-01–28](../05-testing/strategy.md) · 11 unit test đạt. Chưa chạy trên SQL Server.
+[Chiến lược kiểm thử và ma trận AC-01–30](../05-testing/strategy.md) · 29 unit test đạt. Chờ kiểm thử phần thanh toán trên SQL Server.
 
 | Mục tiêu | Kiểm tra dự kiến | Điều kiện đạt |
 | --- | --- | --- |
@@ -68,6 +73,7 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 | Dễ hiểu | Phiếu A, B và tình huống thiếu dữ liệu | Ghi từng câu trả lời đúng hoặc sai, đặc biệt trường hợp không suy ra được số tiền kỳ sau |
 | Lưu bền vững | Đóng và khởi động lại ứng dụng sau AC-04 | Đủ 3 khoản, còn 700.000 đồng, hạn trả 15/09, hạn học 30/11 |
 | Hủy và chống ghi lặp | AC-25–28 | Giữ dấu vết, không trừ hoặc ghi lặp cùng yêu cầu |
+| Hạn ngoài kỳ | AC-29–30 | Xác nhận đúng bộ ba ngày, hiển thị hai trạng thái độc lập |
 
 ## 11. Rủi ro
 

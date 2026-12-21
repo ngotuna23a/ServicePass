@@ -2,7 +2,7 @@
 
 [arc42](overview.md) · [Business Rules](../02-product/business-rules.md) · [User Stories](../02-product/user-stories.md)
 
-**Dự thảo để review.** Đã chốt tài khoản riêng và ASP.NET Core Identity. Đã chọn MVC, EF Core và SQL Server 2022. Sơ đồ là thiết kế trước triển khai. Migration đầu tiên có Identity và ServicePeriods. Chưa chạy migration trên SQL Server.
+**Dự thảo để review.** Đã chốt tài khoản riêng và ASP.NET Core Identity. Đã chọn MVC, EF Core và SQL Server 2022. Sơ đồ là thiết kế trước triển khai. Migration đầu tiên có Identity và ServicePeriods. Bản đầu đã chạy trên SQL Server Express. Migration AddPayments thêm Payments với RequestId kiểu uniqueidentifier. CancelledAt vẫn là dự kiến.
 
 ## C4 cấp 1 · System Context
 
