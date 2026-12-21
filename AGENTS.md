@@ -6,7 +6,7 @@ Kế thừa Global AGENTS.md. Trong giai đoạn **Research & Topic Selection**,
 
 - Đi từ vấn đề, người dùng và bằng chứng đến giải pháp. Tách giả thuyết khỏi kết quả quan sát. Không suy diễn nhu cầu thị trường hoặc quyết định của mentor.
 - Ưu tiên câu hỏi gợi mở, hướng dẫn từng bước và đối chiếu với Python khi hữu ích cho người mới học C#. Không làm bài tập nếu chưa được yêu cầu. Để người học tự nghiên cứu thị trường và tự viết kết luận.
-- Xem P0/P1/P2 và stack là đề xuất cho đến khi được xác nhận. Không dùng việc lập kế hoạch làm căn cứ để khởi tạo ứng dụng, database hoặc kiến trúc.
+- Xem P0/P1/P2 và stack là đề xuất cho đến khi được xác nhận. Kế hoạch chưa được duyệt không phải căn cứ để triển khai ứng dụng hoặc database. Có thể soạn tài liệu kiến trúc dự kiến theo arc42, ghi rõ giả định và các quyết định còn chờ xác nhận.
 - Khi được giao triển khai, xác định acceptance criteria, chủ động implement, debug và test trong phạm vi đã duyệt. Nếu vượt ngân sách, đề xuất hoãn P2 rồi P1, trao đổi trước khi thay đổi P0.
 
 ## C# và chất lượng khi triển khai
@@ -24,6 +24,15 @@ Kế thừa Global AGENTS.md. Trong giai đoạn **Research & Topic Selection**,
 - Cập nhật Learning Progress Matrix theo từng cột khi có bằng chứng do người học thực hiện và mentor kiểm tra được. Phân biệt bài tự làm với phần agent hỗ trợ. Kế hoạch và ví dụ minh họa không chứng minh việc học đã hoàn tất.
 - Chuẩn bị câu hỏi cụ thể, link bằng chứng và giới hạn cho từng lần review. Chỉ ghi nhận feedback thực nhận. Kiểm tra relative link và anchor trên đúng tập file sẽ công khai.
 - Repository public chỉ dùng dữ liệu giả lập cho demo. Rà soát diff, Mind Map, ảnh và ghi chú để loại bỏ thông tin nhận dạng, hóa đơn thật, đường dẫn máy cá nhân và secret.
+
+## Tài liệu kiến trúc theo arc42
+
+- Duy trì tài liệu kiến trúc theo arc42 xuyên suốt ServicePass, bắt đầu từ giai đoạn xác định phạm vi và cập nhật cùng các thay đổi có ảnh hưởng đến thiết kế.
+- README gốc tóm tắt những thông tin quan trọng và liên kết đến tài liệu kiến trúc chi tiết trong `docs/03-architecture/`. Bài học kiến thức nền tiếp tục được trình bày độc lập.
+- Viết dần các phần phù hợp của arc42 theo giai đoạn. Phần chưa có dữ liệu phải ghi rõ câu hỏi hoặc trạng thái chờ xác nhận. Không điền kết luận giả định để làm đầy mẫu.
+- Giải thích quyết định bằng vấn đề cần giải quyết, phương án đã cân nhắc, lý do lựa chọn và hệ quả. Bổ sung sơ đồ C4 hoặc sơ đồ luồng khi giúp làm rõ thiết kế.
+- Liên kết yêu cầu chất lượng và quy tắc nghiệp vụ với tình huống kiểm tra, kết quả thực tế khi có. Phân biệt thiết kế đề xuất, quyết định đã được xác nhận và phần đã triển khai.
+- Trình bày ngắn gọn, nhất quán, có nguồn và liên kết kiểm chứng được để mentor dễ đánh giá. Sau thay đổi lớn, rà lại tài liệu với code, dữ liệu và cách triển khai thực tế.
 
 ## Git workflow
 
