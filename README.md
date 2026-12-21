@@ -95,9 +95,11 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 
 ## 4. Product Research
 
+**[Khảo sát sơ bộ ngày 21/12/2026](docs/02-product/survey-2026-12-21.md)** · 12/15 phiếu ghi nhận ít nhất một sự cố. 10 chọn nhắc hết hạn, 7 chọn nhắc thanh toán và 9 sẵn sàng nhập nếu đơn giản. Chưa kiểm chứng kênh nhắc hoặc khả năng duy trì.
+
 | Nội dung | Trạng thái | Việc cần làm |
 | --- | --- | --- |
-| Market Research | Pending Research | Xác định nhóm người dùng, hoàn cảnh phát sinh vấn đề và hậu quả |
+| User Research | 15 phản hồi thăm dò | Xác định nhóm người dùng, hoàn cảnh phát sinh vấn đề và hậu quả |
 | Existing Solutions | Đã đối chiếu 6 phương án qua nguồn công khai | Chọn cách làm phổ biến của học viên để so sánh trực tiếp |
 | Competitor Analysis | Chờ dùng thử | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
 | Differentiation | Hypothesis | Kiểm tra lợi ích của việc xem cả thời hạn và nghĩa vụ thanh toán trong một hồ sơ cá nhân |
@@ -230,7 +232,7 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Topic | Research | Practice | Applied | Evidence |
 | --- | --- | --- | --- | --- |
 | Top-down Approach using XMind | — | — | — | — |
-| Product Research | — | — | — | — |
+| Product Research | Khảo sát sơ bộ | — | — | [15 phản hồi tổng hợp](docs/02-product/survey-2026-12-21.md) |
 | Clean Code | — | — | — | — |
 | Code Quality | — | — | — | — |
 | SOLID Principles | — | — | — | — |
@@ -268,9 +270,9 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
 | Current Phase | Research & Topic Selection |
-| Completed | Đã có đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 11 Business Rules, 12 tình huống kiểm tra, mẫu tĩnh và bản arc42 đầu tiên |
+| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 11 Business Rules, 12 tình huống kiểm tra, mẫu tĩnh và bản arc42 đầu tiên |
 | In Progress | Chuẩn bị đề tài để mentor review. Chưa có kết quả đánh giá của mentor. |
-| Pending | Tự vẽ lại Mind Map, bằng chứng nghiên cứu và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
+| Pending | Tự vẽ lại Mind Map, phỏng vấn và thực hành, quyết định chọn đề tài, phạm vi và công nghệ. Chưa triển khai sản phẩm. |
 | Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Thu thập một tình huống ẩn danh và một phản ví dụ, thử cùng kịch bản với công cụ đang dùng, xin ý kiến mentor về P0 |
 
 ## 12. Documentation Index

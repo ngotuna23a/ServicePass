@@ -2,7 +2,7 @@
 
 [Trở về ServicePass](../../README.md)
 
-**Desk research sơ bộ · Chờ kiểm chứng với người dùng** — Kế hoạch này hướng dẫn người học thu thập bằng chứng trước khi đề xuất giữ, thu hẹp hoặc thay đổi đề tài. Đã [đối chiếu tài liệu công khai của 6 phương án](desk-research.md). Chưa có phỏng vấn, kết quả dùng thử hoặc kết luận thị trường. [Xem đề xuất đề tài](topic-selection.md).
+**[Khảo sát sơ bộ · 15 phản hồi](survey-2026-12-21.md) · Chờ quan sát dùng thử** — Kế hoạch này hướng dẫn người học thu thập bằng chứng trước khi đề xuất giữ, thu hẹp hoặc thay đổi đề tài. Đã [đối chiếu tài liệu công khai của 6 phương án](desk-research.md). Chưa có phỏng vấn, kết quả dùng thử hoặc kết luận thị trường. [Xem đề xuất đề tài](topic-selection.md).
 
 [Mẫu hồ sơ và phiếu dùng thử](walkthrough.md) · [Quy tắc và tình huống kiểm tra](business-rules.md)
 
