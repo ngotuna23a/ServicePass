@@ -6,6 +6,14 @@
 
 Phần dưới tổng hợp tài liệu hỗ trợ và mô tả của nhà phát triển. Chưa dùng thử theo cùng kịch bản hoặc phỏng vấn người dùng. Câu hỏi trong cột cuối là điều cần kiểm tra, kể cả khi tài liệu chưa đề cập đến tính năng đó.
 
+## Chọn một sản phẩm để tự thử
+
+Ưu tiên **[Payment Calendar – Bill Planner](https://apps.apple.com/vn/app/payment-calendar-bill-planner/id6779705923)** nếu có iPhone. Theo mô tả App Store đối chiếu ngày 21/12/2026, ứng dụng có lịch trả góp, số đã trả và còn lại, nhắc trước hạn và quản lý subscription. Chưa xác minh trực tiếp khả năng giữ hạn sử dụng riêng sau khi trả đủ.
+
+- **Bobby** phù hợp để xem cách nhập và nhắc subscription. **Sổ Thu Chi MISA** phù hợp để tham khảo lịch sử trả nợ. **Thinkific** minh họa cách tra cứu trong cổng khóa học.
+- **Google Sheets và Google Calendar** là cách thay thế phổ thông. Một bên giúp tính số dư, bên kia nhắc ngày. Không cần thử cả hai hay đánh giá như sản phẩm chuyên dụng.
+- Nếu không có thiết bị hoặc bị giới hạn tính năng, ghi “chưa kiểm tra” và lý do. Không kết luận ứng dụng thiếu tính năng. Không cần mua gói trả phí.
+
 ## Kịch bản dùng chung
 
 Ngày 14/09, học viên xem lại khóa A giá 3.000.000 đồng, đã đóng 800.000 đồng và 1.200.000 đồng. Đợt cuối đến hạn 15/09. Quyền học có hiệu lực đến hết 30/11.
@@ -35,9 +43,9 @@ Payment Calendar đã theo dõi nhiều loại nghĩa vụ thanh toán. Thinkifi
 
 | Góc nhìn | Cách thu thập bằng chứng | Điều có thể làm thay đổi đề xuất |
 | --- | --- | --- |
-| User Research | Hỏi về lần đóng tiền gần nhất, người học xem gì và cập nhật ở đâu. Chỉ ghi tình huống đã ẩn danh khi được đồng ý. | Người học thường quay lại cổng gốc để xác nhận và không muốn nhập lần hai. |
+| User Research | Đối chiếu số liệu tổng hợp câu 6, 7, 10 và 11. Không phỏng vấn trong MVP. | Người học thường quay lại cổng gốc để xác nhận và không muốn nhập lần hai. |
 | Market Research | Tìm ví dụ công khai về khóa học có lịch đóng nhiều đợt và ngày kết thúc khác hạn đóng tiền. | Điều khoản chỉ chứng minh hình thức thu phí tồn tại. Chưa thể suy ra quy mô nhu cầu. |
-| Competitor Analysis | Thử kịch bản trên một bảng tính và công cụ người học đang dùng. Khi có bản mẫu, thử lại cùng dữ liệu. | Nếu cách hiện tại cho kết quả đúng với ít công sức hơn, cần thu hẹp hoặc xem xét lại đề tài. |
+| Competitor Analysis | Tự thử cùng kịch bản trên Payment Calendar nếu có điều kiện. So với wireframe về thông tin nhìn thấy, chưa so tốc độ. | Nếu cách hiện tại cho kết quả đúng với ít công sức hơn, cần thu hẹp hoặc xem xét lại đề tài. |
 
 ## Cách ghi kết quả thử
 

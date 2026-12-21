@@ -100,8 +100,8 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 | Nội dung | Trạng thái | Việc cần làm |
 | --- | --- | --- |
 | User Research | 15 phản hồi thăm dò | Xác định nhóm người dùng, hoàn cảnh phát sinh vấn đề và hậu quả |
-| Existing Solutions | Đã đối chiếu 6 phương án qua nguồn công khai | Chọn cách làm phổ biến của học viên để so sánh trực tiếp |
-| Competitor Analysis | Chờ dùng thử | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
+| Existing Solutions | Đã đối chiếu 6 phương án qua nguồn công khai | Ưu tiên Payment Calendar. Sheets và Calendar chỉ làm mốc so sánh |
+| Competitor Analysis | Đã đọc mô tả, chưa dùng thử | Dùng cùng kịch bản trả nhiều đợt để đối chiếu cách thể hiện hai mốc ngày, số dư và thao tác cần thiết |
 | Differentiation | Hypothesis | Kiểm tra lợi ích của việc xem cả thời hạn và nghĩa vụ thanh toán trong một hồ sơ cá nhân |
 
 **Kết quả đối chiếu sơ bộ** — Google Calendar, Google Sheets, Bobby và Sổ Thu Chi MISA giải quyết từng phần của bài toán. Payment Calendar đã hỗ trợ trả góp và subscription. Thinkific cho phép xem hạn học và giao dịch trong chi tiết đơn hàng. Nếu học viên đã tra cứu thuận tiện tại một cổng duy nhất, họ có thể không cần nhập lại dữ liệu. [Bảng so sánh, nguồn và kịch bản dùng thử](docs/02-product/desk-research.md).
@@ -112,7 +112,7 @@ Lợi ích cần đo là số lần phải chuyển ứng dụng để tra cứu
 - Bước nào gây nhầm lẫn và hậu quả cụ thể là gì?
 - Khi nào cách làm hiện tại đã đủ tốt để người dùng không cần thêm một ứng dụng?
 
-**Validation Plan** — Thu thập tình huống đã ẩn danh, tìm phản ví dụ, sau đó so sánh các phương án với cùng một bài toán. Dựa trên bằng chứng để đề xuất giữ, thu hẹp hoặc đổi đề tài. [Kế hoạch Product Research](docs/02-product/README.md) trình bày cách thực hiện và tiêu chí lựa chọn.
+**Kế hoạch kiểm chứng** — Dùng [15 phản hồi tổng hợp](docs/02-product/survey-2026-12-21.md) và [đối chiếu sản phẩm](docs/02-product/desk-research.md). Không tổ chức phỏng vấn trong MVP. Tự thử chỉ kiểm tra chức năng. Chưa thể kết luận người dùng sẽ duy trì nhập liệu.
 
 ## 5. Proposed MVP Scope
 
@@ -278,8 +278,8 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | Current Phase | System Design |
 | Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 18 Business Rules, 24 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42 |
 | In Progress | Thiết kế hệ thống và tiếp tục kiểm chứng nhu cầu. Chưa có kết quả đánh giá của mentor. |
-| Pending | Tự vẽ lại Mind Map, phỏng vấn và thực hành, xác nhận các công nghệ còn lại. Chưa triển khai sản phẩm. |
-| Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · Thu thập một tình huống ẩn danh và một phản ví dụ, thử cùng kịch bản với công cụ đang dùng, xin ý kiến mentor về P0 |
+| Pending | Tự vẽ lại Mind Map, thực hành, tự thử công cụ nếu có điều kiện và nhận mentor review. Chưa triển khai sản phẩm. |
+| Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · So sánh với Payment Calendar bằng dữ liệu giả lập nếu có iPhone. Ghi giới hạn và xin mentor review |
 
 ## 12. Documentation Index
 

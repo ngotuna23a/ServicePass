@@ -2,7 +2,7 @@
 
 [Trở về ServicePass](../../README.md)
 
-**[Khảo sát sơ bộ · 15 phản hồi](survey-2026-12-21.md) · Chờ quan sát dùng thử** — Kế hoạch này hướng dẫn người học thu thập bằng chứng trước khi đề xuất giữ, thu hẹp hoặc thay đổi đề tài. Đã [đối chiếu tài liệu công khai của 6 phương án](desk-research.md). Chưa có phỏng vấn, kết quả dùng thử hoặc kết luận thị trường. [Xem đề xuất đề tài](topic-selection.md).
+**[Khảo sát sơ bộ · 15 phản hồi](survey-2026-12-21.md) · Tự đánh giá nếu có điều kiện** — Kế hoạch này hướng dẫn người học thu thập bằng chứng trước khi đề xuất giữ, thu hẹp hoặc thay đổi đề tài. Đã [đối chiếu tài liệu công khai của 6 phương án](desk-research.md). Chưa có phỏng vấn, kết quả dùng thử hoặc kết luận thị trường. [Xem đề xuất đề tài](topic-selection.md).
 
 [User Stories](user-stories.md) · [User Flow và Wireframe](user-flow.md) · [Mẫu hồ sơ và phiếu dùng thử](walkthrough.md) · [Quy tắc và tình huống kiểm tra](business-rules.md)
 
@@ -12,15 +12,15 @@ Bắt đầu từ một tình huống cụ thể thay vì ước lượng quy m�
 
 | Câu hỏi cần làm rõ | Cách tìm bằng chứng dự kiến | Điều cần tránh |
 | --- | --- | --- |
-| Những nhóm nào thường phải quản lý nhiều mốc ngày? | Tìm mô tả tình huống trong tài liệu dịch vụ, thảo luận công khai và phỏng vấn | Suy rộng từ một bài đăng hoặc trải nghiệm cá nhân |
-| Điều gì xảy ra khi bỏ lỡ một mốc? | Hỏi về một lần gần nhất và hậu quả quan sát được | Gợi ý sẵn rằng người dùng chắc chắn gặp thiệt hại |
+| Những nhóm nào thường phải quản lý nhiều mốc ngày? | Tìm mô tả tình huống trong tài liệu dịch vụ, thảo luận công khai và kết quả khảo sát | Suy rộng từ một bài đăng hoặc trải nghiệm cá nhân |
+| Điều gì xảy ra khi bỏ lỡ một mốc? | Xem vấn đề tự báo cáo trong câu 7 và phản hồi mở | Gợi ý sẵn rằng người dùng chắc chắn gặp thiệt hại |
 | Người dùng đang trả chi phí gì để theo dõi? | Ghi số bước tra cứu, thời gian tự báo cáo và công sức nhập liệu | Coi lời hứa sẽ dùng ứng dụng là bằng chứng đã sử dụng |
 
 Ghi truy vấn, nguồn, ngày kiểm tra, phạm vi đối tượng, thông tin có thể xác minh và giới hạn. Nếu dữ liệu chỉ mô tả cách nhà cung cấp vận hành, cần kiểm chứng riêng trải nghiệm người dùng.
 
 ## 2. User Research và problem validation
 
-Chọn người có trải nghiệm liên quan, bao gồm cả người đã hài lòng với cách làm hiện tại nếu tiếp cận được. Xin phép trước khi ghi chú. Không yêu cầu hóa đơn, tài khoản hoặc thông tin thanh toán thật. Nếu tự quan sát, ghi rõ nguồn và giới hạn đại diện.
+Trong MVP, dùng dữ liệu tổng hợp từ Google Forms và tài liệu công khai. Không tổ chức phỏng vấn. Nếu có thể, tự thử một ứng dụng bằng dữ liệu giả lập. Các câu hỏi dưới đây là khung phân tích. Câu chưa có dữ liệu sẽ để mở.
 
 | Giả thuyết | Câu hỏi trung lập | Tín hiệu cần xem xét lại |
 | --- | --- | --- |
@@ -51,9 +51,9 @@ Xem xét cả phương án thay thế như lịch, ghi chú, bảng tính, công
 
 ## 5. Deliverables cho mentor
 
-- Tóm tắt tình huống đã ẩn danh, kèm nguồn, phản ví dụ và giới hạn.
+- Đối chiếu hai tín hiệu ở câu 7. Có 12/15 phiếu gặp vấn đề và 3/15 không gặp vấn đề. Không suy diễn nguyên nhân từ hai nhóm này.
 - Bảng đối chiếu các phương án theo cùng kịch bản, ghi rõ điểm chưa kiểm tra.
 - Đề xuất lựa chọn đề tài do người học tự viết, liên kết từng ưu tiên với bằng chứng và nêu điều có thể làm thay đổi lựa chọn.
-- Nếu tiếp tục với ServicePass, đề xuất acceptance criteria cho luồng chính và lỗi theo Given/When/Then. Làm rõ ngày hết hạn có tính cả ngày cuối, cách xử lý trả vượt và trường hợp chưa xác định ngày trả tiếp theo.
+- Đối chiếu [tiêu chí kiểm tra](business-rules.md) với các trường hợp mô phỏng.
 
 Tóm tắt kết quả đã kiểm chứng ở README gốc khi có bằng chứng. Ghi riêng ý kiến mentor sau khi thực nhận.
