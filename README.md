@@ -290,6 +290,8 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 | [Business Rules](docs/02-product/business-rules.md) | 18 quy tắc đề xuất và 24 tình huống Given/When/Then để review |
 | [User Flow và Wireframe](docs/02-product/user-flow.md) | 4 màn hình, luồng ghi tiền và 3 bài thử |
 | [Mẫu dùng thử](docs/02-product/walkthrough.md) | Phiếu A, B và cách ghi nhận kết quả |
+| [Quyền và rủi ro](docs/03-architecture/security-and-risks.md) | Phạm vi từng tài khoản, dữ liệu riêng và 8 rủi ro |
+| [Testing Strategy](docs/05-testing/strategy.md) | Kế hoạch cho 24 AC, kiểm tra đồng thời và E2E. Chưa chạy |
 | [Kiến trúc theo arc42](docs/03-architecture/overview.md) | Ràng buộc, luồng dự kiến, phương án demo và rủi ro |
 | [Project AGENTS](AGENTS.md) | Quy ước hỗ trợ người học và Git workflow |
 

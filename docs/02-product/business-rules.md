@@ -76,9 +76,22 @@ Mặc định dùng ngưỡng 7 ngày theo ngày địa phương tại Việt Na
 
 Ngày cuối là mốc đã nhập theo thỏa thuận. Nếu nơi cung cấp ngừng hoạt động sớm, ứng dụng không tự biết hoặc tự xóa khoản còn thiếu. Nếu sau này hỗ trợ bảo lưu, cần phân biệt cộng 30 ngày vào 15/10/2027 (14/11/2027) với cộng một tháng lịch (15/11/2027).
 
+## Trả một phần và trả gộp
+
+Với số dư 1.000.000 đồng và khoản kỳ tới 400.000 đồng, BR-04 kiểm tra theo tổng còn thiếu. Các ví dụ sau độc lập và vẫn cần duyệt cách cập nhật thông tin kỳ tới.
+
+| Khoản thực trả | Số dư sau ghi | Cách ghi dự kiến |
+| --- | ---: | --- |
+| 150.000 | 850.000 | Ghi một lần. Hỏi lại khoản kỳ tới, không tự gán 250.000 |
+| 600.000 | 400.000 | Ghi một lần cho đúng hồ sơ. Không suy ra số đợt đã trả hoặc tự dời ngày |
+| 1.000.000 | 0 | Xóa cả hạn chờ và số tiền kỳ tới |
+| 1.000.001 | Không đổi | Từ chối toàn bộ |
+
+Phân biệt đóng gộp nhiều đợt của một kỳ dịch vụ với chia một khoản cho nhiều hồ sơ. Đề xuất hoãn phân bổ chéo hồ sơ. Với gói định kỳ, mỗi kỳ có lịch sử riêng theo BR-13.
+
 ## Chi tiết cần review
 
 - Cách ràng buộc và xác nhận lại số tiền kỳ tới trong BR-17–18 và AC-22–24 là đề xuất thiết kế. Chủ dự án đã xác nhận trường này là tùy chọn.
-- Sửa số tiền cần xác nhận. Hủy khoản trùng, hoàn tiền và nhật ký thay đổi vẫn ngoài luồng đã chốt.
+- Sửa số tiền cần xác nhận. Cần chọn cách xử lý khoản ghi trùng. Đề xuất cho hủy sau xác nhận, giữ dòng đã hủy, loại khỏi tổng và tính lại số dư. Chưa có quyết định thêm chức năng này. Hoàn tiền thực tế vẫn ngoài P0.
 
 [Đề xuất đề tài](topic-selection.md) · [Đối chiếu 6 phương án](desk-research.md) · [Phạm vi MVP](../../README.md#5-proposed-mvp-scope)

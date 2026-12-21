@@ -49,6 +49,8 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 
 ## 10. Kịch bản chất lượng
 
+[Chiến lược kiểm thử và ma trận AC-01–24](../05-testing/strategy.md) · Chưa có kết quả chạy.
+
 | Mục tiêu | Kiểm tra dự kiến | Điều kiện đạt |
 | --- | --- | --- |
 | Phân tách tài khoản | AC-19–21 với hai tài khoản | Không đọc hoặc thay đổi được dữ liệu người khác, kể cả khi biết mã hồ sơ |
@@ -60,6 +62,8 @@ Kiểm tra chủ sở hữu trên máy chủ trước khi đọc hoặc ghi. Dù
 | Lưu bền vững | Đóng và khởi động lại ứng dụng sau AC-04 | Đủ 3 khoản, còn 700.000 đồng, hạn trả 15/09, hạn học 30/11 |
 
 ## 11. Rủi ro
+
+[Quyền truy cập và 8 rủi ro](security-and-risks.md) gồm tiêu chí dừng demo khi sai quyền hoặc sai số dư.
 
 Bỏ sót một lần nhập làm số dư sai. Hiển thị lịch sử để đối chiếu. Ngày hợp đồng có thể khác quyền sử dụng thực tế nếu dịch vụ bị gián đoạn. Ghi rõ nguồn ngày do người dùng nhập. Khảo sát chưa kiểm chứng việc duy trì cập nhật. Nếu người dùng ít mở app, cả hai cảnh báo có thể bị bỏ lỡ. Thử hỏi về lần nhắc gần nhất và hành động thực tế trước khi quyết định thêm kênh gửi.
 
