@@ -20,6 +20,11 @@ public sealed class Pickup : IShippingFee
     public decimal Calculate(decimal subtotal) => 0m;
 }
 
+public sealed class SameDay : IShippingFee
+{
+    public decimal Calculate(decimal subtotal) => 60_000m;
+}
+
 public sealed class Checkout(IShippingFee shipping)
 {
     public decimal Total(decimal subtotal)

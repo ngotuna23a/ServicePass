@@ -1,6 +1,6 @@
 using Workshop;
 
-foreach (IShippingFee method in new IShippingFee[] { new Standard(), new Express(), new Pickup() })
+foreach (IShippingFee method in new IShippingFee[] { new Standard(), new Express(), new Pickup(), new SameDay() })
     Console.WriteLine($"{method.GetType().Name}: {new Checkout(method).Total(300_000m)} VND");
 
 var prices = new List<int> { 40, 0, 20 };
