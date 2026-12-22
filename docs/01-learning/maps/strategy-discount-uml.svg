@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="575" viewBox="0 0 1260 575" role="img" aria-label="Strategy · Chính sách giảm giá"><rect width="1260" height="575" rx="18" fill="#f6fafb"/><defs><marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#f6fafb" stroke="#466575" stroke-width="1.6"/></marker><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#466575" stroke-width="1.7"/></marker></defs>
+<text x="36" y="43" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#173a49">Strategy · Chính sách giảm giá</text>
+<text x="36" y="73" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#466575">UML Class Diagram — Pricing gọi Amount trước khi kiểm tra và làm tròn</text>
+<path d="M386 166 H487" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="393" y="151" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#173a49">0..*</text>
+<text x="468" y="190" text-anchor="start" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#173a49">1</text>
+<path d="M142.0 348 V256.3 H547.0 V227" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<path d="M386.0 348 V280.7 H617.0 V227" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<path d="M630.0 348 V305.0 H687.0 V227" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<path d="M874.0 348 V296.6 H757.0 V227" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<path d="M1118.0 348 V272.3 H827.0 V227" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<rect x="36" y="122" width="350" height="84" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="211.0" y="152" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">Pricing</text>
+<path d="M36 165 H386" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="50" y="190" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Payable(decimal): decimal</text>
+<rect x="487" y="122" width="400" height="105" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="687.0" y="146" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#466575">«interface»</text>
+<text x="687.0" y="173" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">IDiscount</text>
+<path d="M487 186 H887" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="501" y="211" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Amount(decimal): decimal</text>
+<rect x="28.0" y="348" width="228" height="84" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="142.0" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">Regular</text>
+<path d="M28.0 391 H256.0" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="42.0" y="416" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Amount(…): decimal</text>
+<text x="142.0" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575">0%</text>
+<rect x="272.0" y="348" width="228" height="84" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="386.0" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">Silver</text>
+<path d="M272.0 391 H500.0" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="286.0" y="416" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Amount(…): decimal</text>
+<text x="386.0" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575">5%</text>
+<rect x="516.0" y="348" width="228" height="84" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="630.0" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">Gold</text>
+<path d="M516.0 391 H744.0" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="530.0" y="416" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Amount(…): decimal</text>
+<text x="630.0" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575">10%</text>
+<rect x="760.0" y="348" width="228" height="84" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="874.0" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">Vip</text>
+<path d="M760.0 391 H988.0" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="774.0" y="416" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Amount(…): decimal</text>
+<text x="874.0" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575">20%, trần 500k</text>
+<rect x="1004.0" y="348" width="228" height="84" rx="6" fill="#d8f6ed" stroke="#09695f" stroke-width="1.8"/>
+<text x="1118.0" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#09695f">Student</text>
+<path d="M1004.0 391 H1232.0" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="1018.0" y="416" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Amount(…): decimal</text>
+<text x="1118.0" y="455" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#09695f">12%, trần 80k</text>
+<text x="1118.0" y="475" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#09695f">Từ 200k</text>
+<text x="36" y="500" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#466575">Phần được mở rộng là implementation; Context giữ nguyên khi thêm chính sách mới.</text>
+<path d="M36 520 H1224" stroke="#b8cbd2"/>
+<path d="M40 545 H110" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#tri)"/>
+<text x="125" y="551" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#173a49">Realization · triển khai interface</text>
+<path d="M690 545 H755" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="770" y="551" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#173a49">Association · giữ tham chiếu</text>
+</svg>

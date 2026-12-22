@@ -21,7 +21,9 @@ Sơ đồ ghi nhận phạm vi học tập, tiến độ được theo dõi tron
 | [Strategy · Output 3](exercise.md) | Giảm giá, giới hạn, làm tròn, Boundary Testing | Đã thêm Student |
 | 9 Design Patterns còn lại | Theo Learning Roadmap | Chưa học chuyên sâu |
 
-[Sơ đồ minh họa bài tính phí giao hàng](maps/lesson.svg) · [Bản XMind minh họa](maps/lesson.xmind)
+**Sơ đồ kỹ thuật Strategy:** [Tính phí giao hàng](maps/strategy-shipping-uml.svg) · [Sắp xếp trong .NET](maps/strategy-ordering-uml.svg) · [Giảm giá thành viên](maps/strategy-discount-uml.svg).
+
+[Sơ đồ phân rã bài tính phí giao hàng](maps/lesson.svg) · [Bản XMind minh họa](maps/lesson.xmind)
 
 ## Phòng thực hành C# và xUnit
 

@@ -54,6 +54,12 @@ Các class Silver và Gold chỉ khác tỷ lệ. Nếu quy tắc luôn đơn gi
 
 </details>
 
+## Sơ đồ cấu trúc
+
+![UML Class Diagram — Pricing, IDiscount và 5 chính sách giảm giá](maps/strategy-discount-uml.svg)
+
+Pricing giữ nguyên khi bổ sung Student; các class triển khai IDiscount chịu trách nhiệm tính khoản giảm trước làm tròn.
+
 ## Phần mở rộng — Student
 
 Student giảm 12% từ 200.000 đ, tối đa 80.000 đ. Giữ nguyên `Pricing`. Chính sách Student nằm trong class riêng, làm tròn tại Context như các hạng khác.

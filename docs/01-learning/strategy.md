@@ -23,21 +23,9 @@ decimal fee = method switch
 
 ## Nhìn từ phía code
 
-```mermaid
-classDiagram
-    direction TB
-    class Checkout {
-        +Total(decimal subtotal) decimal
-    }
-    class IShippingFee {
-        <<interface>>
-        +Calculate(decimal subtotal) decimal
-    }
-    Checkout --> IShippingFee : dùng
-    IShippingFee <|.. Standard
-    IShippingFee <|.. Express
-    IShippingFee <|.. Pickup
-```
+![UML Class Diagram — Checkout, IShippingFee và 4 cách tính phí](maps/strategy-shipping-uml.svg)
+
+Mũi tên nét đứt, đầu tam giác rỗng biểu thị class triển khai interface (Realization). Checkout giữ tham chiếu đến một IShippingFee (Association).
 
 | Vai trò | Trong bài | Nhiệm vụ |
 | --- | --- | --- |
@@ -53,7 +41,7 @@ decimal total = checkout.Total(300_000m);
 
 Đọc [Shipping.cs](lab/Demo/Shipping.cs) theo thứ tự gọi. `new Standard()` tạo đối tượng biết tính phí. `new Checkout(...)` nhận đối tượng đó qua interface. Đến `shipping.Calculate(subtotal)`, C# gọi implementation của Standard. Phí là 20.000 đ, kết quả là 320.000 đ. Hậu tố `m` biểu thị kiểu `decimal`, dấu `_` giúp đọc số.
 
-Muốn giao nhanh, tạo `new Checkout(new Express())`. Trong mẫu này mỗi Checkout dùng một lựa chọn suốt vòng đời của nó. Logic chọn vẫn tồn tại ở Client. Demo chạy lần lượt ba phương án, chưa có giao diện nhập lựa chọn.
+Muốn giao nhanh, tạo `new Checkout(new Express())`. Trong mẫu này mỗi Checkout dùng một lựa chọn suốt vòng đời của nó. Logic chọn vẫn tồn tại ở Client. Demo chạy lần lượt bốn phương án, chưa có giao diện nhập lựa chọn.
 
 ## Dùng unit test để phát hiện lỗi
 

@@ -20,6 +20,12 @@ prices.Sort(descending);                                // 40, 20, 0
 | Standard và Express | Comparer mặc định và comparer giảm dần |
 | Chọn khi tạo Checkout | Chọn khi gọi Sort |
 
+## Sơ đồ cấu trúc
+
+![Strategy trong .NET — List.Sort, IComparer và Ordering](maps/strategy-ordering-uml.svg)
+
+Ascending, Descending và EvenFirst là các property trả về đối tượng IComparer<int>, không phải ba class tự định nghĩa. Ví dụ dùng cùng tập dữ liệu để so sánh ba chính sách.
+
 ## Tự chạy bằng tay
 
 `Compare(a, b)` trả số âm nếu a đứng trước b, 0 nếu ngang nhau theo tiêu chí, số dương nếu a đứng sau. Chỉ dấu của kết quả quan trọng.

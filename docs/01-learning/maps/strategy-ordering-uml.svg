@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="505" viewBox="0 0 1260 505" role="img" aria-label="Strategy · Sắp xếp trong .NET"><rect width="1260" height="505" rx="18" fill="#f6fafb"/><defs><marker id="tri" viewBox="0 0 14 14" refX="13" refY="7" markerWidth="14" markerHeight="14" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L13 7 L1 13 Z" fill="#f6fafb" stroke="#466575" stroke-width="1.6"/></marker><marker id="arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#466575" stroke-width="1.7"/></marker></defs>
+<text x="36" y="43" text-anchor="start" font-family="Arial, sans-serif" font-size="29" font-weight="700" fill="#173a49">Strategy · Sắp xếp trong .NET</text>
+<text x="36" y="73" text-anchor="start" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#466575">List&lt;int&gt;.Sort nhận IComparer&lt;int&gt;; Ordering cung cấp các comparer</text>
+<path d="M390 163 H485" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<path d="M1030 258 V275 H800 V225" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<rect x="36" y="120" width="354" height="84" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="213.0" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">List&lt;int&gt;</text>
+<path d="M36 163 H390" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="50" y="188" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Sort(IComparer&lt;int&gt;)</text>
+<rect x="485" y="120" width="358" height="105" rx="6" fill="#ffffff" stroke="#466575" stroke-width="1.8"/>
+<text x="664.0" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#466575">«interface»</text>
+<text x="664.0" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49">IComparer&lt;int&gt;</text>
+<path d="M485 184 H843" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="499" y="209" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Compare(int, int): int</text>
+<rect x="888" y="120" width="336" height="159" rx="6" fill="#d8f6ed" stroke="#09695f" stroke-width="1.8"/>
+<text x="1056.0" y="144" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#466575">«static class»</text>
+<text x="1056.0" y="171" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#09695f">Ordering</text>
+<path d="M888 184 H1224" stroke="#b8cbd2" stroke-width="1.3"/>
+<text x="902" y="209" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Ascending</text>
+<text x="902" y="236" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ Descending</text>
+<text x="902" y="263" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" fill="#173a49">+ EvenFirst</text>
+<text x="400" y="146" text-anchor="start" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#466575">dùng</text>
+<text x="1035" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#466575">trả comparer</text>
+<text x="38" y="300" text-anchor="start" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49">Cùng danh sách, ba quy tắc so sánh</text>
+<rect x="36" y="322" width="382" height="91" rx="6" fill="#ffffff" stroke="#b8cbd2"/>
+<text x="52" y="350" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#173a49">Ascending</text>
+<text x="52" y="387" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="400" fill="#173a49">0, 2, 5, 8</text>
+<rect x="439" y="322" width="382" height="91" rx="6" fill="#ffffff" stroke="#b8cbd2"/>
+<text x="455" y="350" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#173a49">Descending</text>
+<text x="455" y="387" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="400" fill="#173a49">8, 5, 2, 0</text>
+<rect x="842" y="322" width="382" height="91" rx="6" fill="#d8f6ed" stroke="#b8cbd2"/>
+<text x="858" y="350" text-anchor="start" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#09695f">EvenFirst</text>
+<text x="858" y="387" text-anchor="start" font-family="DejaVu Sans Mono, monospace" font-size="21" font-weight="400" fill="#173a49">0, 2, 8, 5</text>
+<path d="M40 465 H110" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="125" y="471" text-anchor="start" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#173a49">Dependency · sử dụng kiểu hoặc trả về interface</text>
+</svg>
