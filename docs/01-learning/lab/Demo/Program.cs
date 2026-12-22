@@ -9,4 +9,8 @@ Console.WriteLine(string.Join(", ", prices));
 prices.Sort(Ordering.Descending);
 Console.WriteLine(string.Join(", ", prices));
 
+var numbers = new List<int> { 5, 2, 8, 3, 4, 7 };
+numbers.Sort(Ordering.EvenFirst);
+Console.WriteLine(string.Join(", ", numbers));
+
 Console.WriteLine($"VIP: {new Pricing(new Vip()).Payable(3_000_000m)} VND");
