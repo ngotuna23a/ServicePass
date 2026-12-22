@@ -20,6 +20,31 @@ public class DiscountTests
     public void Vip_caps_discount(int subtotal, int expected) =>
         Assert.Equal((decimal)expected, new Pricing(new Vip()).Payable(subtotal));
 
+    [Theory]
+    [InlineData(199_999, 199_999)]
+    [InlineData(200_000, 176_000)]
+    [InlineData(200_001, 176_001)]
+    [InlineData(500_000, 440_000)]
+    [InlineData(1_000_000, 920_000)]
+    public void Student_applies_discount_correctly(int subtotal, int expected)
+    {
+        var pricing = new Pricing(new Student());
+        decimal actual = pricing.Payable(subtotal);
+        Assert.Equal((decimal)expected, actual);
+    }
+
+    public static TheoryData<decimal, decimal> StudentCapCases => new()
+    {
+        { 666_666m, 79_999.92m },
+        { 666_667m, 80_000m },
+        { 666_668m, 80_000m }
+    };
+
+    [Theory]
+    [MemberData(nameof(StudentCapCases))]
+    public void Student_caps_discount_before_rounding(decimal subtotal, decimal expected) =>
+        Assert.Equal(expected, new Student().Amount(subtotal));
+
     [Fact]
     public void Rounds_half_dong_on_discount() =>
         Assert.Equal(4m, new Pricing(new Gold()).Payable(5m));

@@ -14,3 +14,4 @@ numbers.Sort(Ordering.EvenFirst);
 Console.WriteLine(string.Join(", ", numbers));
 
 Console.WriteLine($"VIP: {new Pricing(new Vip()).Payable(3_000_000m)} VND");
+Console.WriteLine($"Student: {new Pricing(new Student()).Payable(1_000_000m)} VND");

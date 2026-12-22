@@ -26,6 +26,21 @@ public sealed class Vip : IDiscount
     public decimal Amount(decimal subtotal) => Math.Min(500_000m, subtotal * 0.20m);
 }
 
+public sealed class Student : IDiscount
+{
+    private const decimal MinimumSubtotal = 200_000m;
+    private const decimal DiscountRate = 0.12m;
+    private const decimal MaximumDiscount = 80_000m;
+
+    public decimal Amount(decimal subtotal)
+    {
+        if (subtotal < MinimumSubtotal)
+            return 0m;
+
+        return Math.Min(subtotal * DiscountRate, MaximumDiscount);
+    }
+}
+
 public sealed class Pricing(IDiscount discount)
 {
     public decimal Payable(decimal subtotal)
