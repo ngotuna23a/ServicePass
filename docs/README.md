@@ -1,6 +1,6 @@
 # Tài liệu ServicePass
 
-[Bài đọc và Mind Map](01-learning/README.md) · [Strategy](01-learning/strategy.md) · [Đánh giá đề tài](02-product/topic-selection.md)
+[Bài đọc và Mind Map](01-learning/README.md) · [Strategy](01-learning/strategy.md) · [Observer](01-learning/observer.md) · [Đánh giá đề tài](02-product/topic-selection.md)
 
 [Trở về trang chủ](../README.md)
 

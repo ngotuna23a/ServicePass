@@ -1,8 +1,8 @@
 # ServicePass
 
-**Kiến thức & thực hành · [Top-down, SOLID và Strategy](docs/01-learning/README.md)**
+**Kiến thức & thực hành · [Top-down, SOLID, Strategy và Observer](docs/01-learning/README.md)**
 
-[Learning Roadmap](docs/01-learning/maps/knowledge-and-skills.png) · [Bài thực hành C#](docs/01-learning/strategy.md) · [Ví dụ .NET](docs/01-learning/dotnet.md) · [Bài nâng cao](docs/01-learning/exercise.md) · [Kết quả 39/39 test](docs/01-learning/practice-results.md)
+[Learning Roadmap](docs/01-learning/maps/knowledge-and-skills.png) · [Bài thực hành C#](docs/01-learning/strategy.md) · [Ví dụ .NET](docs/01-learning/dotnet.md) · [Bài nâng cao](docs/01-learning/exercise.md) · [Kết quả Strategy](docs/01-learning/practice-results.md) · [Observer — 3 output và test](docs/01-learning/observer.md)
 
 ## Project Summary
 
@@ -215,13 +215,14 @@ Research ghi nhận nội dung đã học. Practice ghi nhận bài thực hành
 | [Top-down](docs/01-learning/top-down.md) | Đã học | Đã vẽ sơ đồ | — | [XMind](docs/01-learning/maps/knowledge-and-skills.xmind) |
 | [SOLID](docs/01-learning/solid.md) | Đã học 5 nguyên tắc | Bài hỏi đáp và lab | — | [Kết quả](docs/01-learning/practice-results.md) |
 | [Strategy](docs/01-learning/strategy.md) | Đã học | 3 output, 39/39 test đạt | — | [Kết quả và commit](docs/01-learning/practice-results.md) |
-| 9 Design Patterns còn lại | Chưa học chuyên sâu | — | — | [Roadmap](docs/01-learning/maps/knowledge-and-skills.png) |
+| [Observer](docs/01-learning/observer.md) | Có tài liệu, chờ ôn tập | Lab tham khảo 3 output, 23/23 test đạt; chờ tự thực hành | — | [Kết quả kiểm chứng](docs/01-learning/observer-exercise.md#kết-quả-kiểm-chứng) |
+| 8 Design Patterns còn lại | Chưa học chuyên sâu | — | — | [Roadmap](docs/01-learning/maps/knowledge-and-skills.png) |
 
 ## 10. Expected Outcomes and Success Criteria
 
 | Kết quả dự kiến | Tiêu chí đánh giá |
 | --- | --- |
-| Learning outcomes | Người học tự giải thích được chủ đề, minh họa bằng bài làm và nêu giới hạn. Giải thích được khi nào nên dùng Strategy. |
+| Learning outcomes | Người học tự giải thích được chủ đề, minh họa bằng bài làm và nêu giới hạn. Giải thích được khi nào nên dùng Strategy hoặc Observer. |
 | Product outcomes | Có bằng chứng về tình huống sử dụng, cách xử lý hiện tại và lý do giữ, thu hẹp hoặc thay đổi đề tài. |
 | Documentation quality | Mentor có thể đi từ nhận định đến nguồn hoặc bài thực hành, mở được các link và phân biệt kế hoạch với kết quả. |
 | MVP completion | Demo được P0 với dữ liệu giả lập. Mở lại thấy đúng số dư, phân biệt được hai loại hạn, cảnh báo đúng mốc và từ chối dữ liệu sai theo tiêu chí đã thống nhất. Có kết quả kiểm thử tái hiện được. |
@@ -232,7 +233,7 @@ Research ghi nhận nội dung đã học. Practice ghi nhận bài thực hành
 | --- | --- |
 | Current Phase | Software Engineering Learning · Tạm dừng phát triển ứng dụng |
 | Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 20 Business Rules, 28 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42. Đã vẽ XMind, học SOLID và thực hành Strategy (39/39 test của lab) |
-| In Progress | Ôn tập kiến thức và chuẩn bị mentor review. Thiết kế và phát triển ServicePass đang tạm dừng. |
+| In Progress | Ôn tập kiến thức và chuẩn bị mentor review; lab Observer có 23/23 test đạt (tổng lab 62/62), chờ thực hành độc lập. Thiết kế và phát triển ServicePass đang tạm dừng. |
 | Pending | Mentor review, các Design Patterns còn lại và vận dụng kiến thức vào ứng dụng. Lab học tập độc lập với ứng dụng. |
 | Next Steps | Tiếp tục theo yêu cầu mentor. Khi quay lại nghiên cứu sản phẩm, tham khảo [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · So sánh với Payment Calendar bằng dữ liệu giả lập nếu có iPhone. Ghi giới hạn và xin mentor review |
 

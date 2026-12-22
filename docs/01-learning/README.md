@@ -1,6 +1,6 @@
 # Knowledge & Skills
 
-Tài liệu học tập được tổ chức theo chủ đề. Phạm vi hiện tại gồm Top-down Approach, 5 nguyên tắc SOLID và Strategy Pattern trong danh sách 10 Design Patterns.
+Tài liệu học tập được tổ chức theo chủ đề. Phạm vi hiện tại gồm Top-down Approach, 5 nguyên tắc SOLID và 2 Design Patterns (Strategy, Observer) trong danh sách 10 Design Patterns.
 
 ## Learning Roadmap
 
@@ -19,11 +19,16 @@ Sơ đồ ghi nhận phạm vi học tập, tiến độ được theo dõi tron
 | [Strategy · Output 1](strategy.md) | Tính phí giao hàng, Class Diagram, Sequence Diagram, code và xUnit | Đã thêm SameDay |
 | [Strategy · Output 2](dotnet.md) | IComparer và List.Sort trong .NET | Đã thêm EvenFirst |
 | [Strategy · Output 3](exercise.md) | Giảm giá, giới hạn, làm tròn, Boundary Testing | Đã thêm Student |
-| 9 Design Patterns còn lại | Theo Learning Roadmap | Chưa học chuyên sâu |
+| [Observer · Output 1](observer.md) | Theo dõi đơn hàng, Class Diagram, Sequence Diagram, code và xUnit | Lab sẵn sàng, chờ tự thực hành |
+| [Observer · Output 2](observer-dotnet.md) | ObservableCollection và CollectionChanged | Lab sẵn sàng, chờ tự thực hành |
+| [Observer · Output 3](observer-exercise.md) | Cảnh báo giá, ngưỡng, Dispose, xUnit | Lab sẵn sàng, chờ tự thực hành |
+| 8 Design Patterns còn lại | Theo Learning Roadmap | Chưa học chuyên sâu |
 
 **Sơ đồ Strategy:** [4 cách nhận hàng](maps/shipping.svg) · [Shipping Class Diagram](maps/strategy-shipping-uml.svg) · [Shipping Sequence Diagram](maps/strategy-shipping-sequence.svg) · [Sắp xếp trong .NET](maps/strategy-ordering-uml.svg) · [Giảm giá thành viên](maps/strategy-discount-uml.svg).
 
 [Sơ đồ phân rã bài tính phí giao hàng trước khi mở rộng SameDay](maps/lesson.svg) · [Bản XMind minh họa ban đầu](maps/lesson.xmind)
+
+**Sơ đồ Observer:** [Ví dụ đơn hàng](maps/observer-order.svg) · [Class Diagram](maps/observer-order-uml.svg) · [Sequence Diagram](maps/observer-order-sequence.svg) · [ObservableCollection](maps/observer-dotnet.svg) · [Cảnh báo giá](maps/observer-price-uml.svg).
 
 ## Phòng thực hành C# và xUnit
 
@@ -46,9 +51,19 @@ SameDay: 360000 VND
 2, 4, 8, 3, 5, 7
 VIP: 2500000 VND
 Student: 920000 VND
+--- Observer: order tracking ---
+Email preview: Shipping
+Screen: Shipping
+Screen: Delivered
+--- Observer: ObservableCollection ---
+Cart: Add
+Cart: Remove
+--- Observer: price alerts ---
+Alert: 100000 VND
+Alert: 95000 VND
 ```
 
-**39/39 test đạt** (13 Shipping, 7 Ordering, 19 Discount). Bộ mẫu ban đầu gồm 22 test. Sau thực hành có 29 test, sau review bổ sung 10 trường hợp kiểm thử.
+**62/62 test đạt** (39 Strategy + 23 Observer). [Kết quả kiểm chứng Observer](observer-exercise.md#kết-quả-kiểm-chứng) · Bài tự thực hành Observer và mentor review đang chờ. Strategy: bộ mẫu ban đầu 22 test, sau thực hành 29 test, sau review 39 test.
 
 [Kết quả thực hành, commit và câu hỏi review](practice-results.md).
 

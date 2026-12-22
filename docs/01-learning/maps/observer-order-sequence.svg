@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="observer-order-sequence-title observer-order-sequence-desc" id="observer-order-sequence-root">
+<title id="observer-order-sequence-title">Observer · Sequence Diagram</title>
+<desc id="observer-order-sequence-desc">Một lần ChangeStatus dẫn tới lần lượt hai cuộc gọi Update cho các observer đã đăng ký.</desc>
+<defs>
+      <style>#observer-order-sequence-root .diagram-container { width:100%;overflow-x:auto; }</style><marker id="observer-order-sequence-arrow" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8 Z" fill="#466575"/></marker><marker id="observer-order-sequence-arrow-accent" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8 Z" fill="#09695f"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f6fafb" stroke="none" stroke-width="1.5"/>
+<text x="40" y="52" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#173a49" text-anchor="start">Observer · Sequence Diagram</text>
+<text x="40" y="86" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#466575" text-anchor="start">Luồng thành công · EmailPreview và TrackingScreen đã Subscribe</text>
+<path d="M144 192 V620" fill="none" stroke="#b8cbd2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="12" y="120" width="264" height="72" rx="8" fill="#ffffff" stroke="#466575" stroke-width="1.5"/>
+<text x="144" y="150" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="middle">Program</text>
+<text x="144" y="176" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575" text-anchor="middle">Client</text>
+<path d="M472 192 V620" fill="none" stroke="#b8cbd2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="340" y="120" width="264" height="72" rx="8" fill="#d8f6ed" stroke="#09695f" stroke-width="1.5"/>
+<text x="472" y="150" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#09695f" text-anchor="middle">order : OrderTracker</text>
+<text x="472" y="176" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575" text-anchor="middle">Publisher</text>
+<path d="M800 192 V620" fill="none" stroke="#b8cbd2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="668" y="120" width="264" height="72" rx="8" fill="#ffffff" stroke="#466575" stroke-width="1.5"/>
+<text x="800" y="150" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="middle">email : EmailPreview</text>
+<text x="800" y="176" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575" text-anchor="middle">Observer</text>
+<path d="M1128 192 V620" fill="none" stroke="#b8cbd2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6"/>
+<rect x="996" y="120" width="264" height="72" rx="8" fill="#ffffff" stroke="#466575" stroke-width="1.5"/>
+<text x="1128" y="150" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="middle">screen : TrackingScreen</text>
+<text x="1128" y="176" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#466575" text-anchor="middle">Observer</text>
+<rect x="466" y="244" width="12" height="312" rx="0" fill="#e6eef0" stroke="#466575" stroke-width="1"/>
+<rect x="794" y="324" width="12" height="56" rx="0" fill="#e6eef0" stroke="#466575" stroke-width="1"/>
+<rect x="1122" y="432" width="12" height="56" rx="0" fill="#e6eef0" stroke="#466575" stroke-width="1"/>
+<path d="M144 244 H466" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="305.0" y="232" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" fill="#466575" text-anchor="middle">ChangeStatus(Shipping)</text>
+<text x="490" y="284" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#466575" text-anchor="start">Status = Shipping</text>
+<path d="M478 324 H794" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="636.0" y="312" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" fill="#466575" text-anchor="middle">Update(Shipping)</text>
+<path d="M794 380 H478" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="636.0" y="368" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" fill="#466575" text-anchor="middle">void</text>
+<path d="M478 432 H1122" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="848.0" y="420" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" fill="#466575" text-anchor="middle">Update(Shipping)</text>
+<path d="M1122 488 H478" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="848.0" y="476" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" fill="#466575" text-anchor="middle">void</text>
+<path d="M466 556 H144" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="305.0" y="544" font-family="DejaVu Sans Mono, monospace" font-size="18" font-weight="400" fill="#466575" text-anchor="middle">void</text>
+<path d="M40 652 H1240" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M40 680 H104" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="120" y="686" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Gọi method</text>
+<path d="M380 680 H444" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#observer-order-sequence-arrow)"/>
+<text x="460" y="686" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Trả quyền điều khiển</text>
+<text x="820" y="686" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Thông báo đồng bộ, theo thứ tự đăng ký</text>
+</svg>
