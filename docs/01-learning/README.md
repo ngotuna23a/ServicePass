@@ -1,47 +1,61 @@
-# Buổi 01 · Từ một đơn hàng đến SOLID và Strategy
+# Knowledge & Skills
 
-**Thử trả lời trước khi đọc.** Một cửa hàng miễn phí giao thường từ 500.000 đ. Ngày mai cửa hàng thêm giao hỏa tốc. Phần nào cần viết thêm? Phần nào phải giữ nguyên? Làm sao chứng minh khách chọn giao thường vẫn nhận đúng giá?
+Tài liệu học tập được tổ chức theo chủ đề. Phạm vi hiện tại gồm Top-down Approach, 5 nguyên tắc SOLID và Strategy Pattern trong danh sách 10 Design Patterns.
 
-![Phân rã bài học thành 5 nguyên tắc SOLID và 3 đầu ra Strategy](maps/lesson.svg)
+## Learning Roadmap
 
-[Mở sơ đồ lớn](maps/lesson.svg) · [Tải bản XMind để chỉnh sửa](maps/lesson.xmind) · [Quay lại ServicePass](../../README.md)
+![Sơ đồ lộ trình học tập do người học tự vẽ bằng XMind](maps/knowledge-and-skills.png)
 
-## Lộ trình 120 phút
+[Tải bản XMind gốc](maps/knowledge-and-skills.xmind) · [Xem ảnh](maps/knowledge-and-skills.png) · [Quay lại ServicePass](../../README.md)
 
-| Thời gian | Đọc theo thứ tự | Tự làm trước khi xem lời giải |
+Sơ đồ ghi nhận phạm vi học tập, tiến độ được theo dõi trong bảng bên dưới. Bản XMind và ảnh xem trước được cập nhật cùng nhau khi bổ sung chủ đề.
+
+## Nội dung học
+
+| Chủ đề | Nội dung | Trạng thái |
 | --- | --- | --- |
-| 15 phút | [Top-down](top-down.md) | Vẽ lại cây phân rã từ một yêu cầu đến 3 test biên |
-| 35 phút | [Nhánh 1 · SOLID](solid.md) | Chỉ ra 5 vấn đề thiết kế và giải thích cách sửa |
-| 25 phút | [Nhánh 2 · Strategy](strategy.md) | Dự đoán tổng tiền, chạy test, tạo lỗi rồi sửa lại |
-| 10 phút | [Strategy trong .NET](dotnet.md) | Đổi cách sắp xếp cùng một danh sách |
-| 35 phút | [Bài nâng cao](exercise.md) | Viết policy giảm giá và test cho mức trần |
+| [Top-down](top-down.md) | Phân rã vấn đề, XMind, điều kiện dừng | Đã vẽ roadmap |
+| [SOLID](solid.md) | 5 nguyên tắc thiết kế, ví dụ C#, interface và DI | Đã học và làm bài hỏi đáp |
+| [Strategy · Output 1](strategy.md) | Tính phí giao hàng, UML, code và xUnit | Đã thêm SameDay |
+| [Strategy · Output 2](dotnet.md) | IComparer và List.Sort trong .NET | Đã thêm EvenFirst |
+| [Strategy · Output 3](exercise.md) | Giảm giá, giới hạn, làm tròn, Boundary Testing | Đã thêm Student |
+| 9 Design Patterns còn lại | Theo Learning Roadmap | Chưa học chuyên sâu |
 
-## Phòng thực hành
+[Sơ đồ minh họa bài tính phí giao hàng](maps/lesson.svg) · [Bản XMind minh họa](maps/lesson.xmind)
 
-Dùng .NET 10 SDK. Chạy từ thư mục gốc repository trên phiên bản có bài học. Lần đầu cần mạng để restore các package kiểm thử. Lab độc lập với web, không cần SQL Server.
+## Phòng thực hành C# và xUnit
+
+Dùng .NET 10 SDK. Chạy từ thư mục gốc repository. Lần đầu cần mạng để restore package kiểm thử. Lab độc lập với web, không cần SQL Server.
 
 ```powershell
 dotnet run --project docs/01-learning/lab/Demo
 dotnet test docs/01-learning/lab/Tests
 ```
 
-Kết quả mẫu của [chương trình](lab/Demo/Program.cs) và 22 trường hợp xUnit gồm 9 về vận chuyển, 2 về sắp xếp và 11 về giảm giá.
+Kết quả hiện tại của [chương trình](lab/Demo/Program.cs):
 
 ```text
 Standard: 320000 VND
 Express: 340000 VND
 Pickup: 300000 VND
+SameDay: 360000 VND
 0, 20, 40
 40, 20, 0
+2, 4, 8, 3, 5, 7
 VIP: 2500000 VND
+Student: 920000 VND
 ```
 
-## Tự kiểm tra trước khi báo cáo
+**39/39 test đạt** (13 Shipping, 7 Ordering, 19 Discount). Bộ mẫu ban đầu gồm 22 test. Sau thực hành có 29 test, sau review bổ sung 10 trường hợp kiểm thử.
 
-- [ ] Không nhìn sơ đồ, giải thích được vì sao chọn 3 giá trị quanh ngưỡng.
-- [ ] Phân biệt được SRP với ISP, OCP với DIP và đưa ra một phản ví dụ cho LSP.
-- [ ] Thêm một cách giao, viết test và chỉ ra nơi chọn cách giao.
-- [ ] Nêu được phần cố định và phần thay đổi trong cả 3 ví dụ.
-- [ ] Đưa mentor xem bài tự làm, kết quả test và một quyết định thiết kế có đánh đổi.
+[Kết quả thực hành, commit và câu hỏi review](practice-results.md).
 
-Code mẫu và test đi kèm là tài liệu tham khảo. Các mục trên dành cho lần tự thực hành.
+## Tự kiểm tra trước khi mentor review
+
+- Giải thích được vì sao chọn giá trị ngay dưới, đúng và ngay trên ngưỡng.
+- Phân biệt SRP với ISP, OCP với DIP và đưa ra phản ví dụ cho LSP.
+- Chỉ ra nơi chọn Strategy và phần logic ổn định.
+- Phân biệt Unit Test cho policy và Unit Test cho tổng tiền sau làm tròn.
+- Nêu trường hợp có thể dùng tham số hoặc một hàm đơn giản thay cho nhiều class.
+
+Kết quả test ghi nhận hành vi của lab. Việc vận dụng vào ServicePass và đánh giá mức độ thành thạo cần được kiểm chứng tiếp.

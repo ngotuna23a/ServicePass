@@ -1,6 +1,6 @@
 # Nhánh 1 · SOLID qua một lần sửa code
 
-[Buổi 01](README.md) / [Top-down](top-down.md) / [Tiếp theo · Strategy](strategy.md)
+[Mục lục học tập](README.md) / [Top-down](top-down.md) / [Tiếp theo · Strategy](strategy.md)
 
 SOLID gồm 5 nguyên tắc giúp ta dự đoán thay đổi sẽ lan tới đâu. Thử đọc đoạn C# minh họa này và tìm ba yêu cầu khiến bạn phải mở cùng một method.
 

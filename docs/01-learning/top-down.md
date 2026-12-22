@@ -1,6 +1,6 @@
 # Top-down · Phân rã đến đâu thì dừng?
 
-[Buổi 01](README.md) / [Tiếp theo · SOLID](solid.md)
+[Mục lục học tập](README.md) / [Tiếp theo · SOLID](solid.md)
 
 Top-down là cách đi từ kết quả cần đạt xuống các câu hỏi nhỏ hơn. Mỗi nhánh con giúp trả lời một phần câu hỏi cha. Mind Map là một cách trình bày quá trình đó.
 

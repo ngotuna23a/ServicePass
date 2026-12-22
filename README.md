@@ -1,8 +1,8 @@
 # ServicePass
 
-**Buổi 01 · [Top-down, SOLID và Strategy](docs/01-learning/README.md)**
+**Kiến thức & thực hành · [Top-down, SOLID và Strategy](docs/01-learning/README.md)**
 
-[Sơ đồ](docs/01-learning/maps/lesson.svg) · [Bài thực hành C#](docs/01-learning/strategy.md) · [Ví dụ .NET](docs/01-learning/dotnet.md) · [Bài nâng cao](docs/01-learning/exercise.md)
+[Learning Roadmap](docs/01-learning/maps/knowledge-and-skills.png) · [Bài thực hành C#](docs/01-learning/strategy.md) · [Ví dụ .NET](docs/01-learning/dotnet.md) · [Bài nâng cao](docs/01-learning/exercise.md) · [Kết quả 39/39 test](docs/01-learning/practice-results.md)
 
 ## Project Summary
 
@@ -204,17 +204,18 @@ Ngày 1 tính từ khi thống nhất bắt đầu đợt triển khai. Chưa �
 
 ## 9. Learning and Research
 
-[Hướng dẫn chạy lab và lộ trình học](docs/01-learning/README.md) · [Bản XMind](docs/01-learning/maps/lesson.xmind)
+[Hướng dẫn chạy lab và lộ trình học](docs/01-learning/README.md) · [Learning Roadmap (XMind)](docs/01-learning/maps/knowledge-and-skills.xmind) · [Kết quả thực hành](docs/01-learning/practice-results.md)
 
 ### Learning Progress Matrix
 
-Dấu — dành cho phần tự học chưa có bằng chứng. Ví dụ và test mẫu dùng để đối chiếu. Cột Applied dành cho lần vận dụng sau.
+Research ghi nhận nội dung đã học. Practice ghi nhận bài thực hành có bằng chứng. Applied dành riêng cho việc vận dụng trong ứng dụng ServicePass. Mentor review đang chờ phản hồi.
 
 | Chủ đề | Research | Practice | Applied | Evidence |
 | --- | --- | --- | --- | --- |
-| [Top-down](docs/01-learning/top-down.md) | — | — | — | — |
-| [SOLID](docs/01-learning/solid.md) | — | — | — | — |
-| [Strategy](docs/01-learning/strategy.md) | — | — | — | — |
+| [Top-down](docs/01-learning/top-down.md) | Đã học | Đã vẽ sơ đồ | — | [XMind](docs/01-learning/maps/knowledge-and-skills.xmind) |
+| [SOLID](docs/01-learning/solid.md) | Đã học 5 nguyên tắc | Bài hỏi đáp và lab | — | [Kết quả](docs/01-learning/practice-results.md) |
+| [Strategy](docs/01-learning/strategy.md) | Đã học | 3 output, 39/39 test đạt | — | [Kết quả và commit](docs/01-learning/practice-results.md) |
+| 9 Design Patterns còn lại | Chưa học chuyên sâu | — | — | [Roadmap](docs/01-learning/maps/knowledge-and-skills.png) |
 
 ## 10. Expected Outcomes and Success Criteria
 
@@ -229,11 +230,11 @@ Dấu — dành cho phần tự học chưa có bằng chứng. Ví dụ và tes
 
 | Hạng mục | Trạng thái thực tế |
 | --- | --- |
-| Current Phase | System Design |
-| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 20 Business Rules, 28 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42 |
-| In Progress | Thiết kế hệ thống và tiếp tục kiểm chứng nhu cầu. Chưa có kết quả đánh giá của mentor. |
-| Pending | Tự vẽ lại Mind Map, thực hành, tự thử công cụ nếu có điều kiện và nhận mentor review. Chưa triển khai sản phẩm. |
-| Next Steps | [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · So sánh với Payment Calendar bằng dữ liệu giả lập nếu có iPhone. Ghi giới hạn và xin mentor review |
+| Current Phase | Software Engineering Learning · Tạm dừng phát triển ứng dụng |
+| Completed | Đã có 15 phản hồi, đề xuất, kế hoạch học tập, đối chiếu 6 phương án qua tài liệu, 20 Business Rules, 28 tình huống kiểm tra, 8 User Stories, wireframe và dự thảo arc42. Đã vẽ XMind, học SOLID và thực hành Strategy (39/39 test của lab) |
+| In Progress | Ôn tập kiến thức và chuẩn bị mentor review. Thiết kế và phát triển ServicePass đang tạm dừng. |
+| Pending | Mentor review, các Design Patterns còn lại và vận dụng kiến thức vào ứng dụng. Lab học tập độc lập với ứng dụng. |
+| Next Steps | Tiếp tục theo yêu cầu mentor. Khi quay lại nghiên cứu sản phẩm, tham khảo [Issue #5](https://github.com/ngotuna23a/ServicePass/issues/5) · So sánh với Payment Calendar bằng dữ liệu giả lập nếu có iPhone. Ghi giới hạn và xin mentor review |
 
 ## 12. Documentation Index
 

@@ -1,6 +1,6 @@
 # Strategy | 2/3 · Một ví dụ có sẵn trong .NET
 
-[Buổi 01](README.md) / [Tính phí giao hàng](strategy.md) / [Tiếp theo · Bài nâng cao](exercise.md)
+[Mục lục học tập](README.md) / [Tính phí giao hàng](strategy.md) / [Tiếp theo · Bài nâng cao](exercise.md)
 
 Bạn muốn xem các mức phí từ thấp đến cao rồi đảo ngược. Có cần viết hai hàm sắp xếp?
 
@@ -31,9 +31,17 @@ Với a = 40 và b = 20, thứ tự tăng dùng `40.CompareTo(20)` cho số dư�
 Xem [Ordering.cs](lab/Demo/Ordering.cs) và [OrderingTests.cs](lab/Tests/OrderingTests.cs). Một test kiểm tra cả danh sách có phần tử trùng, test khác kiểm tra hai cực trị.
 
 ```powershell
-dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName`OrderingTests"
+dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName~OrderingTests"
 ```
 
 Tự thử với danh sách rỗng và danh sách chỉ có một phần tử. Dự đoán kết quả trước khi chạy. Giải thích vì sao không cần sửa `List<T>` khi muốn xếp theo tiêu chí mới.
 
 Tài liệu Microsoft · [List&lt;T&gt;.Sort](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.sort?view=net-10.0) · [IComparer&lt;T&gt;.Compare](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.icomparer-1.compare?view=net-10.0)
+
+## Phần mở rộng — EvenFirst
+
+Số chẵn đứng trước số lẻ, mỗi nhóm sắp xếp tăng dần. So sánh nhóm bằng `(a % 2 != 0).CompareTo(b % 2 != 0)`, trong đó false đứng trước true. Khi hai số cùng nhóm, dùng `a.CompareTo(b)`. Kiểm tra số lẻ bằng khác 0 để xử lý cả số âm.
+
+Danh sách 5, 2, 8, 3, 4, 7 cho kết quả 2, 4, 8, 3, 5, 7. Các test kiểm tra cả số âm, 0, phần tử trùng, int.MinValue, int.MaxValue, danh sách rỗng và danh sách một phần tử.
+
+[Implementation và các comparer](lab/Demo/Ordering.cs) · [7 test](lab/Tests/OrderingTests.cs)

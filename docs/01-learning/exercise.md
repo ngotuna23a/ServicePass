@@ -1,6 +1,6 @@
 # Strategy | 3/3 · Giảm giá thành viên
 
-[Buổi 01](README.md) / [Ví dụ .NET](dotnet.md)
+[Mục lục học tập](README.md) / [Ví dụ .NET](dotnet.md)
 
 **Đề bài.** Thu ngân nhập số tiền hàng và chọn đúng một hạng thành viên. Trả về số tiền phải thu. Hãy vẽ lại cây phân rã của riêng bạn trước khi mở lời giải.
 
@@ -42,24 +42,32 @@ Vì sao đáp án là 4? Gold giảm 0,5 đ, làm tròn khoản giảm thành 1 
 <details>
 <summary>Mở lời giải và cách kiểm tra</summary>
 
-[Code C#](lab/Demo/Discounts.cs) · [11 test xUnit](lab/Tests/DiscountTests.cs)
+[Code C#](lab/Demo/Discounts.cs) · [19 test xUnit](lab/Tests/DiscountTests.cs)
 
-`Pricing` kiểm tra đầu vào, gọi `IDiscount.Amount`, kiểm tra hợp đồng và làm tròn đúng một lần. Mức trần nằm trong `Vip` vì chỉ hạng này cần nó. Tìm mốc đổi hành vi bằng cách lấy 500.000 chia 0,20.
+`Pricing` kiểm tra đầu vào, gọi `IDiscount.Amount`, kiểm tra hợp đồng và làm tròn đúng một lần. Mức trần của VIP nằm trong `Vip`, còn Student có ngưỡng và mức trần riêng. Tìm mốc đổi hành vi bằng cách lấy 500.000 chia 0,20.
 
 ```powershell
-dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName`DiscountTests"
+dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName~DiscountTests"
 ```
 
 Các class Silver và Gold chỉ khác tỷ lệ. Nếu quy tắc luôn đơn giản, có thể thay hai class bằng một `PercentageDiscount` nhận tỷ lệ qua constructor. Cân nhắc cách này trước khi tạo thêm nhiều class.
 
 </details>
 
-## Phần tự làm để mentor review
+## Phần mở rộng — Student
 
-Thêm hạng Student giảm 12% từ 200.000 đ, tối đa 80.000 đ. Giữ nguyên `Pricing` và các test cũ. Viết test trước khi thêm policy.
+Student giảm 12% từ 200.000 đ, tối đa 80.000 đ. Giữ nguyên `Pricing`. Chính sách Student nằm trong class riêng, làm tròn tại Context như các hạng khác.
 
-- 199.999 đ được giảm bao nhiêu? 200.000 đ thì sao?
-- Với giỏ 1.000.000 đ, số tiền phải trả là bao nhiêu?
-- Nếu thu ngân muốn thay đổi ngưỡng mà không sửa code, phần nào cần cấu hình?
+| Tiền hàng | Khoản giảm trước làm tròn | Phải trả |
+| ---: | ---: | ---: |
+| 199.999 | 0 | 199.999 |
+| 200.000 | 24.000 | 176.000 |
+| 200.001 | 24.000,12 | 176.001 |
+| 666.666 | 79.999,92 | 586.666 |
+| 666.667 | 80.000 | 586.667 |
+| 666.668 | 80.000 | 586.668 |
+| 1.000.000 | 80.000 | 920.000 |
 
-Bàn giao sơ đồ tự vẽ, code Student, kết quả test trước và sau khi sửa, cùng 3 câu giải thích quyết định thiết kế. Đừng dùng kết quả chạy mẫu để thay cho bài tự làm.
+`Student.Amount()` cần kiểm tra trực tiếp tại 666.666, 666.667 và 666.668 đ. Khoản 79.999,92 đ và 80.000 đ đều được làm tròn thành 80.000 đ, nên chỉ test `Pricing.Payable()` có thể bỏ sót lỗi ở chính sách giảm giá.
+
+[Code Student](lab/Demo/Discounts.cs) · [Unit Test Student](lab/Tests/DiscountTests.cs) · [Kết quả thực hành](practice-results.md)

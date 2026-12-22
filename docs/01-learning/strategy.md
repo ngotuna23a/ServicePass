@@ -1,6 +1,6 @@
 # Nhánh 2 · Strategy | 1/3 · Tính phí giao hàng
 
-[Buổi 01](README.md) / [SOLID](solid.md) / [Tiếp theo · Strategy trong .NET](dotnet.md)
+[Mục lục học tập](README.md) / [SOLID](solid.md) / [Tiếp theo · Strategy trong .NET](dotnet.md)
 
 **Strategy** là Behavioral Design Pattern đóng gói các cách thực hiện cùng một công việc sau một hợp đồng chung. Bên gọi chọn cách phù hợp, đối tượng đang xử lý ủy quyền công việc cho cách đã chọn.
 
@@ -44,7 +44,7 @@ classDiagram
 | Client | [Program.cs](lab/Demo/Program.cs) | Tạo đối tượng và chọn cách giao |
 | Context | Checkout | Kiểm tra tiền hàng, gọi tính phí, kiểm tra phí và cộng tổng |
 | Strategy | IShippingFee | Quy định cách gọi Calculate |
-| Concrete Strategy | Standard, Express, Pickup | Thực hiện từng công thức |
+| Concrete Strategy | Standard, Express, Pickup, SameDay | Thực hiện từng công thức |
 
 ```csharp
 var checkout = new Checkout(new Standard());
@@ -79,7 +79,7 @@ Arrange chuẩn bị đối tượng, Act chạy hành vi, Assert so sánh kết
 4. Sửa lại `>=` rồi chạy cả bộ test. Không giữ thay đổi cố ý gây lỗi.
 
 ```powershell
-dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName`Standard_waives_fee_from_threshold"
+dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName~Standard_waives_fee_from_threshold"
 ```
 
 **Vì sao test có FixedFee?** Đây là stub trả số đã định trước. Truyền 15.000 đ để kiểm tra phép cộng riêng, truyền −1 để kiểm tra guard. Nếu stub đúng mà giao thường sai, hãy xem lại Standard trước khi sửa Checkout.
@@ -89,3 +89,16 @@ dotnet test docs/01-learning/lab/Tests --filter "FullyQualifiedName`Standard_wai
 Nếu chỉ thay một con số, một tham số có thể đủ. Nếu quy tắc là một biểu thức ngắn và không có trạng thái, C# còn cho phép truyền hàm bằng `Func<decimal, decimal>`. Strategy dạng class đáng cân nhắc khi cần tên nghiệp vụ rõ, nhiều điều kiện hoặc dependency riêng. Chi phí là thêm class và phải lần theo nơi chọn đối tượng.
 
 Đọc thêm [Strategy · cấu trúc, lợi ích và giới hạn](https://refactoring.guru/design-patterns/strategy).
+
+## Phần mở rộng — SameDay
+
+Giao trong ngày có phí cố định 60.000 đ. Thêm class SameDay triển khai IShippingFee, giữ nguyên Checkout. Program chọn Strategy mới khi tạo Checkout.
+
+| Tiền hàng | Tổng kỳ vọng |
+| ---: | ---: |
+| 0 | 60.000 |
+| 300.000 | 360.000 |
+| 500.000 | 560.000 |
+| 600.000 | 660.000 |
+
+Unit Test sử dụng Theory và InlineData cho 4 trường hợp này. [Code](lab/Demo/Shipping.cs) · [13 test](lab/Tests/ShippingTests.cs) · [Kết quả thực hành](practice-results.md)
