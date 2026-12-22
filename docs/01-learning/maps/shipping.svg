@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="398" viewBox="0 0 1260 398"><rect width="1260" height="398" rx="20" fill="#f6fafb"/>
+<text x="45" y="52" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#173a49">Một giỏ hàng, ba cách nhận</text>
+<rect x="45" y="135" width="238" height="142" rx="14" fill="#143949"/>
+<text x="72" y="183" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#8de9d3">TIỀN HÀNG</text>
+<text x="72" y="235" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="white">300.000 đ</text>
+<path d="M283 206 C344 206 308 112 380 112 H1190" fill="none" stroke="#09695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="74" width="475" height="76" rx="14" fill="#e8eff2"/>
+<text x="405" y="121" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#09695f">Giao thường</text>
+<text x="653" y="121" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#163446">+ 20.000 đ</text>
+<rect x="942" y="74" width="271" height="76" rx="14" fill="#09695f"/>
+<text x="985" y="122" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="white">320.000 đ</text>
+<path d="M283 206 C344 206 308 213 380 213 H1190" fill="none" stroke="#225aa7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="175" width="475" height="76" rx="14" fill="#e8eff2"/>
+<text x="405" y="222" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#225aa7">Giao nhanh</text>
+<text x="653" y="222" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#163446">+ 40.000 đ</text>
+<rect x="942" y="175" width="271" height="76" rx="14" fill="#225aa7"/>
+<text x="985" y="223" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="white">340.000 đ</text>
+<path d="M283 206 C344 206 308 314 380 314 H1190" fill="none" stroke="#914b16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="376" y="276" width="475" height="76" rx="14" fill="#e8eff2"/>
+<text x="405" y="323" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#914b16">Tự đến lấy</text>
+<text x="653" y="323" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#163446">+ 0 đ</text>
+<rect x="942" y="276" width="271" height="76" rx="14" fill="#914b16"/>
+<text x="985" y="324" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="white">300.000 đ</text>
+</svg>

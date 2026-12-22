@@ -1,6 +1,6 @@
 # Tài liệu ServicePass
 
-[Bài đọc và Mind Map](01-learning/overview.md) · [10 Design Patterns](01-learning/design-patterns.md) · [Đánh giá đề tài](02-product/topic-selection.md)
+[Bài đọc và Mind Map](01-learning/README.md) · [Strategy](01-learning/strategy.md) · [Đánh giá đề tài](02-product/topic-selection.md)
 
 [Trở về trang chủ](../README.md)
 

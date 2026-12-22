@@ -1,6 +1,8 @@
 # ServicePass
 
-**Học kiến thức nền** · [7 chủ đề độc lập](docs/01-learning/overview.md) · [10 Design Patterns kèm 10 sơ đồ](docs/01-learning/design-patterns.md)
+**Buổi 01 · [Top-down, SOLID và Strategy](docs/01-learning/README.md)**
+
+[Sơ đồ](docs/01-learning/maps/lesson.svg) · [Bài thực hành C#](docs/01-learning/strategy.md) · [Ví dụ .NET](docs/01-learning/dotnet.md) · [Bài nâng cao](docs/01-learning/exercise.md)
 
 ## Project Summary
 
@@ -202,71 +204,23 @@ Ngày 1 tính từ khi thống nhất bắt đầu đợt triển khai. Chưa �
 
 ## 9. Learning and Research
 
-| Chủ đề | Mục tiêu học |
-| --- | --- |
-| [Top-down Approach using XMind](docs/01-learning/top-down.md) | Phân rã từ nhu cầu đến câu hỏi, luồng và công việc có thể kiểm tra |
-| [Product Research](docs/01-learning/product-research.md) | Phân biệt giả định với bằng chứng và đánh giá phương án thay thế |
-| [Clean Code](docs/01-learning/clean-code.md) | Đặt tên rõ nghĩa, chia method và kiểm tra hành vi sau refactor |
-| [Code Quality](docs/01-learning/code-quality.md) | Tự review tính đúng, khả năng đọc và khả năng kiểm thử |
-| [SOLID Principles](docs/01-learning/solid.md) | Giải thích năm nguyên tắc và cân nhắc chi phí tách trách nhiệm |
-| [10 Design Patterns](docs/01-learning/design-patterns.md) | So sánh từng pattern với giải pháp đơn giản hơn, xác định khi nào nên dùng hoặc bỏ qua |
-| [Autonomy at Work](docs/01-learning/autonomy.md) | Tự lập kế hoạch, xử lý trở ngại và biết khi nào cần xin ý kiến |
-| arc42 | Duy trì tài liệu kiến trúc theo giai đoạn, giải thích quyết định và gắn với bằng chứng kiểm tra |
-| C4 Model | Chọn mức sơ đồ phù hợp để giải thích ranh giới hệ thống và các thành phần chính |
-
-### Kỹ năng triển khai và kiểm chứng · kế hoạch
-
-Các nhóm dưới đây sẽ học và thực hành từng bước khi chuyển sang triển khai. Chúng chưa có bài thực hành hoặc kết quả kiểm thử được ghi nhận.
-
-| Nhóm | Mục tiêu học |
-| --- | --- |
-| [C# and ASP.NET Core MVC](docs/01-learning/README.md#c-và-mvc) | Giải thích OOP, Collections, LINQ, Exception Handling, Dependency Injection và luồng yêu cầu MVC. |
-| [Requirements and Acceptance Criteria](docs/01-learning/README.md#requirements-và-acceptance-criteria) | Chuyển yêu cầu thành luồng chính, quy tắc và tình huống Given/When/Then. |
-| [Database Design and EF Core](docs/01-learning/README.md#database-design-và-ef-core) | Mô tả quan hệ dữ liệu, ràng buộc, Migrations và cách lưu rồi đọc lại. |
-| [Testing and Debugging](docs/01-learning/README.md#testing-và-debugging) | Chọn Unit Test, Integration Test và kiểm tra giao diện phù hợp với từng hành vi. |
-| [Git and Code Review](docs/01-learning/README.md#git-và-code-review) | Đọc diff, tạo commit có ý nghĩa và review một thay đổi trước khi đưa lên main. |
-| [CI and Deployment](docs/01-learning/README.md#ci-và-deployment) | Tự động build/test và mô tả cách cài đặt, chạy, triển khai bản demo. |
-
-[Xem Mind Map tổng quan](docs/01-learning/maps/overview.svg) · [Cách phân rã Top-down](docs/01-learning/top-down.md)
-
-Các bài đọc trên là tài liệu tham khảo. Ma trận bên dưới dành cho kết quả tự nghiên cứu và thực hành có thể kiểm tra.
+[Hướng dẫn chạy lab và lộ trình học](docs/01-learning/README.md) · [Bản XMind](docs/01-learning/maps/lesson.xmind)
 
 ### Learning Progress Matrix
 
-Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cột được đánh giá độc lập theo [kế hoạch học tập](docs/01-learning/README.md). Cột Applied dành cho giai đoạn vận dụng. Với Design Pattern không phù hợp, có thể ghi **Không áp dụng** kèm lý do trong Evidence. Bài đọc và sơ đồ minh họa chưa phải kết quả tự học.
+Dấu — dành cho phần tự học chưa có bằng chứng. Ví dụ và test mẫu dùng để đối chiếu. Cột Applied dành cho lần vận dụng sau.
 
-| Topic | Research | Practice | Applied | Evidence |
+| Chủ đề | Research | Practice | Applied | Evidence |
 | --- | --- | --- | --- | --- |
-| Top-down Approach using XMind | — | — | — | — |
-| Product Research | Khảo sát sơ bộ | — | — | [15 phản hồi tổng hợp](docs/02-product/survey-2026-12-21.md) |
-| Clean Code | — | — | — | — |
-| Code Quality | — | — | — | — |
-| SOLID Principles | — | — | — | — |
-| Singleton | — | — | — | — |
-| Factory Method | — | — | — | — |
-| Builder | — | — | — | — |
-| Adapter | — | — | — | — |
-| Facade | — | — | — | — |
-| Decorator | — | — | — | — |
-| Strategy | — | — | — | — |
-| Observer | — | — | — | — |
-| Command | — | — | — | — |
-| State | — | — | — | — |
-| Autonomy at Work | — | — | — | — |
-| arc42 | — | — | — | — |
-| C4 Model | — | — | — | — |
-| C# and ASP.NET Core MVC | — | — | — | — |
-| Requirements and Acceptance Criteria | — | — | — | — |
-| Database Design and EF Core | — | — | — | — |
-| Testing and Debugging | — | — | — | — |
-| Git and Code Review | — | — | — | — |
-| CI and Deployment | — | — | — | — |
+| [Top-down](docs/01-learning/top-down.md) | — | — | — | — |
+| [SOLID](docs/01-learning/solid.md) | — | — | — | — |
+| [Strategy](docs/01-learning/strategy.md) | — | — | — | — |
 
 ## 10. Expected Outcomes and Success Criteria
 
 | Kết quả dự kiến | Tiêu chí đánh giá |
 | --- | --- |
-| Learning outcomes | Người học tự giải thích được chủ đề, minh họa bằng bài làm và nêu giới hạn. Mỗi pattern có nhận xét riêng về khả năng áp dụng. |
+| Learning outcomes | Người học tự giải thích được chủ đề, minh họa bằng bài làm và nêu giới hạn. Giải thích được khi nào nên dùng Strategy. |
 | Product outcomes | Có bằng chứng về tình huống sử dụng, cách xử lý hiện tại và lý do giữ, thu hẹp hoặc thay đổi đề tài. |
 | Documentation quality | Mentor có thể đi từ nhận định đến nguồn hoặc bài thực hành, mở được các link và phân biệt kế hoạch với kết quả. |
 | MVP completion | Demo được P0 với dữ liệu giả lập. Mở lại thấy đúng số dư, phân biệt được hai loại hạn, cảnh báo đúng mốc và từ chối dữ liệu sai theo tiêu chí đã thống nhất. Có kết quả kiểm thử tái hiện được. |
@@ -309,4 +263,4 @@ Dấu **—** nghĩa là chưa có bằng chứng được ghi nhận. Các cộ
 
 ## 14. References
 
-Nguồn kỹ thuật nằm cuối [từng bài đọc](docs/01-learning/overview.md). [Tài liệu sản phẩm](docs/02-product/desk-research.md) được dùng để đối chiếu sơ bộ các công cụ. Số tiền và ngày trong ví dụ là dữ liệu giả lập.
+Nguồn kỹ thuật nằm cuối [từng bài đọc](docs/01-learning/README.md). [Tài liệu sản phẩm](docs/02-product/desk-research.md) được dùng để đối chiếu sơ bộ các công cụ. Số tiền và ngày trong ví dụ là dữ liệu giả lập.

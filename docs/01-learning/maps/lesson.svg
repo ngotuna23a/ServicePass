@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="664" viewBox="0 0 1260 664"><rect width="1260" height="664" rx="20" fill="#f6fafb"/>
+<path d="M278 332 C325 332 285 185 350 185" fill="none" stroke="#087668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540 185 C597 185 554 45 616 45" fill="none" stroke="#087668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="18" width="610" height="54" rx="14" fill="#d8f6ed"/>
+<text x="635" y="53" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#087668">S   Trách nhiệm</text>
+<text x="886" y="53" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Tách báo giá khỏi in hóa đơn</text>
+<path d="M540 185 C597 185 554 115 616 115" fill="none" stroke="#087668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="88" width="610" height="54" rx="14" fill="#d8f6ed"/>
+<text x="635" y="123" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#087668">O   Mở rộng</text>
+<text x="886" y="123" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Thêm cách giao ở nơi chọn</text>
+<path d="M540 185 C597 185 554 185 616 185" fill="none" stroke="#087668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="158" width="610" height="54" rx="14" fill="#d8f6ed"/>
+<text x="635" y="193" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#087668">L   Thay thế</text>
+<text x="886" y="193" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Mọi mức phí đều không âm</text>
+<path d="M540 185 C597 185 554 255 616 255" fill="none" stroke="#087668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="228" width="610" height="54" rx="14" fill="#d8f6ed"/>
+<text x="635" y="263" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#087668">I    Interface nhỏ</text>
+<text x="886" y="263" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Chỉ cần Calculate</text>
+<path d="M540 185 C597 185 554 325 616 325" fill="none" stroke="#087668" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="298" width="610" height="54" rx="14" fill="#d8f6ed"/>
+<text x="635" y="333" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#087668">D   Phụ thuộc</text>
+<text x="886" y="333" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Checkout nhận IShippingFee</text>
+<rect x="342" y="152" width="205" height="66" rx="14" fill="#087668"/>
+<text x="364" y="193" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="white">01    SOLID</text>
+<path d="M278 332 C325 332 285 528 350 528" fill="none" stroke="#225aa7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M540 528 C597 528 554 458 616 458" fill="none" stroke="#225aa7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="431" width="610" height="54" rx="14" fill="#e1edff"/>
+<text x="635" y="466" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#225aa7">01   Tình huống</text>
+<text x="886" y="466" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">So sánh 3 cách nhận hàng</text>
+<path d="M540 528 C597 528 554 528 616 528" fill="none" stroke="#225aa7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="501" width="610" height="54" rx="14" fill="#e1edff"/>
+<text x="635" y="536" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#225aa7">02   .NET</text>
+<text x="886" y="536" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Đổi IComparer khi Sort</text>
+<path d="M540 528 C597 528 554 598 616 598" fill="none" stroke="#225aa7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="616" y="571" width="610" height="54" rx="14" fill="#e1edff"/>
+<text x="635" y="606" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#225aa7">03   Bài nâng cao</text>
+<text x="886" y="606" font-family="Arial, sans-serif" font-size="21" font-weight="500" fill="#163446">Giảm giá VIP có mức trần</text>
+<rect x="342" y="495" width="205" height="66" rx="14" fill="#225aa7"/>
+<text x="364" y="536" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="white">02    Strategy</text>
+<rect x="22" y="281" width="259" height="102" rx="14" fill="#13384b"/>
+<text x="43" y="317" font-family="Arial, sans-serif" font-size="17" font-weight="700" fill="#8de9d3">TOP-DOWN   /   C#</text>
+<text x="43" y="355" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="white">Tính tổng đơn hàng</text>
+</svg>

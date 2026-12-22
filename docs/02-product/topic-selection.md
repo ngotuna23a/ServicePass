@@ -31,4 +31,4 @@ Ngày 14/09 còn nợ 1 triệu, hạn trả 15/09, học đến hết 30/11. Kh
 
 ---
 
-[ServicePass](../../README.md) · [Mục lục bài đọc](../01-learning/overview.md)
+[ServicePass](../../README.md) · [Mục lục bài đọc](../01-learning/README.md)
