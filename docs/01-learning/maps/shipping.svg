@@ -1,24 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="398" viewBox="0 0 1260 398"><rect width="1260" height="398" rx="20" fill="#f6fafb"/>
-<text x="45" y="52" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#173a49">Một giỏ hàng, ba cách nhận</text>
-<rect x="45" y="135" width="238" height="142" rx="14" fill="#143949"/>
-<text x="72" y="183" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#8de9d3">TIỀN HÀNG</text>
-<text x="72" y="235" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="white">300.000 đ</text>
-<path d="M283 206 C344 206 308 112 380 112 H1190" fill="none" stroke="#09695f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="376" y="74" width="475" height="76" rx="14" fill="#e8eff2"/>
-<text x="405" y="121" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#09695f">Giao thường</text>
-<text x="653" y="121" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#163446">+ 20.000 đ</text>
-<rect x="942" y="74" width="271" height="76" rx="14" fill="#09695f"/>
-<text x="985" y="122" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="white">320.000 đ</text>
-<path d="M283 206 C344 206 308 213 380 213 H1190" fill="none" stroke="#225aa7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="376" y="175" width="475" height="76" rx="14" fill="#e8eff2"/>
-<text x="405" y="222" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#225aa7">Giao nhanh</text>
-<text x="653" y="222" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#163446">+ 40.000 đ</text>
-<rect x="942" y="175" width="271" height="76" rx="14" fill="#225aa7"/>
-<text x="985" y="223" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="white">340.000 đ</text>
-<path d="M283 206 C344 206 308 314 380 314 H1190" fill="none" stroke="#914b16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="376" y="276" width="475" height="76" rx="14" fill="#e8eff2"/>
-<text x="405" y="323" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#914b16">Tự đến lấy</text>
-<text x="653" y="323" font-family="Arial, sans-serif" font-size="26" font-weight="500" fill="#163446">+ 0 đ</text>
-<rect x="942" y="276" width="271" height="76" rx="14" fill="#914b16"/>
-<text x="985" y="324" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="white">300.000 đ</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="shipping-title shipping-desc" id="shipping-root">
+<title id="shipping-title">Một giỏ hàng, 4 cách nhận</title>
+<desc id="shipping-desc">Bốn phương thức vận chuyển áp dụng cùng tiền hàng 300.000 đ và cho các tổng tiền tương ứng.</desc>
+<defs>
+      <style>#shipping-root .diagram-container { width:100%;overflow-x:auto; }</style><marker id="shipping-arrow" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8 Z" fill="#466575"/></marker><marker id="shipping-arrow-accent" viewBox="0 0 10 8" markerWidth="10" markerHeight="8" refX="10" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4 L0 8 Z" fill="#09695f"/></marker></defs>
+<rect x="0" y="0" width="1280" height="720" rx="0" fill="#f6fafb" stroke="none" stroke-width="1.5"/>
+<text x="40" y="52" font-family="Arial, sans-serif" font-size="34" font-weight="700" fill="#173a49" text-anchor="start">Một giỏ hàng, 4 cách nhận</text>
+<text x="40" y="86" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#466575" text-anchor="start">Ví dụ nghiệp vụ Strategy Pattern · Khách chọn đúng một phương thức nhận hàng</text>
+<path d="M496 216 V240 Q496 248 488 248 H192 Q184 248 184 256 V308" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#shipping-arrow)"/>
+<path d="M592 216 V264 Q592 272 584 272 H496 Q488 272 488 280 V308" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#shipping-arrow)"/>
+<path d="M688 216 V264 Q688 272 696 272 H784 Q792 272 792 280 V308" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#shipping-arrow)"/>
+<path d="M784 216 V240 Q784 248 792 248 H1088 Q1096 248 1096 256 V308" fill="none" stroke="#466575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#shipping-arrow)"/>
+<rect x="440" y="112" width="400" height="104" rx="8" fill="#ffffff" stroke="#466575" stroke-width="1.5"/>
+<text x="640" y="144" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#466575" text-anchor="middle">TIỀN HÀNG</text>
+<text x="640" y="188" font-family="Arial, sans-serif" font-size="38" font-weight="700" fill="#173a49" text-anchor="middle">300.000 đ</text>
+<rect x="40" y="308" width="288" height="300" rx="8" fill="#ffffff" stroke="#b8cbd2" stroke-width="1.5"/>
+<text x="60" y="345" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173a49" text-anchor="start">Giao thường</text>
+<text x="60" y="374" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Standard</text>
+<path d="M60 392 H308" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="425" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Dưới 500.000 đ: 20.000 đ</text>
+<text x="60" y="452" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Từ 500.000 đ: miễn phí</text>
+<text x="60" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Phí giao hàng</text>
+<text x="308" y="490" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="end">20.000 đ</text>
+<path d="M60 510 H308" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="542" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Tổng phải trả</text>
+<text x="60" y="582" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#173a49" text-anchor="start">320.000 đ</text>
+<rect x="344" y="308" width="288" height="300" rx="8" fill="#ffffff" stroke="#b8cbd2" stroke-width="1.5"/>
+<text x="364" y="345" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173a49" text-anchor="start">Giao nhanh</text>
+<text x="364" y="374" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Express</text>
+<path d="M364 392 H612" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="364" y="425" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Phí cố định: 40.000 đ</text>
+<text x="364" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Phí giao hàng</text>
+<text x="612" y="490" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="end">40.000 đ</text>
+<path d="M364 510 H612" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="364" y="542" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Tổng phải trả</text>
+<text x="364" y="582" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#173a49" text-anchor="start">340.000 đ</text>
+<rect x="648" y="308" width="288" height="300" rx="8" fill="#ffffff" stroke="#b8cbd2" stroke-width="1.5"/>
+<text x="668" y="345" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#173a49" text-anchor="start">Tự đến lấy</text>
+<text x="668" y="374" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Pickup</text>
+<path d="M668 392 H916" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="668" y="425" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Không thu phí giao hàng</text>
+<text x="668" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Phí giao hàng</text>
+<text x="916" y="490" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="end">0 đ</text>
+<path d="M668 510 H916" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="668" y="542" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Tổng phải trả</text>
+<text x="668" y="582" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#173a49" text-anchor="start">300.000 đ</text>
+<rect x="952" y="308" width="288" height="300" rx="8" fill="#d8f6ed" stroke="#09695f" stroke-width="1.5"/>
+<text x="972" y="345" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#09695f" text-anchor="start">Giao trong ngày</text>
+<text x="972" y="374" font-family="DejaVu Sans Mono, monospace" font-size="17" font-weight="400" fill="#466575" text-anchor="start">SameDay</text>
+<path d="M972 392 H1220" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="972" y="425" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#173a49" text-anchor="start">Phí cố định: 60.000 đ</text>
+<text x="972" y="490" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Phí giao hàng</text>
+<text x="1220" y="490" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#173a49" text-anchor="end">60.000 đ</text>
+<path d="M972 510 H1220" fill="none" stroke="#b8cbd2" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="972" y="542" font-family="Arial, sans-serif" font-size="17" font-weight="400" fill="#466575" text-anchor="start">Tổng phải trả</text>
+<text x="972" y="582" font-family="Arial, sans-serif" font-size="33" font-weight="700" fill="#09695f" text-anchor="start">360.000 đ</text>
+<text x="640" y="665" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#173a49" text-anchor="middle">Tổng phải trả = Tiền hàng + Phí của phương thức đã chọn</text>
 </svg>

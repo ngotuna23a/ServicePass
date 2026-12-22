@@ -4,7 +4,7 @@
 
 **Strategy** là Behavioral Design Pattern đóng gói các cách thực hiện cùng một công việc sau một hợp đồng chung. Bên gọi chọn cách phù hợp, đối tượng đang xử lý ủy quyền công việc cho cách đã chọn.
 
-![Giỏ 300.000 đ và ba kết quả](maps/shipping.svg)
+![Giỏ 300.000 đ, 4 cách nhận hàng và tổng phải trả tương ứng](maps/shipping.svg)
 
 ## Nhìn từ phía khách hàng
 
@@ -17,6 +17,7 @@ decimal fee = method switch
     "standard" => subtotal >= 500_000m ? 0m : 20_000m,
     "express" => 40_000m,
     "pickup" => 0m,
+    "sameDay" => 60_000m,
     _ => throw new ArgumentException("Cách nhận không hợp lệ.")
 };
 ```
@@ -42,6 +43,12 @@ decimal total = checkout.Total(300_000m);
 Đọc [Shipping.cs](lab/Demo/Shipping.cs) theo thứ tự gọi. `new Standard()` tạo đối tượng biết tính phí. `new Checkout(...)` nhận đối tượng đó qua interface. Đến `shipping.Calculate(subtotal)`, C# gọi implementation của Standard. Phí là 20.000 đ, kết quả là 320.000 đ. Hậu tố `m` biểu thị kiểu `decimal`, dấu `_` giúp đọc số.
 
 Muốn giao nhanh, tạo `new Checkout(new Express())`. Trong mẫu này mỗi Checkout dùng một lựa chọn suốt vòng đời của nó. Logic chọn vẫn tồn tại ở Client. Demo chạy lần lượt bốn phương án, chưa có giao diện nhập lựa chọn.
+
+## Sequence Diagram — luồng tính phí tại runtime
+
+![Sequence Diagram — Program gọi Checkout.Total, Checkout gọi SameDay.Calculate và trả tổng tiền](maps/strategy-shipping-sequence.svg)
+
+Ví dụ bắt đầu sau khi Client tạo `new Checkout(new SameDay())`. Checkout kiểm tra đầu vào, ủy quyền tính phí cho implementation của `IShippingFee`, kiểm tra khoản phí rồi cộng vào tiền hàng. Mũi tên nét đứt thể hiện giá trị trả về. Sơ đồ minh họa luồng thành công; các trường hợp lỗi được kiểm tra trong Unit Test bên dưới.
 
 ## Dùng unit test để phát hiện lỗi
 

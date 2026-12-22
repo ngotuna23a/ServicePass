@@ -16,14 +16,14 @@ Sơ đồ ghi nhận phạm vi học tập, tiến độ được theo dõi tron
 | --- | --- | --- |
 | [Top-down](top-down.md) | Phân rã vấn đề, XMind, điều kiện dừng | Đã vẽ roadmap |
 | [SOLID](solid.md) | 5 nguyên tắc thiết kế, ví dụ C#, interface và DI | Đã học và làm bài hỏi đáp |
-| [Strategy · Output 1](strategy.md) | Tính phí giao hàng, UML, code và xUnit | Đã thêm SameDay |
+| [Strategy · Output 1](strategy.md) | Tính phí giao hàng, Class Diagram, Sequence Diagram, code và xUnit | Đã thêm SameDay |
 | [Strategy · Output 2](dotnet.md) | IComparer và List.Sort trong .NET | Đã thêm EvenFirst |
 | [Strategy · Output 3](exercise.md) | Giảm giá, giới hạn, làm tròn, Boundary Testing | Đã thêm Student |
 | 9 Design Patterns còn lại | Theo Learning Roadmap | Chưa học chuyên sâu |
 
-**Sơ đồ kỹ thuật Strategy:** [Tính phí giao hàng](maps/strategy-shipping-uml.svg) · [Sắp xếp trong .NET](maps/strategy-ordering-uml.svg) · [Giảm giá thành viên](maps/strategy-discount-uml.svg).
+**Sơ đồ Strategy:** [4 cách nhận hàng](maps/shipping.svg) · [Shipping Class Diagram](maps/strategy-shipping-uml.svg) · [Shipping Sequence Diagram](maps/strategy-shipping-sequence.svg) · [Sắp xếp trong .NET](maps/strategy-ordering-uml.svg) · [Giảm giá thành viên](maps/strategy-discount-uml.svg).
 
-[Sơ đồ phân rã bài tính phí giao hàng](maps/lesson.svg) · [Bản XMind minh họa](maps/lesson.xmind)
+[Sơ đồ phân rã bài tính phí giao hàng trước khi mở rộng SameDay](maps/lesson.svg) · [Bản XMind minh họa ban đầu](maps/lesson.xmind)
 
 ## Phòng thực hành C# và xUnit
 

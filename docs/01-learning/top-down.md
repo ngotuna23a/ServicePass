@@ -6,11 +6,11 @@ Top-down là cách đi từ kết quả cần đạt xuống các câu hỏi nh�
 
 ## 1. Bắt đầu bằng kết quả quan sát được
 
-Khách chọn cách nhận hàng và thấy ngay tổng tiền. Với cùng một giỏ 300.000 đ, hãy tính nhẩm ba kết quả trước khi nhìn sơ đồ.
+Khách chọn cách nhận hàng và thấy ngay tổng tiền. Với cùng một giỏ 300.000 đ, hãy tính nhẩm 4 kết quả trước khi nhìn sơ đồ.
 
-![Ba cách nhận hàng, cùng giỏ hàng nhưng ba tổng tiền](maps/shipping.svg)
+![4 cách nhận hàng, cùng giỏ hàng nhưng tổng tiền khác nhau](maps/shipping.svg)
 
-Trong bài này, tiền hàng là số tiền trước phí giao. Giao thường miễn phí từ 500.000 đ, dưới mốc ấy thu 20.000 đ. Giao nhanh luôn thu 40.000 đ. Khách tự đến lấy được miễn phí. Giả sử mọi số tiền đều nằm trong phạm vi tính toán của `decimal`.
+Trong bài này, tiền hàng là số tiền trước phí giao. Giao thường miễn phí từ 500.000 đ, dưới mốc ấy thu 20.000 đ. Giao nhanh luôn thu 40.000 đ. Khách tự đến lấy được miễn phí. Giao trong ngày luôn thu 60.000 đ. Giả sử mọi số tiền đều nằm trong phạm vi tính toán của `decimal`.
 
 ## 2. Dùng câu hỏi để chia nhỏ
 
@@ -22,7 +22,7 @@ flowchart TD
     B --> E["Từ chối số âm"]
     C --> F["Chọn theo cách nhận"]
     F --> G["Giao thường theo ngưỡng"]
-    F --> H["Giao nhanh hoặc tự lấy"]
+    F --> H["Giao nhanh, tự lấy hoặc giao trong ngày"]
     D --> I["Phí không âm"]
     D --> J["Tổng bằng tiền hàng cộng phí"]
 ```
@@ -54,8 +54,8 @@ Tổng tiền giảm khi tăng tiền hàng thêm 1 đ ở ngưỡng. Điều n�
 
 1. Mở [bản mẫu](maps/lesson.xmind) để xem cách tổ chức kiến thức, sau đó tạo bản trống để phân rã nghiệp vụ.
 2. Đặt chủ đề trung tâm là “Khách phải trả bao nhiêu?”. Tạo ba nhánh đầu vào, tính phí, tính tổng.
-3. Dưới tính phí, thêm ba cách nhận. Dưới giao thường, thêm ba giá trị biên kèm tổng mong đợi.
-4. Thêm giao hỏa tốc 60.000 đ. Khoanh vùng nhánh cần đổi. Nếu phải sửa cả kiểm tra đầu vào, hãy giải thích tại sao.
+3. Dưới tính phí, bắt đầu với 3 cách nhận (giao thường, giao nhanh, tự lấy). Dưới giao thường, thêm ba giá trị biên kèm tổng mong đợi.
+4. Thêm giao trong ngày (SameDay) 60.000 đ. Khoanh vùng nhánh cần đổi. Nếu phải sửa cả kiểm tra đầu vào, hãy giải thích tại sao.
 5. Đóng bản mẫu và thử trình bày cây trong 60 giây.
 
 **Giới hạn.** Top-down giúp thấy phạm vi và chỗ thiếu quy tắc. Nếu giả định gốc sai, cây chi tiết vẫn có thể sai. Hãy đi ngược bằng một đơn cụ thể và đối chiếu với hành vi khách thực sự mong muốn.
